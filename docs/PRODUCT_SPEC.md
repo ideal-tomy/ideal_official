@@ -27,7 +27,7 @@ idealのWebサイト・LP、業務ツール、AI開発を紹介し、動くデ�
 
 ### デモ
 
-- デモ一覧の8件と掲載順は `data/demo-first/top-featured-demos.ts` を正本とする。旧 `/#demos` は `/demos` へ移る。
+- デモ一覧の代表5件と掲載順は `data/demo-first/demos-page.ts` を正本とする。PCの右目次とスマホの折りたたみ目次から、各デモのアンカーへ移動できる。旧 `/#demos` は `/demos` へ移る。
 - `/demo/intro/[id]` は代表デモの紹介ページを表示する。原稿は `data/demo-intro/stories.ts` を正本とする。一覧へ戻る導線は `/demos`。
 - デモLPの登録内容は `data/demo-lp/index.ts` と各設定ファイルを正本とする。
 - `/demo/w/[slug]` は業務・業種別のデモLPを表示する。

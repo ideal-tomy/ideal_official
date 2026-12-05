@@ -2731,6 +2731,201 @@ h1, h2, h3 {
   font-size: 12px;
 }
 
+/* デモ一覧とタイトル目次 */
+.demos-layout {
+  padding-block: clamp(40px, 7vw, 76px) 40px;
+}
+
+.demos-heading, .demos-content, .demos-toc-mobile {
+  width: min(100% - 32px, 720px);
+  margin-inline: auto;
+}
+
+.demos-toc-mobile {
+  margin-block: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  background: white;
+}
+
+.demos-toc-mobile summary {
+  padding-block: 6px;
+  color: var(--s-brand);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demos-toc-rail { display: none; }
+
+.demos-toc-links {
+  display: grid;
+  gap: 6px;
+}
+
+.demos-toc-links a {
+  display: flex;
+  gap: 10px;
+  min-height: 36px;
+  padding: 7px 4px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.demos-toc-links a span,
+.demos-toc-links a:hover,
+.demos-toc-links a[aria-current='location'] {
+  color: var(--s-brand);
+}
+
+.demos-toc-links a[aria-current='location'] { background: var(--s-tint); }
+
+@media (min-width: 1100px) {
+  .demos-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
+    row-gap: 28px;
+  }
+
+  .demos-heading, .demos-content {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .demos-content { grid-row: 2; }
+  .demos-toc-mobile { display: none; }
+
+  .demos-toc-rail {
+    display: block;
+    grid-area: 2 / 3;
+    min-width: 0;
+    padding-inline: 22px 16px;
+  }
+
+  .demos-toc-desktop {
+    position: sticky;
+    top: max(84px, 23vh);
+    width: min(100%, 212px);
+    max-height: calc(100dvh - max(84px, 23vh) - 24px);
+    overflow-y: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+  }
+
+  .demos-toc-desktop .svc-toc-label { margin-bottom: 8px; }
+}
+
+.demo-stack {
+  width: min(100% - 32px, 1080px);
+  margin-inline: auto;
+}
+
+.demo-stack--anchored { width: 100%; }
+
+.demo-stack-anchor {
+  display: block;
+  height: 0;
+}
+
+.svc-lp .demo-stack-anchor {
+  scroll-margin-top: calc(var(--df-stack-top) + var(--demo-stack-offset) + 2px);
+}
+
+.demo-stack-card {
+  position: sticky;
+  top: calc(var(--df-stack-top) + var(--demo-stack-offset));
+  margin-bottom: 16px;
+  transform-origin: top;
+}
+
+.demo-stack li:last-child .demo-stack-card { margin-bottom: 0; }
+.demo-stack-card:focus-within { z-index: 5; }
+
+.demo-stack-surface {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  align-items: center;
+  gap: 16px;
+  min-height: 300px;
+  padding: 36px 20px 32px;
+  border-radius: 26px;
+  color: white;
+  box-shadow: 0 10px 28px rgb(26 58 140 / 18%), inset 0 0 0 1px rgb(255 255 255 / 15%);
+}
+
+.demo-stack-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: #0b1f4a;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.demo-stack-copy { position: relative; z-index: 3; min-width: 0; }
+
+.demo-stack-title {
+  margin-top: 16px;
+  font-size: clamp(18px, 3vw, 32px);
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgb(11 31 74 / 35%);
+}
+
+.demo-stack-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  color: var(--df-primary-hover);
+  background: white;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgb(11 31 74 / 30%);
+}
+
+.demo-stack-preview {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  opacity: 0;
+  transform: rotate(-9deg);
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+
+[data-stack-card][data-in='true'] .demo-stack-preview { opacity: 1; }
+
+[data-stack-card][data-in='true'] .demo-preview-next {
+  animation: demo-preview-crossfade 6s ease-in-out infinite;
+}
+
+.demo-preview-next { opacity: 0; }
+
+@keyframes demo-preview-crossfade {
+  0%, 38%, 100% { opacity: 0; }
+  50%, 88% { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .demo-stack:not(.demo-stack--anchored) { width: min(100% - 48px, 1080px); }
+  .demo-stack:not(.demo-stack--anchored) .demo-stack-card { position: relative; top: auto; }
+  .demo-stack-card { margin-bottom: 24px; }
+  .demo-stack-surface { min-height: 320px; padding: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-stack-card { position: relative; top: auto; }
+  .demo-stack-preview { opacity: 1; transition: none; }
+  [data-stack-card][data-in='true'] .demo-preview-next { animation: none; }
+  .svc-lp .demo-stack-anchor { scroll-margin-top: var(--df-stack-top); }
+}
+
 /* PC の右目次 */
 .svc-toc {
   display: none;

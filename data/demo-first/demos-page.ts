@@ -1,0 +1,52 @@
+import type { FeaturedDemoCard } from '@/components/sections/demo-first/TopFeaturedDemoShowcase'
+
+export const demosPageCards = [
+  {
+    id: 'construction-record',
+    category: '建設・現場',
+    cardTitle: ['現場写真の整理から','報告書と確認業務まで'],
+    title: '現場写真の整理から報告書と確認業務まで',
+    lead: '写真を探す、書き写す、聞き直す。その負担を見直すヒントを、写真整理・下書き・管理側の確認までの体験で。',
+    tone: 'linear-gradient(150deg,#5b2ea6 0%,#8b2088 48%,#d8156f 100%)',
+    motionId: 'construction-record',
+    href: '/demo/intro/construction-record',
+  },
+  {
+    id: 'customer-support',
+    category: '業種を選ばない',
+    cardTitle: ['業種別の案内','チャットを試す'],
+    title: '業種別の案内チャットを試す',
+    lead: '定型の問い合わせに、根拠付きの案内を返す流れを体験できます。',
+    tone: 'linear-gradient(150deg,#12306f 0%,#2b3fa0 50%,#5b34c4 100%)',
+    previews: ['/images/demos/customer-support/01.jpg','/images/demos/customer-support/02.jpg'],
+  },
+  {
+    id: 'shift',
+    category: '飲食・食品',
+    cardTitle: ['希望から','シフト案をつくる'],
+    title: '希望からシフト案をつくる',
+    lead: '希望提出→最適案作成→確定通知→急な欠勤対応までの代表3手を、店舗業務画面で体験できます。',
+    tone: 'linear-gradient(150deg,#8c1355 0%,#c31f5c 50%,#e05a34 100%)',
+    previews: ['/images/demos/shift/01.jpg','/images/demos/shift/02.jpg'],
+  },
+  {
+    id: 'quality-incident',
+    category: '製造・設備',
+    cardTitle: ['品質インシデントを','画面で追う'],
+    title: '品質インシデントを画面で追う',
+    lead: '発見→原因候補→是正・承認まで、架空データで画面構成を確認できます。',
+    tone: 'linear-gradient(150deg,#2a1b5e 0%,#4b2a94 55%,#7b2fb0 100%)',
+    motionId: 'quality-incident',
+    href: '/demo/intro/quality-incident',
+  },
+  {
+    id: 'kaigo-handoff',
+    category: '医療・介護・保育・薬局',
+    cardTitle: ['申し送り・面談・','日報をまとめる'],
+    title: '申し送り・面談・日報をまとめる',
+    lead: '時刻ごとのメモをまとめ、確認して記録する体験です。面談・日報・一覧もあります。',
+    tone: 'linear-gradient(150deg,#8c1355 0%,#c31f5c 50%,#e05a34 100%)',
+    motionId: 'kaigo-handoff',
+    href: '/demo/intro/kaigo-handoff',
+  },
+] satisfies readonly (FeaturedDemoCard & { title: string })[]

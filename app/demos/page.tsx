@@ -1,27 +1,26 @@
 import type { Metadata } from 'next'
-import { TopFeaturedDemoShowcase } from '@/components/sections/demo-first/TopFeaturedDemoShowcase'
+import { DemoTitleToc } from '@/components/sections/demo-first/DemoTitleToc'
+import { FeaturedDemoStack } from '@/components/sections/demo-first/TopFeaturedDemoShowcase'
 import { LpHeading } from '@/components/services/hub/lp/ServicesLpParts'
-import { getTopFeaturedDemos } from '@/data/demo-first/top-featured-demos'
+import { demosPageCards } from '@/data/demo-first/demos-page'
 
 const title = '触って試せるシステム開発'
+const tocItems = demosPageCards.map(({ id, title }) => ({ id, title }))
 
 export const metadata: Metadata = {
   title,
-  description: '現場写真の整理、規程への質問、品質管理など、業務システムのデモを試せます。',
+  description: '現場写真の整理、案内チャット、シフト作成、品質管理、介護記録のデモを紹介します。',
 }
 
 export default function DemosPage() {
   return (
-    <div className="svc-lp">
-      <div className="mx-auto max-w-[1120px]">
-        <section className="svc-w svc-sec">
-          <div className="svc-wrap mx-auto max-w-[1080px]">
-            <LpHeading as="h1" lines={[title]} reveal={false} />
-          </div>
-          <div className="mt-7">
-            <TopFeaturedDemoShowcase demos={getTopFeaturedDemos()} />
-          </div>
-        </section>
+    <div className="svc-lp demos-layout">
+      <div className="demos-heading">
+        <LpHeading as="h1" lines={[title]} reveal={false} />
+      </div>
+      <DemoTitleToc items={tocItems} />
+      <div className="demos-content">
+        <FeaturedDemoStack demos={demosPageCards} anchored />
       </div>
     </div>
   )

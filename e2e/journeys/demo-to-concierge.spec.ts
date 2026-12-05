@@ -13,7 +13,7 @@ test.describe('デモ体験から相談まで', () => {
     await expect(page.getByRole('heading', { name: '触って試せるシステム開発' })).toBeVisible()
 
     const cards = page.locator('[data-stack-card]')
-    await expect(cards).toHaveCount(8)
+    await expect(cards).toHaveCount(5)
     await cards.first().getByRole('link', { name: /くわしく見る/ }).click()
     await expect(page).toHaveURL(/\/demo\/intro\/construction-record$/)
     await expect(page.getByRole('link', { name: '写真整理のデモを開く' }).first()).toBeVisible()

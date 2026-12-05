@@ -1,10 +1,12 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import {
   demoIntroHref,
   type TopFeaturedDemo,
+  type TopFeaturedDemoId,
 } from '@/data/demo-first/top-featured-demos'
 import { DemoCardMiniMotion } from './DemoCardMiniMotion'
 import { DemoCardMotion } from './DemoCardMotion'
@@ -34,7 +36,7 @@ function stickyHeaderHeight(): number {
   return 0
 }
 
-function useStackedCards(listRef: RefObject<HTMLOListElement | null>) {
+function useStackedCards(listRef: RefObject<HTMLOListElement | null>, stackOnDesktop: boolean) {
   useEffect(() => {
     const list = listRef.current
     if (!list) return
@@ -42,6 +44,7 @@ function useStackedCards(listRef: RefObject<HTMLOListElement | null>) {
     const mobile = window.matchMedia('(max-width: 767px)')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-stack-card]'))
+    const anchors = list.querySelectorAll<HTMLElement>('[data-demo-anchor]')
     let frame = 0
 
     const paint = (card: HTMLElement, progress: number) => {
@@ -57,7 +60,7 @@ function useStackedCards(listRef: RefObject<HTMLOListElement | null>) {
       frame = 0
       const top = Math.round(stickyHeaderHeight() + STACK_GAP_BELOW_HEADER)
       list.style.setProperty('--df-stack-top', `${top}px`)
-      const animate = mobile.matches && !reduce.matches
+      const animate = (stackOnDesktop || mobile.matches) && !reduce.matches
 
       cards.forEach((card, index) => {
         const next = cards[index + 1]
@@ -68,7 +71,7 @@ function useStackedCards(listRef: RefObject<HTMLOListElement | null>) {
         const pin = top + index * STACK_STEP
         const start = pin + card.offsetHeight
         const end = pin + 30
-        const progress = (start - next.getBoundingClientRect().top) / (start - end)
+        const progress = (start - (anchors[index + 1] ?? next).getBoundingClientRect().top) / (start - end)
         paint(card, Math.min(1, Math.max(0, progress)))
       })
     }
@@ -112,68 +115,125 @@ function useStackedCards(listRef: RefObject<HTMLOListElement | null>) {
       reduce.removeEventListener('change', schedule)
       cards.forEach((card) => paint(card, 0))
     }
-  }, [listRef])
+  }, [listRef, stackOnDesktop])
 }
 
-type Props = {
-  demos: TopFeaturedDemo[]
+export type FeaturedDemoCard = {
+  id: string
+  category: string
+  cardTitle: readonly string[]
+  lead?: string
+  tone: string
+  href?: string
+} & (
+  | { motionId: TopFeaturedDemoId; previews?: never }
+  | { motionId?: never; previews: readonly string[] }
+)
+
+function CardPreview({ demo }: { demo: FeaturedDemoCard }) {
+  return (
+    <span aria-hidden className="demo-stack-preview">
+      {demo.motionId ? (
+        <>
+          <span className="relative block h-[212px] w-full max-w-[200px] overflow-hidden rounded-[14px] bg-white shadow-md md:h-[250px] lg:hidden">
+            <DemoCardMiniMotion id={demo.motionId} />
+          </span>
+          <DemoCardMotion id={demo.motionId} />
+        </>
+      ) : (
+        <span className="relative block h-[212px] w-full max-w-[200px] overflow-hidden rounded-[14px] bg-white shadow-md md:h-[250px]">
+          {demo.previews.map((src, index) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              sizes="200px"
+              className={index === 0 ? 'object-cover object-top' : 'demo-preview-next object-cover object-top'}
+            />
+          ))}
+        </span>
+      )}
+    </span>
+  )
 }
 
-/** 代表デモ一覧。スマホ幅ではスクロールでカードが重なる */
-export function TopFeaturedDemoShowcase({ demos }: Props) {
+export function FeaturedDemoStack({
+  demos,
+  anchored = false,
+}: {
+  demos: readonly FeaturedDemoCard[]
+  anchored?: boolean
+}) {
   const listRef = useRef<HTMLOListElement>(null)
-  useStackedCards(listRef)
+  useStackedCards(listRef, anchored)
 
   return (
     <ol
       ref={listRef}
-      className="mx-auto w-[min(100%-32px,1080px)] pb-3 md:w-[min(100%-48px,1080px)] md:space-y-6 md:pb-0"
+      role="list"
+      className={`demo-stack${anchored ? ' demo-stack--anchored' : ''}`}
       style={{ '--df-stack-top': '69px' } as CSSProperties}
     >
-      {demos.map((demo, index) => (
-        <li
-          key={demo.id}
-          data-stack-card
-          className="group sticky mt-4 origin-top will-change-transform first:mt-0 md:static md:mt-0"
-          style={{ top: `calc(var(--df-stack-top) + ${index * STACK_STEP}px)` }}
-        >
-          <Link
-            href={demoIntroHref(demo.id)}
-            className="relative grid min-h-[300px] grid-cols-[minmax(0,1fr)_minmax(0,44%)] items-center gap-4 rounded-[26px] px-5 pt-9 pb-8 text-white shadow-[0_10px_28px_rgba(26,58,140,0.18)] ring-1 ring-white/15 ring-inset focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[var(--df-primary)] md:min-h-[320px] md:px-10 md:pt-12 md:pb-10"
-            style={{ background: CARD_TONES[index % CARD_TONES.length] }}
-          >
-            <span
-              data-stack-dim
-              aria-hidden
-              className="pointer-events-none absolute inset-0 z-[4] rounded-[26px] bg-[#0b1f4a] opacity-0"
-            />
-            <div className="relative z-[3] flex min-w-0 flex-col items-start">
-              <span className="text-xs font-bold tracking-wide text-white/90">
-                {demo.category}
-              </span>
-              <h2 className="mt-5 text-lg sm:text-[26px] leading-[1.32] font-black tracking-[-0.02em] [text-shadow:0_2px_14px_rgba(11,31,74,0.35)] md:mt-6 md:text-[34px]">
+      {demos.map((demo, index) => {
+        const content = (
+          <>
+            <span data-stack-dim aria-hidden className="demo-stack-dim" />
+            <div className="demo-stack-copy">
+              <span className="text-xs font-bold text-white/90">{demo.category}</span>
+              <h2 className="demo-stack-title">
                 {demo.cardTitle.map((line) => (
-                  <span key={line} className="block break-keep">
-                    {line}
-                  </span>
+                  <span key={line} className="block">{line}</span>
                 ))}
               </h2>
-              <span className="mt-5 self-start rounded-full bg-white px-4 py-3.5 md:px-7 text-[15px] font-bold text-[var(--df-primary-hover)] shadow-[0_8px_22px_rgba(11,31,74,0.3)] transition-transform group-active:scale-[.97]">
-                くわしく見る
-              </span>
+              {demo.lead && <p className="mt-3 text-sm leading-relaxed text-white/95">{demo.lead}</p>}
+              {demo.href && <span className="demo-stack-cta">くわしく見る</span>}
             </div>
-            <span
-              aria-hidden
-              className="pointer-events-none relative z-[2] flex -rotate-[9deg] justify-center opacity-0 transition-opacity duration-700 group-data-[in=true]:opacity-100 motion-reduce:opacity-100 motion-reduce:transition-none"
+            <CardPreview demo={demo} />
+          </>
+        )
+        const style = { background: demo.tone }
+
+        return (
+          <li key={demo.id} role="listitem" className="contents">
+            {anchored && (
+              <span
+                id={`demo-${demo.id}`}
+                data-demo-anchor
+                tabIndex={-1}
+                className="demo-stack-anchor"
+                style={{ '--demo-stack-offset': `${index * STACK_STEP}px` } as CSSProperties}
+              />
+            )}
+            <div
+              data-stack-card
+              className="demo-stack-card"
+              style={{ '--demo-stack-offset': `${index * STACK_STEP}px` } as CSSProperties}
             >
-              <span className="relative block h-[212px] w-full max-w-[200px] overflow-hidden rounded-[14px] bg-white shadow-[0_14px_30px_rgba(11,31,74,0.2)] md:h-[250px] lg:hidden">
-                <DemoCardMiniMotion id={demo.id} />
-              </span>
-              <DemoCardMotion id={demo.id} />
-            </span>
-          </Link>
-        </li>
-      ))}
+              {demo.href ? (
+                <Link href={demo.href} className="demo-stack-surface" style={style}>{content}</Link>
+              ) : (
+                <div className="demo-stack-surface" style={style}>{content}</div>
+              )}
+            </div>
+          </li>
+        )
+      })}
     </ol>
+  )
+}
+
+export function TopFeaturedDemoShowcase({ demos }: { demos: readonly TopFeaturedDemo[] }) {
+  return (
+    <FeaturedDemoStack
+      demos={demos.map((demo, index) => ({
+        id: demo.id,
+        category: demo.category,
+        cardTitle: demo.cardTitle,
+        href: demoIntroHref(demo.id),
+        tone: CARD_TONES[index % CARD_TONES.length],
+        motionId: demo.id,
+      }))}
+    />
   )
 }
