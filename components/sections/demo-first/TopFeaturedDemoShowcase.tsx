@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import {
@@ -120,7 +119,7 @@ type Props = {
   demos: TopFeaturedDemo[]
 }
 
-/** TOP §03 — 代表デモ8枚。スマホ幅ではスクロールでカードが重なる */
+/** 代表デモ一覧。スマホ幅ではスクロールでカードが重なる */
 export function TopFeaturedDemoShowcase({ demos }: Props) {
   const listRef = useRef<HTMLOListElement>(null)
   useStackedCards(listRef)
@@ -140,7 +139,7 @@ export function TopFeaturedDemoShowcase({ demos }: Props) {
         >
           <Link
             href={demoIntroHref(demo.id)}
-            className="relative flex min-h-[300px] flex-col rounded-[26px] px-5 pt-9 pb-8 text-white shadow-[0_10px_28px_rgba(26,58,140,0.18)] ring-1 ring-white/15 ring-inset focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[var(--df-primary)] md:min-h-[320px] md:px-10 md:pt-12 md:pb-10"
+            className="relative grid min-h-[300px] grid-cols-[minmax(0,1fr)_minmax(0,44%)] items-center gap-4 rounded-[26px] px-5 pt-9 pb-8 text-white shadow-[0_10px_28px_rgba(26,58,140,0.18)] ring-1 ring-white/15 ring-inset focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[var(--df-primary)] md:min-h-[320px] md:px-10 md:pt-12 md:pb-10"
             style={{ background: CARD_TONES[index % CARD_TONES.length] }}
           >
             <span
@@ -148,36 +147,29 @@ export function TopFeaturedDemoShowcase({ demos }: Props) {
               aria-hidden
               className="pointer-events-none absolute inset-0 z-[4] rounded-[26px] bg-[#0b1f4a] opacity-0"
             />
+            <div className="relative z-[3] flex min-w-0 flex-col items-start">
+              <span className="text-xs font-bold tracking-wide text-white/90">
+                {demo.category}
+              </span>
+              <h2 className="mt-5 text-lg sm:text-[26px] leading-[1.32] font-black tracking-[-0.02em] [text-shadow:0_2px_14px_rgba(11,31,74,0.35)] md:mt-6 md:text-[34px]">
+                {demo.cardTitle.map((line) => (
+                  <span key={line} className="block break-keep">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+              <span className="mt-5 self-start rounded-full bg-white px-4 py-3.5 md:px-7 text-[15px] font-bold text-[var(--df-primary-hover)] shadow-[0_8px_22px_rgba(11,31,74,0.3)] transition-transform group-active:scale-[.97]">
+                くわしく見る
+              </span>
+            </div>
             <span
               aria-hidden
-              className="absolute top-3.5 right-1 z-[2] w-[150px] opacity-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(.18,.85,.24,1)] [transform:translate3d(-40px,32px,0)_scale(.9)] group-data-[in=true]:opacity-100 group-data-[in=true]:[transform:rotate(-9deg)] motion-reduce:opacity-100 motion-reduce:transition-none motion-reduce:[transform:rotate(-9deg)] md:-top-6 md:right-10 md:w-[200px]"
+              className="pointer-events-none relative z-[2] flex -rotate-[9deg] justify-center opacity-0 transition-opacity duration-700 group-data-[in=true]:opacity-100 motion-reduce:opacity-100 motion-reduce:transition-none"
             >
-              <span className="block h-[236px] rounded-[20px] border border-white/25 bg-white p-1.5 shadow-[0_18px_40px_rgba(11,31,74,0.35)] md:h-[300px]">
-                <span className="relative block h-full overflow-hidden rounded-[14px] bg-white">
-                  <Image
-                    src={demo.cardImage}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 200px, 1px"
-                    className="hidden object-cover object-top lg:block"
-                  />
-                  <DemoCardMiniMotion id={demo.id} />
-                </span>
+              <span className="relative block h-[212px] w-full max-w-[200px] overflow-hidden rounded-[14px] bg-white shadow-[0_14px_30px_rgba(11,31,74,0.2)] md:h-[250px] lg:hidden">
+                <DemoCardMiniMotion id={demo.id} />
               </span>
-            </span>
-            <DemoCardMotion id={demo.id} />
-            <span className="relative z-[3] text-xs font-bold tracking-wide text-white/90">
-              {demo.category}
-            </span>
-            <h3 className="relative z-[3] mt-5 text-[26px] leading-[1.32] font-black tracking-[-0.02em] [text-shadow:0_2px_14px_rgba(11,31,74,0.35)] md:mt-6 md:text-[34px]">
-              {demo.cardTitle.map((line) => (
-                <span key={line} className="block whitespace-nowrap">
-                  {line}
-                </span>
-              ))}
-            </h3>
-            <span className="relative z-[3] mt-auto self-start rounded-full bg-white px-7 py-3.5 text-[15px] font-bold text-[var(--df-primary-hover)] shadow-[0_8px_22px_rgba(11,31,74,0.3)] transition-transform group-active:scale-[.97]">
-              くわしく見る
+              <DemoCardMotion id={demo.id} />
             </span>
           </Link>
         </li>

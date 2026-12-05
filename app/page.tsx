@@ -1,16 +1,23 @@
 import type { Metadata } from 'next'
-import { HomeHub } from '@/components/home'
-import { homeHubMetadata } from '@/data/home/hub'
+import { ServicesHashScroll } from '@/components/services/hub/ServicesHashScroll'
+import { ServicesLp } from '@/components/services/hub/lp/ServicesLp'
+
+const description = '相談・設計からWeb・業務ツール・AI製作まで。課題の整理と実装を同じチームで一気通貫に伴走します。'
 
 export const metadata: Metadata = {
-  title: homeHubMetadata.title,
-  description: homeHubMetadata.description,
+  title: 'サービス | ideal',
+  description,
   openGraph: {
-    title: homeHubMetadata.title,
-    description: homeHubMetadata.description,
+    title: 'サービス | ideal',
+    description,
   },
 }
 
 export default function Home() {
-  return <HomeHub />
+  return (
+    <div className="min-h-screen bg-[var(--site-bg)]">
+      <ServicesHashScroll />
+      <ServicesLp />
+    </div>
+  )
 }

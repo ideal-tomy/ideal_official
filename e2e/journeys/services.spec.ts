@@ -9,8 +9,7 @@ test.describe('サービス導線', () => {
     await assertHomeServiceCardAndOpen(
       page,
       '/services/web-development',
-      'Webサイト・LP制作',
-      'Webサイト・LP',
+      'web',
     )
     await openConciergeFromFab(page)
   })
@@ -19,7 +18,7 @@ test.describe('サービス導線', () => {
     await assertHomeServiceCardAndOpen(
       page,
       '/services/ai-consulting',
-      'AI開発',
+      'ai',
     )
   })
 
@@ -27,7 +26,7 @@ test.describe('サービス導線', () => {
     await assertHomeServiceCardAndOpen(
       page,
       '/services/app-development',
-      'アプリ開発',
+      'app',
     )
   })
 })

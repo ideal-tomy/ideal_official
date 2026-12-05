@@ -57,6 +57,9 @@ export function ServicesLp() {
             <Link href="#examples" className="svc-btn">
               {servicesLpStart.cta}
             </Link>
+            <Link href="/demos" className="svc-btn">
+              デモを見る
+            </Link>
           </div>
         </section>
 

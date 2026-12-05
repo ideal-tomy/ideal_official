@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { TopFeaturedDemoId } from '@/data/demo-first/top-featured-demos'
 
-/** 傾いた端末の中。幅150pxでも動きが分かるよう、要素は2〜3個に絞る */
+/** 傾いた端末の中。スマホ幅でも動きが分かるよう、要素は2〜3個に絞る */
 const vars = (values: Record<string, string>) => values as CSSProperties
 
 const PHOTO_TONES = ['#9bb4d4', '#c4b395', '#8e9aab']

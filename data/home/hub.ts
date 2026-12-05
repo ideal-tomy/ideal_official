@@ -3,7 +3,7 @@
 export const homeHubLinks = {
   services: '/services',
   about: '/services#about',
-  examples: '/services#examples',
+  examples: '/demos',
   steps: '/services#steps',
   articles: '/articles',
   lab: '/lab',

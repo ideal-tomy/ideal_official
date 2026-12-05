@@ -21,8 +21,7 @@ export async function expectMainNav(page: Page) {
   await openSiteMenu(page)
   const nav = page.getByRole('navigation', { name: 'メインナビゲーション' })
   await expect(nav.getByRole('link', { name: 'トップ' })).toBeVisible()
-  await expect(nav.getByRole('link', { name: 'デモ一覧' })).toBeVisible()
-  await expect(nav.getByRole('link', { name: '活用イメージ' })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'デモ', exact: true })).toBeVisible()
   await expect(nav.getByRole('link', { name: 'LAB' })).toBeVisible()
   await expect(
     page.getByRole('link', { name: 'お問い合わせ' }).first(),
@@ -39,13 +38,13 @@ export async function assertHomeServiceCardAndOpen(
     | '/services/web-development'
     | '/services/ai-consulting'
     | '/services/app-development',
-  heading: string,
+  tabId: string,
 ) {
   await page.goto('/')
   await expect(
-    page.getByRole('heading', { name: /触って試せるシステム開発/ }),
+    page.getByRole('link', { name: 'デモを見る', exact: true }),
   ).toBeVisible()
   await page.goto(href)
-  await expect(page).toHaveURL(/\/services/)
-  await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+  await expect(page).toHaveURL((url) => url.pathname === '/' && url.hash === '#' + tabId)
+  await expect(page.locator('#svc-tab-' + tabId)).toHaveAttribute('aria-selected', 'true')
 }

@@ -15,20 +15,20 @@ idealのWebサイト・LP、業務ツール、AI開発を紹介し、動くデ�
 
 共通ヘッダーの主な導線は次のとおり。
 
-- `/` — トップハブ。コンセプトと各ページへの入口（デザインはサービス LP と同じ `svc-lp`）。詳細は `docs/TOP_HUB_PLAN.md` と `components/home/`、`data/home/hub.ts`
-- `/services` — 相談・設計、Webサイト・LP、AI、アプリ開発。進め方と効果の試算、事例（`#examples`）を含む
+- `/` — 相談・設計、Webサイト・LP、AI、アプリ開発。進め方と効果の試算を含む。旧 `/services` はトップへ転送する。
+- `/demos` — 「触って試せるシステム開発」の一覧。
 - `/lab` — 研究・実験領域
 - `/contact` — 問い合わせ
 
 ヘッダーとフッターの表示内容は、それぞれ
-`components/layout/Header.tsx` と `components/layout/Footer.tsx` を正本とする。
+`components/layout/FabDrawerNav.tsx` と `components/layout/Footer.tsx` を正本とする。
 
 ## コンテンツ
 
 ### デモ
 
-- トップのデモチラ見せ（最大3件）と代表デモ一覧データは `data/demo-first/top-featured-demos.ts` を正本とする。デモの本拠は `/services#examples`。
-- `/demo/intro/[id]` は代表デモの紹介ページを表示する。原稿は `data/demo-intro/stories.ts` を正本とする。一覧へ戻る導線は `/services#examples`。
+- デモ一覧の8件と掲載順は `data/demo-first/top-featured-demos.ts` を正本とする。旧 `/#demos` は `/demos` へ移る。
+- `/demo/intro/[id]` は代表デモの紹介ページを表示する。原稿は `data/demo-intro/stories.ts` を正本とする。一覧へ戻る導線は `/demos`。
 - デモLPの登録内容は `data/demo-lp/index.ts` と各設定ファイルを正本とする。
 - `/demo/w/[slug]` は業務・業種別のデモLPを表示する。
 - `/demo/[slug]` は能力別のデモLPを表示する。
@@ -45,8 +45,8 @@ idealのWebサイト・LP、業務ツール、AI開発を紹介し、動くデ�
 
 ### サービスとLAB
 
-- サービスの表示内容は `app/services/page.tsx`、`components/services/`、`data/services/`を正本とする。
-- `/services` のヒーローより下は LP の並び（できること、相談から運用保守までの5ステップ、開発ごとの進め方、効果の試算、相談）で、効果の試算はページ内の時間と費用の計算です。
+- サービスの表示内容は `app/page.tsx`、`components/services/`、`data/services/`を正本とする。
+- トップはサービス LP の並び（できること、相談から運用保守までの5ステップ、開発ごとの進め方、効果の試算、相談）で、効果の試算はページ内の時間と費用の計算です。
 - LABの表示内容は `app/lab/`、`components/lab/`、`data/lab/`を正本とする。
 - `/lab` は思想を読む1ページです。節は `#vision` から `#declaration` までで、末尾から計器へ進みます。
 - 計器は `/research/poc-instrument` の1ページです。旧詳細URL（`environment` `xi-instrument` `fork` `loop` `zkp` `gaps`）はそのページの該当箇所へ移ります。
@@ -59,8 +59,8 @@ URLの書き換えとリダイレクトは `next.config.ts` を唯一の正本�
 
 現在の主要な統合先は次のとおり。
 
-- `/flow`、`/cases`、`/estimate`、`/ai-capability-gallery`、`/how-we-work` → `/services`
-- 旧サービス詳細URL → `/services`内の対応セクション、または `/lab` の該当箇所
+- `/flow`、`/cases`、`/estimate`、`/ai-capability-gallery`、`/how-we-work` → `/`
+- 旧サービス詳細URL → トップ内の対応セクション、または `/lab` の該当箇所
 - 旧LABの下層URL → `/lab` の該当箇所
 - 一部の旧業種事例URL → 対応する `/demo/w/[slug]`
 

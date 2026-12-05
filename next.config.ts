@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/services',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/construction',
         destination: 'https://construction-demo-six.vercel.app/?brand=ideal',
         permanent: false,
@@ -41,37 +46,37 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/flow',
-        destination: '/services',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/cases',
-        destination: '/services',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/estimate',
-        destination: '/services',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/ai-capability-gallery',
-        destination: '/services',
+        destination: '/',
         permanent: true,
       },
       {
         source: '/services/web-development',
-        destination: '/services#web',
+        destination: '/#web',
         permanent: true,
       },
       {
         source: '/services/app-development',
-        destination: '/services#app',
+        destination: '/#app',
         permanent: true,
       },
       {
         source: '/services/ai-consulting',
-        destination: '/services#ai',
+        destination: '/#ai',
         permanent: true,
       },
       {

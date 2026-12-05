@@ -7,7 +7,9 @@ import { expectMainNav } from '../helpers'
  */
 test.describe('スモーク: ナビと redirect', () => {
   test('主要ナビが表示される', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
+    await expect(page.locator('#services-lp')).toHaveAttribute('data-ready', '')
     await expectMainNav(page)
   })
 

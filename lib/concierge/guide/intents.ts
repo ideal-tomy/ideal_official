@@ -46,7 +46,7 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
     ],
     answer:
       '触って確かめられるデモは、サービスページの事例に並べています。契約までの進め方は、同じページのステップにまとめています。',
-    primary: { label: 'デモを見る', href: '/services#examples' },
+    primary: { label: 'デモを見る', href: '/demos' },
     secondary: { label: '進め方を見る', href: '/services#steps' },
     showAsChip: true,
   },
@@ -131,7 +131,7 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
     ],
     answer:
       '提案書の往復より先に動くデモで認識を揃え、ツール単体ではなく意思決定の仕組みを作り、小さく出して現場と育てます。詳しくはトップの Reason をご覧ください。',
-    primary: { label: 'Reason を見る', href: '/#reason' },
+    primary: { label: 'Reason を見る', href: '/services#reason' },
     showAsChip: true,
   },
 }

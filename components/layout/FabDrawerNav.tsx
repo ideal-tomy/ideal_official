@@ -11,7 +11,8 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'トップ' },
-  { href: '/services', label: 'サービス' },
+  { href: '/#about', label: 'サービス' },
+  { href: '/demos', label: 'デモ' },
   { href: '/how-we-work', label: '導入の流れ' },
   { href: '/lab', label: 'LAB' },
   { href: '/contact', label: 'お問い合わせ' },
@@ -27,7 +28,7 @@ function NavLink({
   pathname: string
 }) {
   const active =
-    pathname === href || (href !== '/' && pathname.startsWith(href))
+    pathname === href.split('#')[0] || (href !== '/' && pathname.startsWith(href + '/'))
   return (
     <Link
       href={href}
@@ -48,7 +49,8 @@ export function FabDrawerNav() {
   const close = useCallback(() => setOpen(false), [])
 
   useEffect(() => {
-    close()
+    const frame = requestAnimationFrame(close)
+    return () => cancelAnimationFrame(frame)
   }, [pathname, close])
 
   useEffect(() => {
@@ -82,7 +84,10 @@ export function FabDrawerNav() {
 
           <ul className="flex flex-1 items-center justify-end gap-5 lg:gap-6">
             <li>
-              <NavLink href="/services" label="サービス" pathname={pathname} />
+              <NavLink href="/#about" label="サービス" pathname={pathname} />
+            </li>
+            <li>
+              <NavLink href="/demos" label="デモ" pathname={pathname} />
             </li>
             <li>
               <NavLink href="/how-we-work" label="導入の流れ" pathname={pathname} />

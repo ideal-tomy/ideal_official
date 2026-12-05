@@ -17,6 +17,7 @@ export function Footer() {
 
   const exploreLinks = [
     { href: '/', label: 'トップ' },
+    { href: '/demos', label: 'デモ' },
     { href: '/#articles', label: '現場の記事' },
     { href: '/contact', label: '問い合わせ' },
   ]
@@ -73,7 +74,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/services" scroll prefetch={false} className={linkClass}>
+                <Link href="/#about" scroll prefetch={false} className={linkClass}>
                   サービス内容
                 </Link>
               </li>

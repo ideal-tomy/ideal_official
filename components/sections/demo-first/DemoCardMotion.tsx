@@ -472,14 +472,14 @@ const SCENES: Record<TopFeaturedDemoId, () => ReactNode> = {
   'wholesale-quote': WholesaleScene,
 }
 
-/** PCのカード中央。デモごとの機能を、画面の例の動きで見せる */
+/** PCのカード右側。デモごとの機能を、画面の例の動きで見せる */
 export function DemoCardMotion({ id }: { id: TopFeaturedDemoId }) {
   const Scene = SCENES[id]
 
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-y-0 right-[286px] left-[300px] z-[1] hidden items-center justify-center lg:flex"
+      className="pointer-events-none hidden lg:flex lg:w-full lg:justify-center"
     >
       <Scene />
     </span>
