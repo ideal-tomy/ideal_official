@@ -1,53 +1,40 @@
-'use client'
+import { howWeWorkFlow } from '@/data/how-we-work'
 
-import { useId, useState } from 'react'
-import { howWeWorkFlow, type HowWeWorkFlowStep } from '@/data/how-we-work'
-
-function DetailCard({ step, no }: { step: HowWeWorkFlowStep; no: number }) {
-  return (
-    <article className="hww-detail" id={step.id}>
-      <h3 className="hww-detail__head">{`${no}. ${step.name}`}</h3>
-      <div className="hww-detail__body">
-        <ul>
-          {step.lines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-        <p className="hww-detail__boundary">
-          {step.boundary.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
-      </div>
-    </article>
-  )
+function Phrases({ phrases }: { phrases: readonly string[] }) {
+  return phrases.map((phrase) => <span className="hww-detail__phrase" key={phrase}>{phrase}</span>)
 }
 
-/** 5段の詳細。スマホでは閉じた状態で始まり、ボタンで開く */
 export function HowWeWorkFlowDetails() {
   const { details, steps } = howWeWorkFlow
-  const [open, setOpen] = useState(false)
-  const listId = useId()
 
   return (
-    <div className={`hww-details${open ? ' is-open' : ''}`}>
-      <button
-        type="button"
-        className="hww-details__toggle"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? details.close : details.open}
-      </button>
-      <section id={listId} className="hww-details__panel" aria-label={details.title}>
-        <h2 className="hww-sec-title">{details.title}</h2>
-        <div className="hww-details__grid">
-          {steps.map((step, index) => (
-            <DetailCard key={step.id} step={step} no={index + 1} />
-          ))}
-        </div>
-      </section>
-    </div>
+    <section className="hww-inner hww-sec hww-steps" aria-labelledby="hww-steps-title">
+      <h2 id="hww-steps-title" className="hww-sec-title">{details.title}</h2>
+      <ol className="hww-details">
+        {steps.map((step, index) => (
+          <li key={step.id} className="hww-detail">
+            <article id={step.id} tabIndex={-1} aria-labelledby={`${step.id}-title`}>
+              <div className="hww-detail__band" aria-hidden="true">
+                <span className="hww-detail__step">{index + 1}</span>
+                <span className="hww-detail__icon" />
+              </div>
+              <div className="hww-detail__copy">
+                <h3 id={`${step.id}-title`} className="hww-detail__head">
+                  <span><Phrases phrases={step.nameLines} /></span>
+                </h3>
+                <ul className="hww-detail__body">
+                  {step.lines.map((line) => <li key={line.join('')}><Phrases phrases={line} /></li>)}
+                </ul>
+                <p className="hww-detail__boundary">
+                  {step.boundary.map((line) => (
+                    <span key={line.join('')}><Phrases phrases={line} /></span>
+                  ))}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }

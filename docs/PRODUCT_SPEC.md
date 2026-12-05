@@ -47,6 +47,7 @@ idealのWebサイト・LP、業務ツール、AI開発を紹介し、動くデ�
 
 - サービスの表示内容は `app/page.tsx`、`components/services/`、`data/services/`を正本とする。
 - トップはサービス LP の並び（できること、相談から運用保守までの5ステップ、開発ごとの進め方、効果の試算、相談）で、効果の試算はページ内の時間と費用の計算です。
+- `/how-we-work` は依頼を検討する方向けに、悩み、契約ステップの詳細、規模別の進め方、金額・効果試算を掲載する。PCの右側ナビと、スマホの右端「契約の流れ」ボタンから5つのステップに移動できる。
 - LABの表示内容は `app/lab/`、`components/lab/`、`data/lab/`を正本とする。
 - `/lab` は思想を読む1ページです。節は `#vision` から `#declaration` までで、末尾から計器へ進みます。
 - 計器は `/research/poc-instrument` の1ページです。旧詳細URL（`environment` `xi-instrument` `fork` `loop` `zkp` `gaps`）はそのページの該当箇所へ移ります。
@@ -59,7 +60,7 @@ URLの書き換えとリダイレクトは `next.config.ts` を唯一の正本�
 
 現在の主要な統合先は次のとおり。
 
-- `/flow`、`/cases`、`/estimate`、`/ai-capability-gallery`、`/how-we-work` → `/`
+- `/flow`、`/cases`、`/estimate`、`/ai-capability-gallery` → `/`
 - 旧サービス詳細URL → トップ内の対応セクション、または `/lab` の該当箇所
 - 旧LABの下層URL → `/lab` の該当箇所
 - 一部の旧業種事例URL → 対応する `/demo/w/[slug]`
