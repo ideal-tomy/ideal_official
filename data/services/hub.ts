@@ -389,7 +389,6 @@ export const servicesLpStart = {
 export const servicesLpExamples = {
   eyebrow: '開発ごとの進め方',
   heading: ['Web・アプリ・AIの、', '進め方を見る。'],
-  panelBar: '進め方のイメージ',
   lastLabel: 'この開発の効果を試算する ↓',
   tabs: [
     {

@@ -6,7 +6,7 @@ import {
   type ServicesLpExampleTab,
   type ServicesLpTabId,
 } from '@/data/services/hub'
-import { Eyebrow, LpHeading } from './ServicesLpParts'
+import { Eyebrow } from './ServicesLpParts'
 
 const tabs: readonly ServicesLpExampleTab[] = servicesLpExamples.tabs
 
@@ -25,7 +25,6 @@ function scrollBehavior(): ScrollBehavior {
 
 export function ServicesLpExamples() {
   const [tabId, setTabId] = useState<ServicesLpTabId>('web')
-  const storyRef = useRef<HTMLDivElement>(null)
   const railRef = useRef<HTMLDivElement>(null)
 
   const syncFromHash = useCallback((scroll: boolean) => {
@@ -66,7 +65,6 @@ export function ServicesLpExamples() {
     <section id="examples" className="svc-w svc-sec svc-examples">
       <div className="svc-wrap">
         <Eyebrow>{servicesLpExamples.eyebrow}</Eyebrow>
-        <LpHeading lines={servicesLpExamples.heading} />
 
         <div className="svc-tabs" role="tablist" aria-label="開発の種類">
           {tabs.map((t) => (
@@ -87,43 +85,40 @@ export function ServicesLpExamples() {
         </div>
 
         <div
-          ref={storyRef}
-          className="svc-win svc-story-win"
+          className="svc-story-panel"
           id="svc-story-panel"
           role="tabpanel"
           aria-labelledby={`svc-tab-${tab.id}`}
         >
-          <div className="svc-win__bar">
-            <span>{servicesLpExamples.panelBar}</span>
-          </div>
-
-          <div className="svc-story">
-            <div className="svc-story-rail-wrap">
-              <div ref={railRef} className="svc-story-rail" aria-label="進め方の段">
-                {tab.steps.map((item) => (
-                  <article key={item.label} className="svc-story-slide">
-                    <h4 className="svc-story-slide__label">{item.label}</h4>
-                    <p className="svc-story-slide__example">{item.docTitle}</p>
-                    <ol className="svc-story-slide__list">
-                      {item.rows.map((row) => (
+          <div className="svc-story-rail-wrap">
+            <div ref={railRef} className="svc-story-rail" aria-label="進め方の段">
+              {tab.steps.map((item) => (
+                <article key={item.label} className="svc-story-slide svc-win">
+                  <div className="svc-win__bar">
+                    <span>{item.label}</span>
+                  </div>
+                  <div className="svc-story-slide__body">
+                    <ul className="svc-story-slide__list">
+                      {item.rows.map((row, index) => (
                         <li
                           key={`${row.label}-${row.value}`}
-                          className={row.hit ? 'svc-story-slide__list-hit' : undefined}
+                          className={`svc-story-slide__item${row.hit ? ' svc-story-slide__item--hit' : ''}`}
                         >
-                          {row.value}
+                          <span className="svc-story-slide__num">{index + 1}</span>
+                          <span className="svc-story-slide__text">{row.value}</span>
                         </li>
                       ))}
-                    </ol>
-                  </article>
-                ))}
-              </div>
+                    </ul>
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
 
-            <div className="svc-story-foot">
-              <button type="button" className="svc-btn" onClick={scrollToRoi}>
-                {servicesLpExamples.lastLabel}
-              </button>
-            </div>
+          <div className="svc-story-foot">
+            <button type="button" className="svc-btn" onClick={scrollToRoi}>
+              {servicesLpExamples.lastLabel}
+            </button>
           </div>
         </div>
       </div>
