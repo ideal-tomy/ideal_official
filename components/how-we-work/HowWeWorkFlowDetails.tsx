@@ -1,9 +1,5 @@
 import { howWeWorkFlow } from '@/data/how-we-work'
 
-function Phrases({ phrases }: { phrases: readonly string[] }) {
-  return phrases.map((phrase) => <span className="hww-detail__phrase" key={phrase}>{phrase}</span>)
-}
-
 export function HowWeWorkFlowDetails() {
   const { details, steps } = howWeWorkFlow
 
@@ -20,16 +16,14 @@ export function HowWeWorkFlowDetails() {
               </div>
               <div className="hww-detail__copy">
                 <h3 id={`${step.id}-title`} className="hww-detail__head">
-                  <span><Phrases phrases={step.nameLines} /></span>
+                  {step.nameParts ? (
+                    <span>
+                      {step.nameParts.map((part) => <span className="hww-detail__title-part" key={part}>{part}</span>)}
+                    </span>
+                  ) : step.name}
                 </h3>
-                <ul className="hww-detail__body">
-                  {step.lines.map((line) => <li key={line.join('')}><Phrases phrases={line} /></li>)}
-                </ul>
-                <p className="hww-detail__boundary">
-                  {step.boundary.map((line) => (
-                    <span key={line.join('')}><Phrases phrases={line} /></span>
-                  ))}
-                </p>
+                <p className="hww-detail__body">{step.body}</p>
+                <p className="hww-detail__boundary">{step.boundary}</p>
               </div>
             </article>
           </li>

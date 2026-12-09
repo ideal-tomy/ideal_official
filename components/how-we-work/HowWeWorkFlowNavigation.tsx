@@ -108,7 +108,7 @@ export function HowWeWorkFlowNavigation() {
               <span className="hww-flow-number" aria-hidden="true">{index + 1}</span>
               <span>
                 <strong>{step.name}</strong>
-                {showDetails && <small>{step.boundary.flat().join('')}</small>}
+                {showDetails && <small>{step.boundary}</small>}
               </span>
             </a>
           </li>

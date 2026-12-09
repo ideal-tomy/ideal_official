@@ -190,6 +190,7 @@ export type ServicesLpExampleTab = {
   id: ServicesLpTabId
   service: string
   label: string
+  /** 詳細ページ・画像プロンプト用（トップの進め方セクションでは未使用） */
   title: string
   sub: string
   steps: readonly [ServicesLpExampleStep, ServicesLpExampleStep, ServicesLpExampleStep]
@@ -206,7 +207,7 @@ export const servicesLpTopics = [
 
 export const servicesLpAbout = {
   eyebrow: 'idealについて',
-  heading: ['何を作るか決まる前から、', '一つの仕事で始められる。'],
+  heading: ['相談・開発・運用保守', '気になる業務からはじめられる'],
   body: '相談だけで終えても、製作に進んでも、同じチームが続けて担当します。課題の整理から、Webサイト、業務アプリ、AIまで、触れる形で方向を合わせます。',
   cards: [
     {
@@ -388,7 +389,7 @@ export const servicesLpStart = {
 export const servicesLpExamples = {
   eyebrow: '開発ごとの進め方',
   heading: ['Web・アプリ・AIの、', '進め方を見る。'],
-  body: '5ステップは同じでも、作るものによって、確かめることが変わります。開発ごとに、三つの段で順に見られます。',
+  panelBar: '進め方のイメージ',
   lastLabel: 'この開発の効果を試算する ↓',
   tabs: [
     {
@@ -396,17 +397,17 @@ export const servicesLpExamples = {
       service: 'Webサイト・LP',
       label: '構成から公開まで',
       title: '構成を決めてから、作って公開する',
-      sub: '例：設備メンテナンス会社のサービス紹介サイト',
+      sub: '問い合わせにつなげたい会社サイトの場合',
       steps: [
         {
           label: '構成を決める',
           docTitle: 'ページの構成案',
           heading: '誰に、何を、どの順で伝えるか。',
           rows: [
-            { label: '読む人', value: '設備の担当者と購買担当' },
-            { label: '最初に見せる', value: '対応できる設備と地域' },
-            { label: '次に見せる', value: '料金の目安と事例' },
-            { label: '載せない', value: '会員ページ（次の段階）', hit: true },
+            { label: '読む人', value: '問い合わせする人と決裁者' },
+            { label: '最初に見せる', value: 'できることと強み' },
+            { label: '次に見せる', value: '料金の目安と実績' },
+            { label: '載せない', value: '会員向けページ（次の段階）', hit: true },
           ],
           sideTitle: '構成を一枚にする',
           sideText: 'ページの順番と、各ページで伝えることを決めます。',
@@ -458,7 +459,7 @@ export const servicesLpExamples = {
       service: 'アプリ開発',
       label: '手順から画面まで',
       title: 'いまの手順から、使う画面を作る',
-      sub: '例：Excelと紙で受付を管理している事務所',
+      sub: '同じ内容を、紙・Excel・チャットに何度も書いている場合',
       steps: [
         {
           label: '手順を整理する',
@@ -521,25 +522,24 @@ export const servicesLpExamples = {
       service: 'AI開発',
       label: '検証から改善まで',
       title: 'デモで確かめてから、業務に入れる',
-      sub: '例：規程やマニュアルへの質問が多い総務',
+      sub: '規程やマニュアルの質問が、担当に集中している場合',
       steps: [
         {
           label: 'デモで確かめる',
-          docTitle: 'サンプルでの確認',
+          docTitle: '試しでの確認',
           heading: '答え方を、先に触って確かめる。',
           rows: [
-            { label: '使うデータ', value: 'サンプルの規程' },
-            { label: '試す質問', value: '在宅勤務、休暇、経費' },
+            { label: '試す内容', value: '社内に近い質問のパターン' },
             { label: '答え方', value: '答えと、根拠の条文を出す' },
-            { label: '確かめる点', value: '自社の質問に近いか', hit: true },
+            { label: '確かめる点', value: '担当への転送のしかた', hit: true },
+            { label: '判断', value: '本番の範囲に進むか' },
           ],
           sideTitle: 'デモで試す',
-          sideText: '社内の資料を使う前に、答え方を確かめます。',
+          sideText: '自社の資料を入れる前に、答え方と操作感を確かめます。',
           action: 'デモで質問する',
           result: {
             title: '自社に合いそうかを、費用をかける前に判断します。',
             body: '合わなければ、ここで止めても構いません。',
-            source: 'サンプルデータのデモで確認します。',
           },
         },
         {
@@ -565,9 +565,9 @@ export const servicesLpExamples = {
           docTitle: '使い始めて1か月',
           heading: '答えられなかった質問から直す。',
           rows: [
-            { label: '根拠つきの回答', value: '52件' },
-            { label: '答えられなかった', value: '8件', hit: true },
-            { label: '次の改善', value: '古い通知を資料に追加' },
+            { label: 'よくある質問', value: '手続きと条件に答える' },
+            { label: '足りなかった', value: '古い資料・個別の事情', hit: true },
+            { label: '次の改善', value: '資料の追加と範囲の見直し' },
           ],
           sideTitle: '資料を足す',
           sideText: '答えられなかった質問から、足りない資料を探します。',
@@ -575,7 +575,6 @@ export const servicesLpExamples = {
           result: {
             title: '資料を足した理由を、記録に残します。',
             body: '規程が変わったときも、どこを直すかが分かります。',
-            source: '数値は説明用の例です。',
           },
         },
       ],
