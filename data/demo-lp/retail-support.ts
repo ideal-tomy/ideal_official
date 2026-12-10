@@ -16,6 +16,7 @@ import { GALLERY_BASE } from '@/data/ai-capability-gallery/capabilities'
  */
 const slug = 'retail-support'
 const hubUrl = EXTERNAL_DEMO_URLS.retail
+const demoScreens = '/images/demos/customer-support'
 const galleryPredict = `${GALLERY_BASE}/data-to-prediction`
 const galleryWorkflow = `${GALLERY_BASE}/workflow-to-automation`
 
@@ -47,8 +48,8 @@ export const retailSupportLp: LpConfig = {
       description:
         '商品・予約・返品などよくある質問に、チャット案内で答えます。必要なときだけ有人へつなげます。',
       image: {
-        src: '/images/lp/retail.png',
-        alt: '小売・サービス案内デモのイメージ',
+        src: `${demoScreens}/detail-overview.jpg`,
+        alt: '東和ライフストアの案内チャット画面',
       },
     },
     noindex: false,
@@ -73,9 +74,8 @@ export const retailSupportLp: LpConfig = {
       },
     ],
     visual: {
-      src: '/images/lp/retail.png',
-      alt: '店舗・サービス案内のイメージ',
-      note: '※画像はイメージです',
+      src: `${demoScreens}/detail-overview.jpg`,
+      alt: '東和ライフストアの案内チャットデモ',
       fit: 'contain',
       videoSrc: '/videos/demo-lp/retail-support.mp4',
     },
@@ -253,7 +253,7 @@ export const retailSupportLp: LpConfig = {
   resultTabs: {
     sectionLabel: '実際の利用イメージ',
     headline: '質問 → 自動案内 → 必要なら有人。',
-    note: '※掲載画面はイメージです。',
+    note: '公開デモのサンプル画面です。',
     tabs: [
       {
         id: 'field',
@@ -261,31 +261,31 @@ export const retailSupportLp: LpConfig = {
         surface: 'mobile',
         caption: 'チャットやウェブから、よくある質問を入力します。',
         image: {
-          src: '/images/lp/customer.png',
-          alt: '顧客が問い合わせるイメージ',
-          note: '※画像はイメージです',
+          src: `${demoScreens}/detail-01.jpg`,
+          alt: 'よくある質問を選べるチャット画面',
+          maxWidth: 390,
         },
       },
       {
         id: 'office',
         label: '案内',
         surface: 'dashboard',
-        caption: '定型の答えを即返し、スコアや履歴を残せます。',
+        caption: '配送状況の確認方法と、根拠になる案内を表示します。',
         image: {
-          src: '/images/lp/retail.png',
-          alt: '自動案内のイメージ',
-          note: '※画像はイメージです',
+          src: `${demoScreens}/detail-02.jpg`,
+          alt: 'チャットが配送状況の確認方法を案内する画面',
+          maxWidth: 390,
         },
       },
       {
         id: 'deliverable',
         label: '有人',
         surface: 'document',
-        caption: '複雑な案件だけ、担当者へ引き継ぎます。',
+        caption: '担当者へ相談する場合の引き継ぎ画面を確認できます。',
         image: {
-          src: '/images/lp/workflow_prosess.png',
-          alt: '有人引き継ぎのイメージ',
-          note: '※画像はイメージです',
+          src: `${demoScreens}/detail-03.jpg`,
+          alt: '有人サポートへの接続を案内するデモ画面',
+          maxWidth: 390,
         },
       },
     ],

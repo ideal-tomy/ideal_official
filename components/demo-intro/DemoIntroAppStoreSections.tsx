@@ -71,16 +71,18 @@ export function DemoIntroAudienceBand({ view, demoHref, ctaLabel }: AudienceBand
         </div>
 
         <div className="flex w-full min-w-0 flex-col items-center">
-          <div className="w-full min-w-0 max-w-[520px]">
-            <Image
-              src="/images/cases/cases-hero-visual04.png"
-              alt="現場の写真整理と、管理画面のイメージ"
-              width={1920}
-              height={1080}
-              unoptimized
-              className="h-auto w-full max-w-full"
-            />
-          </div>
+          {view.audienceImage ? (
+            <div className="w-full min-w-0 max-w-[520px]">
+              <Image
+                src={view.audienceImage.src}
+                alt={view.audienceImage.alt}
+                width={view.audienceImage.width}
+                height={view.audienceImage.height}
+                unoptimized
+                className="h-auto w-full max-w-full"
+              />
+            </div>
+          ) : null}
 
           <ul
             className="mt-7 flex w-full max-w-full flex-wrap justify-center gap-2"

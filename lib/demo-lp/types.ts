@@ -209,7 +209,7 @@ export interface ResultTab {
   label: string
   surface?: 'mobile' | 'dashboard' | 'document'
   caption: string
-  image: Asset
+  image: Asset & { maxWidth?: number }
 }
 
 /** 単発ショット or 役割別タブ（W型は tabs を推奨） */

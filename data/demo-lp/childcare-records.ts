@@ -14,6 +14,7 @@ import { EXTERNAL_DEMO_URLS } from '@/data/demo-first/portfolio'
  */
 const slug = 'childcare-records'
 const hubUrl = EXTERNAL_DEMO_URLS.childcare
+const demoScreens = '/images/demos/childcare-records'
 
 const labor = {
   people: 15,
@@ -49,8 +50,8 @@ export const childcareRecordsLp: LpConfig = {
       description:
         '対応しながら口頭で数行残すと、報告書の下書きと保護者連絡の文案がそろいます。園のマニュアルのどこに沿った対応かも一緒に残ります。',
       image: {
-        src: '/images/SafeChild.png',
-        alt: '保育記録デモのイメージ',
+        src: `${demoScreens}/detail-overview.jpg`,
+        alt: '保育記録デモの報告書画面',
       },
     },
     noindex: false,
@@ -77,9 +78,8 @@ export const childcareRecordsLp: LpConfig = {
       },
     ],
     visual: {
-      src: '/images/SafeChild.png',
-      alt: '保育の報告書・記録デモ画面',
-      note: '※画像はイメージです',
+      src: `${demoScreens}/detail-overview.jpg`,
+      alt: '保育記録デモの報告書画面',
       fit: 'contain',
       videoSrc: '/videos/demo-lp/childcare-records.mp4',
     },
@@ -285,7 +285,7 @@ export const childcareRecordsLp: LpConfig = {
   resultTabs: {
     sectionLabel: '実際の利用イメージ',
     headline: 'その場で残した数行が、報告書の形になります。',
-    note: '※掲載画面はイメージです。',
+    note: '公開デモのサンプル画面です。',
     tabs: [
       {
         id: 'memo',
@@ -293,9 +293,9 @@ export const childcareRecordsLp: LpConfig = {
         surface: 'mobile',
         caption: '出来事を口頭で数行残すと、報告書の形に整えます。',
         image: {
-          src: '/images/lp/childcare-records/incident-to-draft.svg',
-          alt: 'その場の記録から報告書下書きへ',
-          note: '※図はイメージです',
+          src: `${demoScreens}/detail-01.jpg`,
+          alt: '出来事を声でメモする画面',
+          maxWidth: 390,
         },
       },
       {
@@ -304,9 +304,9 @@ export const childcareRecordsLp: LpConfig = {
         surface: 'document',
         caption: '対象・時刻・対応・保護者連絡の文案が、帳票に並びます。',
         image: {
-          src: '/images/lp/childcare-records/report-draft.svg',
+          src: `${demoScreens}/detail-02.jpg`,
           alt: 'インシデント報告書の下書き。対象・時刻・対応・保護者連絡文案が並ぶ',
-          note: '※図はイメージです',
+          maxWidth: 390,
         },
       },
       {
@@ -315,9 +315,9 @@ export const childcareRecordsLp: LpConfig = {
         surface: 'dashboard',
         caption: '園のマニュアルの引用が付き、人が確認して確定します。',
         image: {
-          src: '/images/lp/childcare-records/rule-cited-report.svg',
+          src: `${demoScreens}/detail-03.jpg`,
           alt: 'ルール引用付きの報告書',
-          note: '※図はイメージです',
+          maxWidth: 390,
         },
       },
     ],

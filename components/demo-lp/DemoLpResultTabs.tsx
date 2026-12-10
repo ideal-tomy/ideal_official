@@ -82,6 +82,7 @@ export function DemoLpResultTabs({
           <img
             src={active.image.src}
             alt={active.image.alt}
+            style={{ maxWidth: active.image.maxWidth }}
             className="mx-auto w-full rounded-xl border border-[var(--lp-ink)]/10 object-cover shadow-sm"
           />
           {(active.image.note || note) && (
