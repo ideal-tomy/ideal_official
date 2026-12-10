@@ -104,6 +104,6 @@ export function getTopFeaturedDemo(id: string): TopFeaturedDemo | undefined {
   return TOP_FEATURED_DEMOS.find((demo) => demo.id === id)
 }
 
-export function demoIntroHref(id: TopFeaturedDemoId): string {
+export function demoIntroHref(id: string): string {
   return `/demo/intro/${id}`
 }

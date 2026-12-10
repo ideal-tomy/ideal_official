@@ -9,7 +9,7 @@ const tocItems = demosPageCards.map(({ id, title }) => ({ id, title }))
 
 export const metadata: Metadata = {
   title,
-  description: '現場写真の整理、案内チャット、シフト作成、品質管理、介護記録のデモを紹介します。',
+  description: '建設・接客・飲食・製造・介護・物流・保育・防災の業務を、実際に触って試せる10件のデモで紹介します。',
 }
 
 export default function DemosPage() {

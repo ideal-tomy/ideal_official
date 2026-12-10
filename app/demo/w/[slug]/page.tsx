@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { demosPageCards, demosPageCardHref } from '@/data/demo-first/demos-page'
 import { getDemoLp, listWorkflowLpSlugs } from '@/data/demo-lp'
 import { assertLpConfig } from '@/lib/demo-lp/assert'
 import { DemoLpClient } from '@/components/demo-lp/DemoLpClient'
@@ -44,5 +46,18 @@ export default async function WorkflowDemoLpPage({ params }: PageProps) {
     console.error(`LpConfig issues for ${slug}:`, errors)
   }
 
-  return <DemoLpClient slug={slug} />
+  const card = demosPageCards.find(({ href }) => href === cfg.delivery.publicPath)
+
+  return (
+    <>
+      {card && (
+        <div className="mx-auto w-[min(100%-40px,1080px)] py-4">
+          <Link href={demosPageCardHref(card.id)} className="text-sm font-bold hover:underline">
+            ← デモ一覧へ
+          </Link>
+        </div>
+      )}
+      <DemoLpClient slug={slug} />
+    </>
+  )
 }

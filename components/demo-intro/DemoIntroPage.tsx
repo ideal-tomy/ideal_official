@@ -1,15 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  demoIntroHref,
-  type TopFeaturedDemo,
-} from '@/data/demo-first/top-featured-demos'
+import { demoIntroHref } from '@/data/demo-first/top-featured-demos'
+import type { DemoIntro } from '@/data/demo-intro/demos'
 import type { DemoIntroImage, DemoIntroStory } from '@/data/demo-intro/stories'
 
 type Props = {
-  demo: TopFeaturedDemo
+  demo: DemoIntro
   story: DemoIntroStory
-  related: TopFeaturedDemo[]
+  related: DemoIntro[]
+  backHref: string
 }
 
 const sectionTitle =
@@ -23,7 +22,7 @@ function Lines({ lines }: { lines: string[] }) {
   ))
 }
 
-function TryButton({ demo, label }: { demo: TopFeaturedDemo; label: string }) {
+function TryButton({ demo, label }: { demo: DemoIntro; label: string }) {
   return (
     <a
       href={demo.tryHref}
@@ -57,13 +56,13 @@ function StepImage({ image, alt }: { image: DemoIntroImage; alt: string }) {
 }
 
 /** /demo/intro/[id] — トップの代表デモから開く紹介ページ */
-export function DemoIntroPage({ demo, story, related }: Props) {
+export function DemoIntroPage({ demo, story, related, backHref }: Props) {
   return (
     <article className="bg-[var(--df-bg)] pb-16 text-[var(--df-text)]">
       <div className="mx-auto w-[min(100%-40px,1080px)]">
         <div className="flex items-center justify-between gap-4 py-4 text-xs text-[var(--site-fg-muted)]">
           <Link
-            href="/demos"
+            href={backHref}
             className="font-bold text-[var(--df-primary)] hover:text-[var(--df-primary-hover)]"
           >
             ← 一覧へ

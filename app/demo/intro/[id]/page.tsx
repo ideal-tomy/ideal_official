@@ -1,11 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DemoIntroPage } from '@/components/demo-intro/DemoIntroPage'
-import {
-  getTopFeaturedDemo,
-  getTopFeaturedDemos,
-  type TopFeaturedDemo,
-} from '@/data/demo-first/top-featured-demos'
+import { demosPageCards, demosPageCardHref } from '@/data/demo-first/demos-page'
+import { demoIntros, getDemoIntro } from '@/data/demo-intro/demos'
 import { DEMO_INTRO_STORIES } from '@/data/demo-intro/stories'
 
 type PageProps = {
@@ -15,12 +12,12 @@ type PageProps = {
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getTopFeaturedDemos().map((demo) => ({ id: demo.id }))
+  return demoIntros.map((demo) => ({ id: demo.id }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params
-  const demo = getTopFeaturedDemo(id)
+  const demo = getDemoIntro(id)
   if (!demo) return {}
   const story = DEMO_INTRO_STORIES[demo.id]
   const title = `${demo.plain}｜ideal`
@@ -38,12 +35,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DemoIntroRoute({ params }: PageProps) {
   const { id } = await params
-  const demo = getTopFeaturedDemo(id)
+  const demo = getDemoIntro(id)
   if (!demo) notFound()
   const story = DEMO_INTRO_STORIES[demo.id]
-  const related = story.related
-    .map((relatedId) => getTopFeaturedDemo(relatedId))
-    .filter((item): item is TopFeaturedDemo => item !== undefined)
+  const related = story.related.map(getDemoIntro).filter((item) => item !== undefined)
+  const backHref = demosPageCards.some((card) => card.id === id) ? demosPageCardHref(id) : '/demos'
 
-  return <DemoIntroPage demo={demo} story={story} related={related} />
+  return <DemoIntroPage demo={demo} story={story} related={related} backHref={backHref} />
 }

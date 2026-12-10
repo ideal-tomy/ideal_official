@@ -1,7 +1,7 @@
-import type { TopFeaturedDemoId } from '@/data/demo-first/top-featured-demos'
+import type { DemoIntroId } from '@/data/demo-intro/demos'
 
 /**
- * /demo/intro/[id] の原稿。axeon_demo_selection の各 *-story.js を写したもの。
+ * /demo/intro/[id] の原稿。
  */
 
 export type DemoIntroImage = {
@@ -32,13 +32,115 @@ export type DemoIntroStory = {
   conditions: string[]
   closingTitle: string
   closing: string
-  related: TopFeaturedDemoId[]
+  related: DemoIntroId[]
 }
 
 const phone = (src: string): DemoIntroImage => ({ src, width: 780, height: 1688 })
 const wide = (src: string): DemoIntroImage => ({ src, width: 1280, height: 720 })
 
-export const DEMO_INTRO_STORIES: Record<TopFeaturedDemoId, DemoIntroStory> = {
+const consoleImage = (src: string): DemoIntroImage => ({ src, width: 1280, height: 800 })
+
+export const DEMO_INTRO_STORIES: Record<DemoIntroId, DemoIntroStory> = {
+  shift: {
+    eyebrow: '飲食店のシフト管理',
+    title: ['希望を集めて、', 'シフト案をつくる。'],
+    intro: ['スタッフの希望を受け取り、店長画面で割当案を確認。', '確定後に欠勤が出た場合の対応も試せます。'],
+    cta: 'シフト管理デモを開く',
+    heroImage: phone('/images/demos/shift/01.jpg'),
+    previewTitle: '希望提出からシフトの確定まで',
+    meta: [['対象', '店舗スタッフ・店長'], ['操作', 'スタッフ・店長の切り替え'], ['最終確認', '店長が行う']],
+    steps: [
+      {
+        headline: 'スタッフが希望を出す',
+        subtitle: 'スタッフ画面で勤務を希望する枠と提出状況を確認します。',
+        image: phone('/images/demos/shift/01.jpg'),
+        alt: '勤務希望を入力するスタッフ画面',
+      },
+      {
+        headline: '店長が割当案を確認する',
+        subtitle: '同じ店舗の店長画面に切り替え、希望と条件に沿う割当案を確認して確定します。',
+        image: phone('/images/demos/shift/02.jpg'),
+        alt: '店長がシフト案を確認する画面',
+      },
+    ],
+    changes: [
+      ['スタッフごとに希望を聞いて転記する', '提出状況と希望を画面で確認する'],
+      ['割当を一枠ずつ組む', '割当案から調整が必要な枠を見つける'],
+      ['欠勤の連絡を受けて代わりを探す', '欠勤時の候補と連絡の流れを確認する'],
+    ],
+    conditionSummary: ['架空店舗「みなと屋」のシナリオで試せます。', '通知や代替スタッフへの打診はデモ内の演出です。'],
+    conditionTitle: 'サンプルの進め方',
+    conditions: ['初期画面では主人公の希望が提出済みです。店長タブで横浜西口店を選ぶと、同じ店舗で続きを確認できます。'],
+    closingTitle: '店長画面でシフト案を確認する',
+    closing: 'スタッフと店長を切り替えて、それぞれの画面で何を確認するか試せます。',
+    related: ['logistics-dispatch'],
+  },
+  'field-dandori': {
+    eyebrow: '電気工事の現場準備',
+    title: ['電気工事に必要な', '段取りを確認する。'],
+    intro: ['サンプル現場を選び、工事内容と作業日から必要な準備を確認。', '申請、人員、書類を作業日から逆算して見渡せます。'],
+    cta: '現場ダンドリを開く',
+    heroImage: consoleImage('/images/demos/field-dandori/02.jpg'),
+    previewTitle: '現場の入力から申請・手配の確認まで',
+    meta: [['対象', '電気工事の現場責任者・事務担当'], ['入力', '住所・工事種別・作業日'], ['確認するもの', '申請・人員・書類']],
+    steps: [
+      {
+        headline: 'サンプル現場を選ぶ',
+        subtitle: '道玄坂の建柱工事などを選ぶと、住所や工事種別が入力されます。',
+        image: consoleImage('/images/demos/field-dandori/01.jpg'),
+        alt: 'サンプル現場と作業条件の入力画面',
+      },
+      {
+        headline: '段取り案を確認する',
+        subtitle: '必要な申請、職種別の人員、書類と作業日までの日程を確認します。',
+        image: consoleImage('/images/demos/field-dandori/02.jpg'),
+        alt: '申請、人員、書類を並べた段取り案',
+      },
+    ],
+    changes: [
+      ['窓口と必要書類を別々に調べる', '現場条件に応じた準備の候補をまとめて確認する'],
+      ['作業日を決めてから個別に手配する', '作業日から逆算した日程を見て手配する'],
+    ],
+    conditionSummary: ['窓口、期限、人員数はサンプル値です。', '実際の工事では所轄窓口と現場条件を確認してください。'],
+    conditionTitle: 'サンプル値の扱い',
+    conditions: ['許可窓口や提出期限は道路の種別や所轄の運用で異なります。申請書の表示は下書きです。'],
+    closingTitle: 'サンプル現場で段取りを見る',
+    closing: '現場を選び、「段取りを生成する」を押すと準備項目を確認できます。',
+    related: ['construction-record', 'approval-inspection'],
+  },
+  'disaster-facilities': {
+    eyebrow: '自治体の防災施設管理',
+    title: ['日頃の点検記録から、', '避難所の開設条件を確認する。'],
+    intro: ['平常時の点検期限と災害時の開設判定を切り替えて確認。', '現場画像と関連する点検記録を見ながら、判断の根拠を追えます。'],
+    cta: '防災施設コンソールを開く',
+    heroImage: consoleImage('/images/demos/disaster-facilities/01.jpg'),
+    previewTitle: '点検記録から開設判断の根拠まで',
+    meta: [['対象', '自治体の防災担当・施設管理担当'], ['シナリオ', '架空自治体に台風が接近'], ['操作', '平常時・災害時の切り替え']],
+    steps: [
+      {
+        headline: '施設一覧で点検・開設状況を見る',
+        subtitle: '総合体育館や公民館を選び、平常時の点検期限と災害時の開設判定・収容定員を確認します。',
+        image: consoleImage('/images/demos/disaster-facilities/01.jpg'),
+        alt: '防災施設の一覧と開設判定',
+      },
+      {
+        headline: '開設条件の根拠を確認する',
+        subtitle: 'インシデント画面で搬入口の車両、非常口の備品、発電機の点検記録を照合します。',
+        image: consoleImage('/images/demos/disaster-facilities/02.jpg'),
+        alt: '開設条件と関連する点検記録を表示したインシデント画面',
+      },
+    ],
+    changes: [
+      ['施設ごとに点検簿や写真を探す', '施設一覧から関係する画像と記録を開く'],
+      ['判定結果だけを共有する', '開設条件とその根拠を合わせて確認する'],
+    ],
+    conditionSummary: ['架空自治体「翠嶺市」の施設データで試せます。', '開設判定と画像はデモ用のシナリオです。'],
+    conditionTitle: 'デモで使う施設データ',
+    conditions: ['画面上の施設名、点検期限、収容定員、開設記録はサンプルです。実際の避難情報は自治体の案内を確認してください。'],
+    closingTitle: '平常時と災害時の表示を切り替える',
+    closing: '公開デモの施設一覧から、点検状況と開設判断に必要な情報を確認できます。',
+    related: ['gym-facility', 'quality-incident'],
+  },
   'construction-record': {
     eyebrow: '建設・現場の業務改善',
     title: ['現場写真から、', '報告書まで。'],

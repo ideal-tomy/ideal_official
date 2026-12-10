@@ -1,6 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const ids = ['construction-record', 'customer-support', 'shift', 'quality-incident', 'kaigo-handoff']
+const ids = [
+  'construction-record',
+  'customer-support',
+  'shift',
+  'quality-incident',
+  'kaigo-handoff',
+  'logistics-dispatch',
+  'approval-inspection',
+  'childcare-records',
+  'field-dandori',
+  'disaster-facilities',
+]
 
 async function expectActiveCard(page: Page, id: string) {
   const anchor = page.locator(`#demo-${id}`)
@@ -20,7 +31,7 @@ test('PCの目次からすべてのカードへ移動し、末尾から先頭に
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/demos')
   const toc = page.getByRole('navigation', { name: 'デモ目次' })
-  await expect(toc.getByRole('link')).toHaveCount(5)
+  await expect(toc.getByRole('link')).toHaveCount(ids.length)
   for (const id of [...ids, ids[0]]) {
     const link = toc.locator(`a[href="#demo-${id}"]`)
     await link.click()

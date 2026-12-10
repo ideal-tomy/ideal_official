@@ -28,6 +28,8 @@ export const EXTERNAL_DEMO_URLS = {
   ocrConstruction: 'https://construction-demo-six.vercel.app/report?brand=ideal',
   care: 'https://kaigo-operation-demo.vercel.app/',
   retail: 'https://customer-support-demo-lime.vercel.app/',
+  shift: 'https://shift-demo-ten.vercel.app/',
+  disasterFacilities: 'https://disaster-prevention-demo.vercel.app/',
   manufacturing: 'https://product-flow-jet.vercel.app/manufacturing',
   /** TOP §03 製造カード用（ideal ブランディング版） */
   manufacturingIdeal: 'https://product-flowideal.vercel.app/manufacturing',
@@ -42,9 +44,8 @@ export const EXTERNAL_DEMO_URLS = {
   /** 保育支援・報告 */
   childcare: 'https://childcare-demo.vercel.app/',
   /**
-   * 飲食シフト / ビルメン — 公開URLが決まり次第ここに追加し、
+   * ビルメン — 公開URLが決まり次第ここに追加し、
    * scripts/prepare-article-html.mjs の DEMO_URLS も更新して再生成する。
-   * shift: null
    * building: null
    */
 } as const
@@ -168,10 +169,11 @@ export const portfolioDemos: PortfolioDemo[] = [
   {
     id: 'restaurant-shift',
     title: '飲食店シフト管理デモ',
-    lead: 'シフト調整の負担を減らすデモを準備中です。',
+    lead: '希望提出から割当案、確定、欠勤対応までを体験できます。',
     tags: ['飲食', 'シフト'],
-    status: 'coming_soon',
+    status: 'ready',
     image: '/images/lp/analytical.png',
+    externalDemoUrl: EXTERNAL_DEMO_URLS.shift,
   },
   {
     id: 'medical-turnover',
