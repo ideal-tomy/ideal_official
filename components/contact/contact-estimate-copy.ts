@@ -1,6 +1,6 @@
 import type { IdealTrack } from '@/lib/concierge/ideal-flow'
 
-/** docs/code_artifact.html の補足文（ルート選択） */
+/** 概算フォームの補足文（ルート選択） */
 export const ROOT_CHOICE_DESC: Record<IdealTrack, string> = {
   web: 'コーポレートサイト・採用・LP・集客・ブランディング刷新',
   app: '社内業務システム・SaaS・顧客管理・DX・自動化',

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../docs/archive";
+@source not "../image_archive";
 
 /* ideal brand — ライト=青 / ダーク=暖色面×オレンジ1本（html.light|dark で上書き）
  * ダーク役: Surface / Elevated / Text / Muted / Accent のみ */
@@ -1028,7 +1030,7 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
-/* 問い合わせ概算モーダル（docs/code_artifact.html） */
+/* 問い合わせ概算モーダル */
 .contact-estimate-modal-shell {
   box-sizing: border-box;
   width: 100%;

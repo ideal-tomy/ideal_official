@@ -27,9 +27,9 @@ npm run test:e2e:visual  # ビジュアル回帰テスト
 ## ドキュメント
 
 - [`AGENTS.md`](./AGENTS.md) — AIによる作業のルール
-- [`docs/PRODUCT_SPEC.md`](./docs/PRODUCT_SPEC.md) — 現在のサイト仕様
+- [公開状態の検証報告](./docs/public-release-verification.md)
 
-上記以外の設計・計画文書は残さず、過去の内容はGit履歴から確認する。
+過去の計画・参考資料・旧実装は [`docs/archive/`](./docs/archive/) に保管しています。公開サイトで使わない画像は [`image_archive/`](./image_archive/) に保管しています。公開記事の本文は `content/articles/` にあります。
 
 ## E2E
 
@@ -55,7 +55,7 @@ npx playwright test e2e/visual --update-snapshots
 
 ## 環境変数
 
-`.env.example` を参照。AIコンシェルジュ（`OPENAI_API_KEY` 等）・お問い合わせ送信Webhook・ROIシミュレーター連携など、未設定でも基本機能は動作するようフォールバックしてある。
+`.env.example` を参照してください。サイト案内は公開情報を使います。問い合わせの受付にはWebhookとTurnstileを、本番ではレート制限用のUpstash Redisも設定します。
 
 ## Tech Stack
 

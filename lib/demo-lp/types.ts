@@ -1,6 +1,6 @@
 /**
  * デモ紹介LP 共通CONFIG型定義 v1.0 + W型拡張
- * 正本: docs/re_demo/lp-config.types.ts
+ * 初期案: docs/archive/re_demo/lp-config.types.ts
  */
 
 /** F型=部品能力 / W型=業種ワークフロー */

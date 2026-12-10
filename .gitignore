@@ -54,3 +54,4 @@ rinopro-site-ref/
 # 作業用スクラッチ（コミットしない）
 temp_*.txt
 tmp-qa/
+/docs/archive/local/
