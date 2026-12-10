@@ -1,11 +1,14 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { ConciergeFab } from './ConciergeFab'
 import { ConciergePanel } from './ConciergePanel'
 import { GuideConciergeFlow } from './GuideConciergeFlow'
+import { WelcomeConcierge } from './WelcomeConcierge'
 import { useConcierge } from './concierge-context'
 
 export function ConciergeRoot() {
+  const pathname = usePathname()
   const {
     open,
     setOpen,
@@ -16,10 +19,12 @@ export function ConciergeRoot() {
     welcomeVisible,
   } = useConcierge()
 
-  const showFab = !open && !footerGreetingVisible && !welcomeVisible
+  const showPageGuide = pathname !== '/contact'
+  const showFab = showPageGuide && !open && !footerGreetingVisible && !welcomeVisible
 
   return (
     <>
+      {showPageGuide && <WelcomeConcierge />}
       <ConciergeFab
         enabled={showFab}
         onClick={() => openConcierge()}

@@ -5,10 +5,11 @@ import { ContactForm } from './ContactForm'
 
 function ContactFormFallback() {
   return (
-    <div className="animate-pulse space-y-6">
-      <div className="h-12 bg-[var(--site-bg-elevated)] rounded" />
-      <div className="h-12 bg-[var(--site-bg-elevated)] rounded" />
-      <div className="h-32 bg-[var(--site-bg-elevated)] rounded" />
+    <div aria-hidden className="space-y-5 motion-safe:animate-pulse">
+      <div className="h-[76px] rounded-lg bg-[var(--s-mist)]" />
+      <div className="h-[76px] rounded-lg bg-[var(--s-mist)]" />
+      <div className="h-[76px] rounded-lg bg-[var(--s-mist)]" />
+      <div className="h-48 rounded-lg bg-[var(--s-mist)]" />
     </div>
   )
 }

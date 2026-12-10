@@ -13,8 +13,6 @@ import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Button } from '@/components/ui/Button'
-import { colors, borders, typography } from '@/lib/design-tokens'
 import { getServiceLabel } from '@/data/services/service-links'
 import {
   takeContactPrefillFromSession,
@@ -39,6 +37,10 @@ const contactSchema = z.object({
 })
 
 type ContactFormData = z.infer<typeof contactSchema>
+
+const fieldLabel = 'mb-2 block text-sm font-bold'
+const fieldControl = 'block w-full rounded-lg border border-[var(--s-line)] bg-[var(--s-mist)] px-3.5 py-2.5 text-base text-[var(--s-night)] placeholder:text-slate-500 focus:border-[var(--s-brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--s-brand)] aria-invalid:border-red-600'
+const fieldError = 'mt-1.5 text-sm text-red-700'
 
 function buildDefaultMessage(
   intent: string | null,
@@ -86,6 +88,7 @@ function buildDefaultMessage(
 type TurnstileRenderOptions = {
   sitekey: string
   appearance?: 'always' | 'execute' | 'interaction-only'
+  size?: 'compact'
   theme?: 'light' | 'dark' | 'auto'
   language?: string
   callback?: (token: string) => void
@@ -199,7 +202,8 @@ export function ContactForm() {
       widgetIdRef.current = window.turnstile.render(turnstileRef.current, {
         sitekey: turnstileSiteKey,
         appearance: 'interaction-only',
-        theme: 'dark',
+        size: 'compact',
+        theme: 'light',
         language: 'ja',
         callback: (token) => setTurnstileToken(token),
         'expired-callback': () => setTurnstileToken(null),
@@ -303,16 +307,15 @@ export function ContactForm() {
     Boolean(serviceId)
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={isSubmitting} className="relative space-y-5">
       {showContextBanner && (
-        <div className="p-4 bg-brand-deep/30 border border-brand/50 rounded-lg text-sm text-[var(--site-fg-muted)]">
+        <div className="rounded-lg border border-[var(--s-line)] bg-[var(--s-tint)] px-4 py-3 text-sm text-slate-700">
           {intent === 'ai-chat' && (
             <p>AIコンシェルジュからのお問い合わせです。</p>
           )}
           {intent === 'concierge' && (
             <p>
-              コンシェルジュで選んだ内容を、下記メッセージに反映しています（対話型
-              AI チャットは未接続の MVP です）。
+              コンシェルジュで整理した内容を反映しました。必要に応じて編集できます。
             </p>
           )}
           {intent === 'gallery' && (
@@ -327,30 +330,24 @@ export function ContactForm() {
               {caseSlug ? `（${caseSlug}）` : ''}。
             </p>
           )}
-          {serviceId && <p>相談種別: {getServiceLabel(serviceId)}</p>}
+          {serviceId && <p>ご相談の種別　{getServiceLabel(serviceId)}</p>}
         </div>
       )}
 
       <div>
         <label
           htmlFor="name"
-          className={`block ${typography.body} ${colors.text.primary} mb-2`}
+          className={fieldLabel}
         >
-          お名前 <span className="text-red-400">*</span>
+          お名前 <span aria-hidden className="ml-1 text-xs font-semibold text-red-700">必須</span>
         </label>
         <input
           id="name"
           type="text"
           {...register('name')}
-          className={`
-            w-full
-            bg-[var(--site-bg-elevated)] ${colors.text.primary}
-            ${borders.border} ${borders.rounded}
-            px-4 py-3
-            focus:outline-none focus:ring-2 focus:ring-brand
-            placeholder:text-[var(--site-fg-muted)]
-            ${errors.name ? 'border-red-400' : ''}
-          `}
+          className={fieldControl}
+          autoComplete="name"
+          required
           placeholder="山田 太郎"
           aria-invalid={errors.name ? 'true' : 'false'}
           aria-describedby={errors.name ? 'name-error' : undefined}
@@ -358,7 +355,7 @@ export function ContactForm() {
         {errors.name && (
           <p
             id="name-error"
-            className="mt-2 text-sm text-red-400"
+            className={fieldError}
             role="alert"
           >
             {errors.name.message}
@@ -369,23 +366,17 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="email"
-          className={`block ${typography.body} ${colors.text.primary} mb-2`}
+          className={fieldLabel}
         >
-          メールアドレス <span className="text-red-400">*</span>
+          メールアドレス <span aria-hidden className="ml-1 text-xs font-semibold text-red-700">必須</span>
         </label>
         <input
           id="email"
           type="email"
           {...register('email')}
-          className={`
-            w-full
-            bg-[var(--site-bg-elevated)] ${colors.text.primary}
-            ${borders.border} ${borders.rounded}
-            px-4 py-3
-            focus:outline-none focus:ring-2 focus:ring-brand
-            placeholder:text-[var(--site-fg-muted)]
-            ${errors.email ? 'border-red-400' : ''}
-          `}
+          className={fieldControl}
+          autoComplete="email"
+          required
           placeholder="example@example.com"
           aria-invalid={errors.email ? 'true' : 'false'}
           aria-describedby={errors.email ? 'email-error' : undefined}
@@ -393,7 +384,7 @@ export function ContactForm() {
         {errors.email && (
           <p
             id="email-error"
-            className="mt-2 text-sm text-red-400"
+            className={fieldError}
             role="alert"
           >
             {errors.email.message}
@@ -404,23 +395,17 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="company"
-          className={`block ${typography.body} ${colors.text.primary} mb-2`}
+          className={fieldLabel}
         >
-          会社名（任意）
+          会社名 <span className="ml-1 text-xs font-medium text-slate-600">任意</span>
         </label>
         <input
           id="company"
           type="text"
           {...register('company')}
-          className={`
-            w-full
-            bg-[var(--site-bg-elevated)] ${colors.text.primary}
-            ${borders.border} ${borders.rounded}
-            px-4 py-3
-            focus:outline-none focus:ring-2 focus:ring-brand
-            placeholder:text-[var(--site-fg-muted)]
-          `}
-          placeholder="株式会社ideal"
+          className={fieldControl}
+          autoComplete="organization"
+          placeholder="株式会社〇〇"
         />
         <div aria-hidden="true" className="sr-only">
           <label htmlFor="website">会社サイト</label>
@@ -437,32 +422,24 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="message"
-          className={`block ${typography.body} ${colors.text.primary} mb-2`}
+          className={fieldLabel}
         >
-          メッセージ <span className="text-red-400">*</span>
+          お問い合わせ内容 <span aria-hidden className="ml-1 text-xs font-semibold text-red-700">必須</span>
         </label>
         <textarea
           id="message"
           rows={6}
           {...register('message')}
-          className={`
-            w-full
-            bg-[var(--site-bg-elevated)] ${colors.text.primary}
-            ${borders.border} ${borders.rounded}
-            px-4 py-3
-            focus:outline-none focus:ring-2 focus:ring-brand
-            placeholder:text-[var(--site-fg-muted)]
-            resize-vertical
-            ${errors.message ? 'border-red-400' : ''}
-          `}
-          placeholder="お問い合わせ内容をご記入ください"
+          className={`${fieldControl} resize-y`}
+          required
+          placeholder="いま困っていることや、実現したいことをお聞かせください"
           aria-invalid={errors.message ? 'true' : 'false'}
           aria-describedby={errors.message ? 'message-error' : undefined}
         />
         {errors.message && (
           <p
             id="message-error"
-            className="mt-2 text-sm text-red-400"
+            className={fieldError}
             role="alert"
           >
             {errors.message.message}
@@ -477,36 +454,30 @@ export function ContactForm() {
             className={turnstileVisible ? 'mb-4' : undefined}
           />
         ) : null}
-        <Button
+        <button
           type="submit"
-          variant="primary"
-          size="lg"
-          fullWidth
+          className="svc-btn focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--s-brand)] disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:brightness-100"
           disabled={isSubmitting}
         >
           {isSubmitting ? '送信中...' : '送信する'}
-        </Button>
+        </button>
       </div>
 
       {submitStatus === 'success' && (
         <div
-          className="p-4 bg-green-900/50 border border-green-400 rounded-lg"
-          role="alert"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+          role="status"
         >
-          <p className="text-green-400">
-            ✓ お問い合わせありがとうございます。通常、1〜2営業日以内にご返信いたします。
-          </p>
+          お問い合わせを受け付けました。通常、1〜2営業日以内にご返信します。
         </div>
       )}
 
       {submitStatus === 'error' && (
         <div
-          className="p-4 bg-red-900/50 border border-red-400 rounded-lg"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
           role="alert"
         >
-          <p className="text-red-400">
-            ✗ {submitError ?? '送信に失敗しました。しばらくしてから再度お試しください。'}
-          </p>
+          {submitError ?? '送信に失敗しました。しばらくしてから再度お試しください。'}
         </div>
       )}
     </form>

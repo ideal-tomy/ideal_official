@@ -3,7 +3,7 @@ import { howWeWorkFlow } from '@/data/how-we-work'
 import { servicesLpRoi } from '@/data/services/hub'
 import { Eyebrow, LpHeading } from '@/components/services/hub/lp/ServicesLpParts'
 import { ServicesLpRoiCalc } from '@/components/services/hub/lp/ServicesLpRoiCalc'
-import { ESTIMATE_DISCLAIMER, PRICING_LINES, type PricingLineId } from '@/lib/concierge/pricing-rules'
+import { PRICING_LINES, type PricingLineId } from '@/lib/concierge/pricing-rules'
 import { HowWeWorkFlowDetails } from './HowWeWorkFlowDetails'
 import { HowWeWorkFlowNavigation } from './HowWeWorkFlowNavigation'
 
@@ -79,19 +79,9 @@ function PriceLine({
   )
 }
 
-function AddonLine({ id }: { id: PricingLineId }) {
-  const line = PRICING_LINES[id]
-  return (
-    <li>
-      <span>{line.label}</span>
-      <b>{fromLabel(id)}</b>
-    </li>
-  )
-}
-
 /** 導入の流れ。依頼を検討するための本文と、相談から契約後までのナビゲーション */
 export function HowWeWorkFlowPage() {
-  const { asks, scales, prices, outro } = howWeWorkFlow
+  const { asks, prices } = howWeWorkFlow
 
   return (
     <div className="hww-page">
@@ -127,29 +117,6 @@ export function HowWeWorkFlowPage() {
 
         <HowWeWorkFlowDetails />
 
-        <section className="hww-inner hww-sec hww-sec--end" aria-label="規模ごとの契約の進め方">
-          <h2 className="hww-sec-title">
-            <Lines lines={scales.heading} />
-          </h2>
-          <div className="hww-scales">
-            {scales.rows.map((row) => (
-              <article key={row.size} className="hww-scale">
-                <h3>{row.size}</h3>
-                <dl>
-                  <div>
-                    <dt>{scales.head.how}</dt>
-                    <dd>{row.how}</dd>
-                  </div>
-                  <div>
-                    <dt>{scales.head.example}</dt>
-                    <dd>{row.example}</dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="hww-prices" aria-label="金額の目安">
           <div className="hww-inner">
             <h2>
@@ -181,16 +148,6 @@ export function HowWeWorkFlowPage() {
               ))}
             </div>
 
-            <div className="hww-addons">
-              <h3>{prices.addonsLabel}</h3>
-              <ul>
-                {prices.addons.map((row) => (
-                  <AddonLine key={row.id} id={row.id} />
-                ))}
-              </ul>
-            </div>
-
-            <p className="hww-disclaimer">{ESTIMATE_DISCLAIMER}</p>
             <div className="hww-actions">
               <Link href={prices.contactLink.href} className="hww-btn hww-btn--fill">
                 {prices.contactLink.label}
@@ -211,12 +168,6 @@ export function HowWeWorkFlowPage() {
             </div>
           </section>
         </section>
-
-        <div className="hww-inner hww-outro">
-          <Link href={outro.servicesLink.href} className="hww-textlink">
-            {outro.servicesLink.label}
-          </Link>
-        </div>
       </div>
       <HowWeWorkFlowNavigation />
     </div>

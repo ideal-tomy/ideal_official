@@ -77,32 +77,10 @@ export const howWeWorkFlow = {
       boundary: '公開後にどこまでお手伝いするかは、別途ご相談します。',
     },
   ] satisfies readonly HowWeWorkFlowStep[],
-  scales: {
-    heading: ['規模に合わせて、', '契約の分け方を変えます。'],
-    head: { how: '進め方', example: '実例' },
-    rows: [
-      {
-        size: '小規模',
-        example: '案内ページ、会社案内、小さなツール',
-        how: '相談で範囲が合えば、正式な見積を受け取って契約します。',
-      },
-      {
-        size: '中規模',
-        example: '業務で使う画面、AIの試作',
-        how: '絞った範囲を試してから、本番を契約します。',
-      },
-      {
-        size: '大きめ',
-        example: '中堅企業の業務全体、部署をまたぐ仕組み',
-        how: '最初の範囲だけを契約し、続きは使いながら別の依頼にします。',
-      },
-    ],
-  },
   prices: {
     heading: ['金額は、はじめる目安です。'],
     promise: ['正式な見積もりは、お問い合わせください。'],
     basesLabel: 'はじめる業務の目安',
-    addonsLabel: '足すと広がる目安',
     bases: [
       { id: 'discovery', period: '1週間〜', points: ['課題の整理', '作る範囲の切り分け'] },
       { id: 'lp', period: '1週間〜', points: ['案内のページ', '問い合わせまでの構成'] },
@@ -110,16 +88,7 @@ export const howWeWorkFlow = {
       { id: 'small_web_app', period: '1ヶ月〜', points: ['業務で使う画面', '小さなツール'] },
       { id: 'ai_prototype', period: '2週間〜', points: ['試すための試作', '精度を見る範囲'] },
     ] satisfies readonly { id: PricingLineId; period: string; points: readonly string[] }[],
-    addons: [
-      { id: 'ocr', points: ['文書や画像の読み取り'] },
-      { id: 'external_api', points: ['別のサービスとの接続'] },
-      { id: 'admin', points: ['中の人向けの画面'] },
-      { id: 'db_integration', points: ['記録を残す基盤'] },
-    ] satisfies readonly { id: PricingLineId; points: readonly string[] }[],
     contactLink: { label: '正式な見積もりを問い合わせる →', href: '/contact' },
-  },
-  outro: {
-    servicesLink: { label: '作る側の手順は、サービス内容へ →', href: '/services#steps' },
   },
 } as const
 
