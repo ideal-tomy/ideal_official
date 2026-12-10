@@ -17,6 +17,79 @@ export type DemoIntroStep = {
   alt: string
 }
 
+export type DemoIntroPreviewCard = {
+  label: string
+  headline: string[]
+  caption: string
+  image: DemoIntroImage
+  alt: string
+  objectPosition?: string
+}
+
+export type DemoIntroCapabilityStep = {
+  step: string
+  featureTag: string
+  roleTag: string
+  title: string
+  body: string
+  image: DemoIntroImage
+  alt: string
+  objectPosition?: string
+}
+
+export type DemoIntroGuideStep = {
+  title: string
+  body: string
+}
+
+export type DemoIntroDetailPoint = {
+  heading: string
+  body: string
+  look: string
+}
+
+export type DemoIntroDetailItem = {
+  title: string
+  points: DemoIntroDetailPoint[]
+  flow: string
+  note?: string
+  linkPath?: string
+  linkLabel?: string
+}
+
+export type DemoIntroAppStoreView = {
+  previews: DemoIntroPreviewCard[]
+  capabilitySteps?: DemoIntroCapabilityStep[]
+  ctaSubtext?: string
+  tipTitle?: string
+  tipLead?: string
+  tipNote?: string
+  guideToggleLabel?: string
+  guideHeading?: string
+  guideSteps?: DemoIntroGuideStep[]
+  changeEyebrow: string
+  changeTitle: string[]
+  backgroundTitle: string
+  backgroundAudience: string
+  /** チップ表示用。未指定時は audience を1行表示 */
+  backgroundAudienceChips?: string[]
+  backgroundProblems: string[]
+  backgroundApproach: string
+  backgroundApproachLabel?: string
+  changeNote: string
+  detailsEyebrow: string
+  detailsTitle: string
+  detailsLead: string
+  details: DemoIntroDetailItem[]
+  closingEyebrow: string
+  closingTitleLines: string[]
+  closingBodyLines: string[]
+  closingDetailTitle: string
+  closingDetailBody: string
+  closingDetailLinkLabel: string
+  closingReflectionItems?: { title: string; body: string }[]
+}
+
 export type DemoIntroStory = {
   eyebrow: string
   title: string[]
@@ -33,6 +106,7 @@ export type DemoIntroStory = {
   closingTitle: string
   closing: string
   related: DemoIntroId[]
+  appStoreView?: DemoIntroAppStoreView
 }
 
 const phone = (src: string): DemoIntroImage => ({ src, width: 780, height: 1688 })
@@ -143,55 +217,216 @@ export const DEMO_INTRO_STORIES: Record<DemoIntroId, DemoIntroStory> = {
   },
   'construction-record': {
     eyebrow: '建設・現場の業務改善',
-    title: ['現場写真から、', '報告書まで。'],
-    intro: ['写真を整理し、報告書の下書きを確認。', '提出した日報を、管理側で確認する操作も試せます。'],
+    title: ['現場写真から、報告書まで。'],
+    intro: ['写真を整理し、報告書の下書きを確認。', '提出した日報を、管理側で確認できます。'],
     cta: '写真整理のデモを開く',
     heroImage: { src: '/images/demos/construction-record/top.png', width: 1066, height: 882 },
-    previewTitle: '写真整理から提出後の確認まで',
+    previewTitle: '『聞く』と『探す』を無くす',
     meta: [
-      ['対象', '現場監督・事務担当・工事責任者'],
-      ['体験する作業', '3ステップ'],
+      ['使う人', '現場・事務'],
+      ['体験の流れ', '3ステップ'],
       ['下書きの確認', '担当者が確認'],
     ],
     steps: [
       {
-        headline: '写真を送る',
-        subtitle: '現場で撮った写真をまとめて送るだけ。',
-        image: { src: '/images/demos/construction-record/01.png', width: 993, height: 500 },
-        alt: '写真を整える',
+        headline: '写真を整理する',
+        subtitle: '現場名・工種・日付で、ファイル名を付ける。',
+        image: { src: '/images/demos/construction-record/01.jpg', width: 390, height: 844 },
+        alt: '写真の整理画面',
       },
       {
-        headline: '整理して下書き',
-        subtitle: '写真を現場ごとに整理し、必要な項目を自動で下書きにします。',
-        image: { src: '/images/demos/construction-record/02.png', width: 1625, height: 786 },
-        alt: '報告書',
+        headline: '下書きを確認・修正する',
+        subtitle: '日報サンプルを選んで試せます。',
+        image: { src: '/images/demos/construction-record/02.jpg', width: 390, height: 844 },
+        alt: '報告書の画面',
       },
       {
-        headline: '提出後を確認',
-        subtitle: '提出した日報の確認や、不足写真の依頼もまとめて行えます。',
-        image: { src: '/images/demos/construction-record/03.png', width: 1678, height: 770 },
-        alt: '現場オペ',
+        headline: '管理側で確認する',
+        subtitle: '届いた日報と、不足写真の依頼を見る。',
+        image: { src: '/images/demos/construction-record/03.jpg', width: 390, height: 844 },
+        alt: '管理側の画面',
       },
     ],
     changes: [
-      ['写真を探して名前を付け直す', '現場ごとに整理。名前も自動で付ける'],
-      ['一から報告書を書く', '下書きから確認する'],
-      ['一人ずつ不足写真を確認', 'まとめて確認する'],
+      ['写真を一枚ずつ探す', '写真を工種別に分類し、ファイル名を付ける'],
+      ['報告書に貼り直して文章を書く', '下書きをもとに内容を確認・修正する'],
+      ['提出後の確認や不足写真の依頼を個別に行う', '管理画面で提出内容と確認状況を見る'],
     ],
     conditionSummary: [
-      'サンプルの写真と文章ですぐ試せます。',
-      '実際の送信や業務データの保存は行いません。',
+      '用意された写真と文章で試すデモです。',
+      '提出・通知・催促はデモ内の操作で、実際の送信やサーバーへの保存は行いません。',
     ],
-    conditionTitle: '利用条件・写真を使う際の注意',
+    conditionTitle: '体験の範囲と、写真を使う際の注意',
     conditions: [
       '写真整理と報告書のサンプルは、自分の写真やAPIキーを用意せずに試せます。分類結果や下書きには、用意された内容を使います。',
       '「提出」「通知」「催促」はデモ内の操作です。実際の担当者への送信や、業務データのサーバーへの保存は行いません。',
       '「要確認」は見直す箇所の例です。すべての誤りを検出する機能ではありません。下書き全体を担当者が確認してください。',
       '自分の写真を使う解析はサンプルとは別の機能です。画像がAI APIへ送信されるため、デモ内の利用案内を確認し、機密情報や個人情報を含む写真は使用しないでください。',
     ],
-    closingTitle: '実際に試してみる',
-    closing: 'サンプルデータですぐ操作できます。',
+    closingTitle: 'サンプルで、写真整理から確認まで。',
+    closing: '今の仕事と比べながら、操作してみてください。',
     related: ['approval-inspection', 'gym-facility'],
+    appStoreView: {
+      previews: [
+        {
+          label: '写真を整理する',
+          headline: ['工種ごとに、', '写真を整理する。'],
+          caption: '現場名・工種・日付で、ファイル名を付ける。',
+          image: { src: '/images/demos/construction-record/01.jpg', width: 390, height: 844 },
+          alt: '写真の整理画面',
+        },
+        {
+          label: '下書きを確認・修正する',
+          headline: ['報告書の下書きを、', '確認する。'],
+          caption: '日報サンプルを選んで試せます。',
+          image: { src: '/images/demos/construction-record/02.jpg', width: 390, height: 844 },
+          alt: '報告書の画面',
+        },
+        {
+          label: '管理側で確認する',
+          headline: ['提出された日報を、', '確認する。'],
+          caption: '届いた日報と、不足写真の依頼を見る。',
+          image: { src: '/images/demos/construction-record/03.jpg', width: 390, height: 844 },
+          alt: '管理側の画面',
+        },
+      ],
+      capabilitySteps: [
+        {
+          step: '01',
+          featureTag: '自動仕分け',
+          roleTag: '現場',
+          title: '散在写真を工種別に分類し、ファイル名を付ける',
+          body: '写真をまとめて入れるだけで、工種（基礎・鉄筋・型枠など）ごとに整理されます。現場名・工種・日付を含むファイル名へ一括で変わる様子を確認できます。',
+          image: { src: '/images/demos/construction-record/01.jpg', width: 390, height: 844 },
+          alt: '写真の整理画面',
+        },
+        {
+          step: '02',
+          featureTag: '下書きの確認',
+          roleTag: '事務所',
+          title: '下書きをもとに報告書の内容を確認・修正する',
+          body: '工種ごとに写真が並び、サンプルの報告文が下書きとして入ります。画面上で内容を見直し、必要な箇所を直してから提出へ進めます。',
+          image: { src: '/images/demos/construction-record/02.jpg', width: 390, height: 844 },
+          alt: '報告書の画面',
+        },
+        {
+          step: '03',
+          featureTag: '進捗の確認',
+          roleTag: '管理者',
+          title: '管理画面で提出内容と確認状況を一覧で見る',
+          body: '現場から届いた日報を一覧で確認できます。不足写真の依頼や再確認も、画面上のボタンから試せます。',
+          image: { src: '/images/demos/construction-record/03.jpg', width: 390, height: 844 },
+          alt: '管理側の画面',
+        },
+      ],
+      ctaSubtext: '登録不要・サンプル写真で今すぐ体験',
+      tipTitle: '体験のポイント',
+      tipLead: '探す・書き写す作業を、確認と仕上げに置き換える流れを試せます。',
+      tipNote: '※削減できる時間は業務や使い方によって異なります。まずはサンプルでお試しください。',
+      guideToggleLabel: '詳しい操作手順を見る',
+      guideHeading: 'デモの操作手順（所要時間：約2分）',
+      guideSteps: [
+        {
+          title: '写真を整理する',
+          body: 'サンプル写真が表示された状態で「整理する」を押すと、工種別のファイル名へ変わります。',
+        },
+        {
+          title: '下書きを確認・修正する',
+          body: '「体験をはじめる」から進み、「サンプルで試す」で日報サンプルを選び、下書きを確認してから提出します。',
+        },
+        {
+          title: '管理側で確認する',
+          body: '管理画面で届いた日報を開き、不足写真の「催促」操作まで試せます。',
+        },
+      ],
+      changeEyebrow: 'このデモでできること',
+      changeTitle: ['写真の整理から報告書作成まで、', '実際の流れをサンプルで体験。'],
+      backgroundTitle: 'こんな業務で使えます',
+      backgroundAudience: '現場監督・事務担当者・工事責任者、業務改善を検討する経営者の方へ',
+      backgroundAudienceChips: ['現場監督', '事務担当者', '工事責任者', '経営者'],
+      backgroundProblems: [
+        '現場作業が終わった後も、写真整理や報告書づくりが残っている。',
+        '写真の名前だけでは内容がわからず、開き直したり現場に聞き直したりしている。',
+        '報告内容の確認や不足写真の依頼が、電話や個別のやり取りに分かれている。',
+      ],
+      backgroundApproach:
+        'このデモでは、写真を工種別に整理し、報告書の下書きを確認・修正して提出できます。管理側では、届いた日報を確認し、不足写真の依頼画面を見ることができます。',
+      changeNote:
+        '削減できる時間は業務や使い方によって異なります。このデモでは、写真整理と報告書作成の手順を試せます。',
+      detailsEyebrow: '詳しい操作方法',
+      detailsTitle: 'デモの操作手順',
+      detailsLead: '写真整理から、日報の提出後の確認まで順番に試せます。',
+      details: [
+        {
+          title: '写真を整理する',
+          points: [
+            {
+              heading: '写真を工種別に整理する',
+              body: '工種ごとの分類と、現場名・工種・日付を含むファイル名への変更を確認できます。',
+              look: '写真の整理前と整理後を見比べる',
+            },
+          ],
+          flow: '「整理する」を押し、工種別の分類とファイル名の変更を確認します。そのあと「報告書下書きへ」を選びます。',
+          linkPath: '/photo',
+          linkLabel: '写真整理のデモを開く',
+        },
+        {
+          title: '下書きを確認・修正する',
+          points: [
+            {
+              heading: '報告書の下書きを確認する',
+              body: '写真付きの報告書に、作業内容や進捗などの下書きが入ります。内容を確認し、必要な箇所を修正できます。',
+              look: '日報サンプルから下書きを表示する',
+            },
+            {
+              heading: '提出前に内容を見直す',
+              body: '下書きの「要確認」欄や写真、記載内容を見直し、修正してから帳票の確認へ進めます。',
+              look: '要確認欄を修正して「確認する」へ進む',
+            },
+          ],
+          flow: '「体験をはじめる」から進み、「サンプルで試す」で日報サンプルを選びます。下書きの内容を見直し、「確認する」から「提出する」へ進みます。',
+          linkPath: '/report',
+          linkLabel: '報告書のデモを開く',
+        },
+        {
+          title: '管理側で確認する',
+          points: [
+            {
+              heading: '提出された日報を確認する',
+              body: '提出された日報を管理画面で開き、確認済みにする操作を試せます。不足写真の「催促」ボタンも見られます。',
+              look: '届いた日報を開き、確認状況を見る',
+            },
+          ],
+          flow: '管理画面「現場オペ」で通知の「日報が届きました」を開き、内容を確認します。不足写真の催促操作も試せます。',
+          linkPath: '/ops',
+          linkLabel: '管理側のデモを開く',
+        },
+      ],
+      closingEyebrow: '自社で使う場合を考える',
+      closingTitleLines: ['サンプルで、', '写真整理から確認まで。'],
+      closingBodyLines: [
+        '毎回書く項目や、現場に聞き直すことが多い項目。',
+        '今の仕事と比べながら、操作してみてください。',
+      ],
+      closingDetailTitle: '自社で使うときに考えたいこと',
+      closingDetailBody:
+        '今の報告書で毎回書いている項目、現場への聞き直しが多い項目、提出前に確認したい項目を思い浮かべてみてください。どの作業を自動化し、どこを担当者が確認するかを検討できます。',
+      closingDetailLinkLabel: '建設デモの入口を開く',
+      closingReflectionItems: [
+        {
+          title: '毎回書いている項目',
+          body: 'いまの報告書で、毎回同じように書いている欄を思い浮かべてみてください。',
+        },
+        {
+          title: '聞き直しが多い項目',
+          body: '現場への電話や確認が多い箇所が、整理や下書きでどう変わるかを見てください。',
+        },
+        {
+          title: '提出前に確認したい項目',
+          body: '提出前に必ず見たいポイントを、デモの確認画面と結びつけて考えてみてください。',
+        },
+      ],
+    },
   },
   'internal-knowledge': {
     eyebrow: '社内規程・マニュアル',
