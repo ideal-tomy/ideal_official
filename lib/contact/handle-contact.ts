@@ -8,6 +8,7 @@ import { z } from 'zod'
 import type { RateLimitResult } from './rate-limit'
 import { looksLikeAutomatedContact } from './spam-signals.ts'
 import type { TurnstileDecision } from './turnstile'
+import { isValidPdfBase64 } from './estimate-pdf-validate.ts'
 
 const NOT_CONFIGURED =
   'お問い合わせ受付の設定が完了していません。しばらくしてから再度お試しいただくか、別の手段でご連絡ください。'
@@ -28,7 +29,27 @@ const contactBodySchema = z.object({
   caseSlug: z.string().max(120).optional().nullable(),
   website: z.string().max(2000).optional().nullable(),
   turnstileToken: z.string().max(4096).optional().nullable(),
+  estimatePdf: z
+    .object({
+      filename: z
+        .string()
+        .min(4)
+        .max(120)
+        .refine(singleLine)
+        .refine((name) => name.toLowerCase().endsWith('.pdf'), {
+          message: 'pdf extension required',
+        }),
+      contentBase64: z.string().min(32).max(600_000),
+    })
+    .optional()
+    .nullable(),
 })
+
+export type ContactWebhookAttachment = {
+  filename: string
+  mimeType: 'application/pdf'
+  contentBase64: string
+}
 
 export type ContactWebhookPayload = {
   source: 'ideal-official-contact'
@@ -40,6 +61,7 @@ export type ContactWebhookPayload = {
   intent?: string | null
   service?: string | null
   caseSlug?: string | null
+  attachments?: ContactWebhookAttachment[]
 }
 
 export type ContactHandleResult = {
@@ -86,6 +108,15 @@ export function buildContactWebhookPayload(
   if (data.intent !== undefined) payload.intent = data.intent
   if (data.service !== undefined) payload.service = data.service
   if (data.caseSlug !== undefined) payload.caseSlug = data.caseSlug
+  if (data.estimatePdf) {
+    payload.attachments = [
+      {
+        filename: data.estimatePdf.filename,
+        mimeType: 'application/pdf',
+        contentBase64: data.estimatePdf.contentBase64,
+      },
+    ]
+  }
   return payload
 }
 
@@ -147,6 +178,11 @@ export async function handleContactRequest(
     })
   ) {
     console.error('[contact] automated input rejected')
+    return { status: 400, body: { ok: false, error: INVALID_INPUT } }
+  }
+
+  const estimatePdf = parsed.data.estimatePdf
+  if (estimatePdf && !isValidPdfBase64(estimatePdf.contentBase64)) {
     return { status: 400, body: { ok: false, error: INVALID_INPUT } }
   }
 

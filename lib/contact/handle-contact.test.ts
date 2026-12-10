@@ -190,6 +190,26 @@ describe('handleContactRequest', () => {
     assert.equal(thrownResult.status, 502)
   })
 
+  it('概算PDFが正しい形式のときは Webhook の attachments に載せる', async () => {
+    const tinyPdfBase64 =
+      'JVBERi0KMSAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMiAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFszIDAgUl0KL0NvdW50IDEKPD4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL1BhZ2UKL1BhcmVudCAyIDAgUgovTWVkaWFCb3ggWzAgMCAyMDAgMjAwXQo+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDEwIDAwMDAwIG4gCjAwMDAwMDAwNjAgMDAwMDAgbiAKMDAwMDAwMDE1NyAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDQKL1Jvb3QgMSAwIFIKPj4Kc3RhcnR4cmVmCjI1OQolJUVPRgo='
+    const handler = deps()
+    const result = await handleContactRequest(
+      request({
+        ...validJapanese,
+        estimatePdf: {
+          filename: 'ideal-概算見積-20260101.pdf',
+          contentBase64: tinyPdfBase64,
+        },
+      }),
+      handler,
+    )
+    assert.equal(result.status, 200)
+    assert.equal(handler.delivered[0]?.attachments?.length, 1)
+    assert.equal(handler.delivered[0]?.attachments?.[0]?.mimeType, 'application/pdf')
+    assert.equal(handler.delivered[0]?.attachments?.[0]?.filename, 'ideal-概算見積-20260101.pdf')
+  })
+
   it('クライアントIPは転送元ヘッダーの先頭を使う', () => {
     const req = request(validJapanese, {
       'x-forwarded-for': '203.0.113.8, 10.0.0.1',

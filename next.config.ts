@@ -178,6 +178,12 @@ const nextConfig: NextConfig = {
   // パフォーマンス最適化
   poweredByHeader: false,
   reactStrictMode: true,
+
+  outputFileTracingIncludes: {
+    '/api/contact/estimate-pdf': [
+      './node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-0-400-normal.woff',
+    ],
+  },
 };
 
 export default nextConfig;

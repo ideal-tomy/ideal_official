@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>このデモでできること | 現場・事務の業務改善 体験デモ</title>
+  <title>質問に答えて概算を作成 | 概算シミュレーション</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -24,7 +24,6 @@
   <style>
     body {
       font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      background-color: #F8FAFC;
       color: #111827;
       line-break: strict;
       -webkit-font-smoothing: antialiased;
@@ -35,439 +34,476 @@
     .ja-phrase {
       word-break: auto-phrase;
     }
-    .hero-title {
-      font-size: clamp(22px, 4.5vw, 32px);
-      line-height: 1.35;
+    /* ラジオインジケーター（装飾アイコンを使わずCSSのみで表現） */
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1.5px solid #9CA3AF;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
-    /* アコーディオンのスムーズな開閉 */
-    .accordion-wrapper {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.25s ease-out;
+    .option-card[aria-checked="true"] .radio-dot {
+      border-color: #2563EB;
+      background-color: #2563EB;
     }
-    .accordion-wrapper.is-open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .chevron-icon {
-      transition: transform 0.22s ease;
-    }
-    .is-expanded .chevron-icon {
-      transform: rotate(180deg);
+    .option-card[aria-checked="true"] .radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#F8FAFC] text-[#111827] flex flex-col">
+<body class="min-h-screen bg-[#F3F4F6] text-[#111827] flex items-center justify-center p-4">
 
-  <!-- ==================== 1. トップバー（ヘッダー帯） ==================== -->
-  <header class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
-    <div class="max-w-[760px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- 左：ピルバッジ -->
-      <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[12px] font-bold text-[#1D4ED8] tracking-tight">
-        現場・事務の業務改善 <span class="mx-1.5 text-[#93C5FD]">｜</span> 体験デモ
+  <!-- ==================== モーダルを閉じた際の再表示ボタン ==================== -->
+  <div id="reopenArea" class="hidden text-center space-y-3">
+    <p class="text-[14px] text-[#4B5563]">概算シミュレーションを閉じました。</p>
+    <button
+      type="button"
+      onclick="openModal()"
+      class="h-11 px-6 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[14px] font-bold transition-colors cursor-pointer"
+    >
+      概算モーダルをもう一度開く
+    </button>
+  </div>
+
+  <!-- ==================== モーダルオーバーレイ ==================== -->
+  <div
+    id="modalOverlay"
+    class="fixed inset-0 z-40 bg-[#0F172A]/50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <!-- モーダルカード本体 -->
+    <div class="w-full max-w-xl bg-white rounded-2xl border border-[#D1D5DB] shadow-xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
+
+      <!-- ===== モーダルヘッダー ===== -->
+      <header class="px-5 sm:px-6 pt-5 pb-4 border-b border-[#E5E7EB] shrink-0 bg-white">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[12px] font-medium text-[#6B7280] tabular-nums">所要時間：約30秒</p>
+            <h1 id="modalTitle" class="mt-0.5 text-[18px] sm:text-[20px] font-bold text-[#111827] tracking-tight leading-snug">
+              質問に答えて概算を作成
+            </h1>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="h-8 px-3 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-[12.5px] font-medium text-[#374151] transition-colors shrink-0 cursor-pointer"
+          >
+            閉じる
+          </button>
+        </div>
+
+        <!-- シンプルな進捗バー＋ステップ表記 -->
+        <div class="mt-4 flex items-center gap-3">
+          <div class="flex-1 h-1.5 bg-[#E5E7EB] rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#2563EB] transition-all duration-300" style="width: 50%;"></div>
+          </div>
+          <span id="stepIndicator" class="text-[12px] font-semibold text-[#4B5563] tabular-nums whitespace-nowrap">
+            1 / 2
+          </span>
+        </div>
+      </header>
+
+      <!-- ===== モーダルコンテンツ（スクロール可能） ===== -->
+      <div id="modalBody" class="px-5 sm:px-6 py-5 overflow-y-auto flex-1 bg-white">
+        <!-- JSで STEP 1 / STEP 2 / 結果画面 を描画 -->
       </div>
 
-      <!-- 右：無料・登録不要ラベル -->
-      <div class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#374151]">
-        <svg class="w-4 h-4 text-[#10B981] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-        </svg>
-        <span>無料・登録不要ですぐ試せる</span>
-      </div>
+      <!-- ===== モーダルフッター ===== -->
+      <footer id="modalFooter" class="px-5 sm:px-6 py-4 border-t border-[#E5E7EB] bg-[#F9FAFB] shrink-0">
+        <!-- JSでステップに応じたボタンを描画 -->
+      </footer>
+
     </div>
-  </header>
-
-  <!-- ==================== メインコンテンツ ==================== -->
-  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-
-    <!-- ==================== 2. 見出しエリア ==================== -->
-    <section class="space-y-2">
-      <p class="text-[14px] font-bold text-[#2563EB] tracking-wide">
-        このデモでできること
-      </p>
-      <h1 class="hero-title font-extrabold text-[#0F172A] tracking-tight">
-        <span class="inline-block">写真の整理から報告書作成まで、</span><br>
-        <span class="inline-block">実際の流れをサンプルで体験。</span>
-      </h1>
-    </section>
-
-    <!-- ==================== 3. 3ステップカード ==================== -->
-    <section class="space-y-4" aria-label="体験の3ステップ">
-
-      <!-- ===== STEP 01 カード ===== -->
-      <article class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <!-- 左：テキスト説明（約58%） -->
-          <div class="md:col-span-7 space-y-3">
-            <!-- バッジ行 -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[11.5px] font-bold tabular-nums">
-                STEP 01
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[11.5px] font-bold">
-                自動仕分け
-              </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#334155] text-[11.5px] font-semibold">
-                <svg class="w-3.5 h-3.5 text-[#475569]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-                </svg>
-                <span>現場</span>
-              </span>
-            </div>
-
-            <h2 class="text-[17px] sm:text-[18px] font-bold text-[#111827] leading-snug ja-phrase">
-              散在写真を工種別に自動分類・ファイル名変更
-            </h2>
-            <p class="text-[13.5px] text-[#374151] leading-[1.7] ja-phrase">
-              写真をまとめて入れるだけで、AIが工種（基礎・鉄筋・型枠等）を判別。規則正しいファイル名に一括リネームします。
-            </p>
-          </div>
-
-          <!-- 右：ミニUI図解（約42%） -->
-          <div class="md:col-span-5">
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-3">
-              <div class="flex items-center justify-between gap-2">
-                <!-- Before ボックス -->
-                <div class="w-[41%] bg-white border border-[#E2E8F0] rounded-lg p-2 flex flex-col items-center">
-                  <span class="self-start text-[10px] font-bold text-[#4B5563] mb-1.5">Before</span>
-                  <!-- 建設現場写真 2枚重ね風SVG -->
-                  <div class="relative w-full aspect-[4/3] mb-1.5">
-                    <!-- 奥のカード（少し傾ける） -->
-                    <div class="absolute inset-0 bg-[#E2E8F0] rounded border border-[#CBD5E1] transform -rotate-3 translate-x-0.5 -translate-y-0.5"></div>
-                    <!-- 手前の現場写真SVG -->
-                    <div class="relative w-full h-full rounded overflow-hidden border border-[#CBD5E1] bg-[#1E293B]">
-                      <svg viewBox="0 0 120 90" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="建設現場の写真サムネイル">
-                        <!-- 青空 -->
-                        <rect width="120" height="44" fill="#93C5FD"/>
-                        <circle cx="96" cy="18" r="7" fill="#FEF08A" opacity="0.9"/>
-                        <!-- 地面・掘削土 -->
-                        <rect y="44" width="120" height="46" fill="#92400E"/>
-                        <rect y="44" width="120" height="10" fill="#B45309"/>
-                        <!-- 重機（ショベルカー） -->
-                        <rect x="20" y="34" width="28" height="20" rx="2" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
-                        <rect x="24" y="38" width="11" height="9" rx="1" fill="#1E293B"/>
-                        <rect x="16" y="54" width="36" height="8" rx="4" fill="#334155"/>
-                        <!-- アーム -->
-                        <polyline points="48,42 74,24 88,46" fill="none" stroke="#D97706" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M84,46 L94,46 L90,56 L82,53 Z" fill="#475569"/>
-                      </svg>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-mono font-semibold text-[#4B5563] tabular-nums truncate w-full text-center">
-                    IMG_4832.jpg
-                  </span>
-                </div>
-
-                <!-- 中央矢印 -->
-                <div class="text-[#2563EB] font-bold text-[15px] shrink-0" aria-hidden="true">→</div>
-
-                <!-- After ボックス -->
-                <div class="w-[51%] bg-white border-[1.5px] border-[#3B82F6] rounded-lg p-2 space-y-1.5 shadow-[0_1px_2px_rgba(37,99,235,0.08)]">
-                  <span class="block text-[10px] font-bold text-[#1D4ED8]">After</span>
-                  <!-- フォルダ1 -->
-                  <div class="flex items-start gap-1.5 p-1.5 rounded bg-[#EFF6FF]/70 border border-[#DBEAFE]">
-                    <svg class="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
-                    </svg>
-                    <span class="text-[10px] font-bold text-[#111827] leading-tight break-all tabular-nums">
-                      01_基礎工事_配筋.jpg
-                    </span>
-                  </div>
-                  <!-- フォルダ2 -->
-                  <div class="flex items-start gap-1.5 p-1.5 rounded bg-[#EFF6FF]/70 border border-[#DBEAFE]">
-                    <svg class="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
-                    </svg>
-                    <span class="text-[10px] font-bold text-[#111827] leading-tight break-all tabular-nums">
-                      02_型枠設置.jpg
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== STEP 02 カード ===== -->
-      <article class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <!-- 左：テキスト説明（約58%） -->
-          <div class="md:col-span-7 space-y-3">
-            <!-- バッジ行 -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[11.5px] font-bold tabular-nums">
-                STEP 02
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[11.5px] font-bold">
-                下書き自動作成
-              </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#334155] text-[11.5px] font-semibold">
-                <svg class="w-3.5 h-3.5 text-[#475569]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
-                </svg>
-                <span>事務所</span>
-              </span>
-            </div>
-
-            <h2 class="text-[17px] sm:text-[18px] font-bold text-[#111827] leading-snug ja-phrase">
-              下書きをもとに報告書の内容を確認・修正
-            </h2>
-            <p class="text-[13.5px] text-[#374151] leading-[1.7] ja-phrase">
-              工種ごとに写真が自動配置され、AIが報告テキストを自動生成。画面上で直感的にチェック・編集できます。
-            </p>
-          </div>
-
-          <!-- 右：ミニUI図解（約42%） -->
-          <div class="md:col-span-5">
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-3">
-              <div class="bg-white border border-[#E2E8F0] rounded-lg p-3 space-y-2.5">
-                <div class="text-[11.5px] font-bold text-[#111827] pb-1.5 border-b border-[#F1F5F9] tabular-nums">
-                  日報告 - 01_基礎工事
-                </div>
-                <div class="flex items-start gap-2.5">
-                  <!-- 配筋工事の写真風SVGサムネイル -->
-                  <div class="w-[74px] aspect-[4/3] shrink-0 rounded overflow-hidden border border-[#CBD5E1] bg-[#334155]">
-                    <svg viewBox="0 0 100 75" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="配筋工事の写真サムネイル">
-                      <rect width="100" height="75" fill="#64748B"/>
-                      <!-- コンクリート下地 -->
-                      <rect y="18" width="100" height="57" fill="#475569"/>
-                      <!-- 鉄筋グリッド（縦横の配筋） -->
-                      <g stroke="#E2E8F0" stroke-width="2">
-                        <line x1="0" y1="24" x2="100" y2="24"/>
-                        <line x1="0" y1="40" x2="100" y2="40"/>
-                        <line x1="0" y1="56" x2="100" y2="56"/>
-                        <line x1="18" y1="14" x2="10" y2="75"/>
-                        <line x1="42" y1="14" x2="38" y2="75"/>
-                        <line x1="66" y1="14" x2="68" y2="75"/>
-                        <line x1="88" y1="14" x2="94" y2="75"/>
-                      </g>
-                      <!-- 結束点マーカー -->
-                      <g fill="#F59E0B">
-                        <circle cx="15" cy="40" r="2"/>
-                        <circle cx="40" cy="40" r="2"/>
-                        <circle cx="67" cy="40" r="2"/>
-                        <circle cx="91" cy="40" r="2"/>
-                      </g>
-                    </svg>
-                  </div>
-                  <!-- 自然な報告テキスト -->
-                  <p class="text-[10.5px] text-[#374151] leading-[1.55] ja-phrase">
-                    基礎工事の配筋確認が完了しました。設計図通りの間隔で施工されています。
-                  </p>
-                </div>
-                <!-- 右下：確認完了バッジ -->
-                <div class="flex justify-end pt-0.5">
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[10.5px] font-bold">
-                    <span>✓</span>
-                    <span>修正・確認完了</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== STEP 03 カード ===== -->
-      <article class="bg-white border border-[#E2E8F0] rounded-[14px] p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <!-- 左：テキスト説明（約58%） -->
-          <div class="md:col-span-7 space-y-3">
-            <!-- バッジ行 -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[11.5px] font-bold tabular-nums">
-                STEP 03
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[11.5px] font-bold">
-                進捗一元管理
-              </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F1F5F9] text-[#334155] text-[11.5px] font-semibold">
-                <svg class="w-3.5 h-3.5 text-[#475569]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
-                </svg>
-                <span>管理者</span>
-              </span>
-            </div>
-
-            <h2 class="text-[17px] sm:text-[18px] font-bold text-[#111827] leading-snug ja-phrase">
-              管理画面で提出内容と確認状況を一覧管理
-            </h2>
-            <p class="text-[13.5px] text-[#374151] leading-[1.7] ja-phrase">
-              現場から届いた報告を一覧で確認。不足写真や再確認の依頼も、画面上のボタンから即時連絡。
-            </p>
-          </div>
-
-          <!-- 右：ミニUI図解（約42%） -->
-          <div class="md:col-span-5">
-            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] p-3">
-              <div class="bg-white border border-[#E2E8F0] rounded-lg p-3 space-y-2.5">
-                <div class="flex items-center justify-between border-b border-[#F1F5F9] pb-1.5">
-                  <span class="text-[11.5px] font-bold text-[#111827]">提出内容一覧</span>
-                  <span class="text-[10px] font-semibold text-[#4B5563] tabular-nums">本日 3件</span>
-                </div>
-                <!-- ステータスチップ横並び＋クリック可能な催促ボタン -->
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] text-[11px] font-bold whitespace-nowrap">
-                    <span>✓</span>
-                    <span>承認済み</span>
-                  </span>
-                  <span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#FFF7ED] border border-[#FDBA74] text-[#C2410C] text-[11px] font-bold whitespace-nowrap">
-                    <span>▲</span>
-                    <span>要再提出</span>
-                  </span>
-                  <button
-                    id="remindBtn"
-                    type="button"
-                    onclick="toggleRemind()"
-                    class="ml-auto inline-flex items-center justify-center px-2.5 py-1 rounded border border-[#CBD5E1] bg-white hover:bg-[#EFF6FF] hover:border-[#3B82F6] hover:text-[#1D4ED8] text-[#111827] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    催促
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- ==================== 4. 削減効果の目安ボックス ==================== -->
-    <section class="bg-[#FFFBEB] border border-[#FDE68A] rounded-[12px] px-5 py-4 space-y-1">
-      <div class="flex items-center gap-1.5 text-[13px] font-bold text-[#92400E]">
-        <svg class="w-4 h-4 text-[#D97706] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/>
-        </svg>
-        <span>削減効果の目安</span>
-      </div>
-      <p class="text-[17px] font-extrabold text-[#111827] leading-snug tabular-nums">
-        写真整理・報告書作成の時間を約60%削減
-      </p>
-      <p class="text-[12px] text-[#4B5563]">
-        ※削減時間は業務や使い方により異なります。まずはサンプルでお試しください。
-      </p>
-    </section>
-
-    <!-- ==================== 5. 下部CTAボタンエリア ==================== -->
-    <section class="space-y-3 pt-1">
-      <!-- メインCTAボタン -->
-      <button
-        type="button"
-        onclick="showToast('デモ画面を起動します（プレビュー）')"
-        class="w-full py-3.5 px-5 rounded-[12px] bg-gradient-to-b from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white shadow-sm hover:shadow transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer"
-      >
-        <span class="text-[17px] font-bold tracking-wide inline-flex items-center gap-1.5">
-          <span>写真整理のデモを開く</span>
-          <span aria-hidden="true">↗</span>
-        </span>
-        <span class="text-[12px] font-medium text-[#DBEAFE]">
-          登録不要・サンプル写真で今すぐ体験
-        </span>
-      </button>
-
-      <!-- サブCTAボタン（アコーディオントグル） -->
-      <div>
-        <button
-          id="guideToggleBtn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="guideAccordion"
-          onclick="toggleGuide()"
-          class="w-full py-3.5 px-5 rounded-[12px] bg-white hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#1E293B] text-[15px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>詳しい操作手順を見る</span>
-          <svg class="chevron-icon w-4 h-4 text-[#475569]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </button>
-
-        <!-- アコーディオン展開コンテンツ：3ステップの操作手順ガイド -->
-        <div id="guideAccordion" class="accordion-wrapper mt-2">
-          <div class="accordion-inner">
-            <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-4 sm:p-5 space-y-3">
-              <div class="text-[13px] font-bold text-[#111827] pb-2 border-b border-[#E2E8F0]">
-                デモの操作手順（所要時間：約2分）
-              </div>
-              <ol class="space-y-2.5 text-[13px] text-[#374151]">
-                <li class="flex items-start gap-2.5">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-bold shrink-0 mt-0.5 tabular-nums">1</span>
-                  <div>
-                    <strong class="text-[#111827]">写真を整理する：</strong>
-                    サンプル写真4枚が表示された状態で「整理する」をクリックすると、工種別のファイル名へ一括変換されます。
-                  </div>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-bold shrink-0 mt-0.5 tabular-nums">2</span>
-                  <div>
-                    <strong class="text-[#111827]">下書きを確認・修正する：</strong>
-                    「型枠工事」などのサンプルを選択し、自動生成された報告書テキストを確認・編集して提出します。
-                  </div>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-bold shrink-0 mt-0.5 tabular-nums">3</span>
-                  <div>
-                    <strong class="text-[#111827]">管理側で確認する：</strong>
-                    管理画面で届いた日報を確認し、不足している写真の「催促」ボタンを押して現場への連絡フローを体験できます。
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
+  </div>
 
   <!-- トースト通知（alertの代替） -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#0F172A] text-white px-4 py-2.5 rounded-lg border border-[#334155] text-[12.5px] font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#111827] text-white px-4 py-2.5 rounded-lg text-[13px] font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"
   >
   </div>
 
   <script>
-    // STEP 03「催促」ボタンのミニインタラクション
-    let isReminded = false;
-    function toggleRemind() {
-      isReminded = !isReminded;
-      const btn = document.getElementById('remindBtn');
-      if (isReminded) {
-        btn.textContent = '催促済み';
-        btn.className = 'ml-auto inline-flex items-center justify-center px-2.5 py-1 rounded border border-[#A7F3D0] bg-[#ECFDF5] text-[#047857] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer';
-        showToast('不足写真の催促通知を送信しました（デモ）');
-      } else {
-        btn.textContent = '催促';
-        btn.className = 'ml-auto inline-flex items-center justify-center px-2.5 py-1 rounded border border-[#CBD5E1] bg-white hover:bg-[#EFF6FF] hover:border-[#3B82F6] hover:text-[#1D4ED8] text-[#111827] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer';
+    // ==================== データ定義 ====================
+    const step1Options = [
+      {
+        id: 'web',
+        title: 'Webサイト・LPを作りたい / 作り直したい',
+        desc: 'コーポレートサイト・採用・LP・集客・ブランディング刷新'
+      },
+      {
+        id: 'app',
+        title: '業務ツール・Webアプリを作りたい',
+        desc: '社内業務システム・SaaS・顧客管理・DX・自動化'
+      },
+      {
+        id: 'ai',
+        title: 'AIを業務やサービスに取り入れたい',
+        desc: '生成AI活用・業務自動化・データ分析・AIアシスタント'
+      },
+      {
+        id: 'consult',
+        title: 'まだ決まっていないが、何ができるか相談したい',
+        desc: '課題の整理・壁打ち・企画・技術的な実現性の検証'
+      },
+      {
+        id: 'lab',
+        title: 'LAB領域について相談したい（Blockchain / DAO / Spatial 等）',
+        desc: 'Web3・ブロックチェーン・空間コンピューティング・先端技術検証'
       }
+    ];
+
+    const step2Options = [
+      {
+        id: 'poc',
+        title: 'まずは小さく試したい（PoC・プロトタイプ・LP）',
+        desc: '最小構成で動くものを作り、社内検証やテスト導入を行いたい'
+      },
+      {
+        id: 'standard',
+        title: '業務に合わせてしっかり作りたい（標準開発）',
+        desc: '現場の運用フローに沿った本番利用前提の設計・開発を行いたい'
+      },
+      {
+        id: 'enterprise',
+        title: '既存システム連携や複数機能を含めたい（本格導入）',
+        desc: '基幹連携・権限管理・複数拠点展開など中長期で拡張したい'
+      },
+      {
+        id: 'planning',
+        title: '要件整理から相談したい',
+        desc: 'まだ仕様が固まっていないため、課題の整理と計画策定から進めたい'
+      }
+    ];
+
+    // STEP 1 × STEP 2 の概算マトリクス
+    const estimateMatrix = {
+      web: {
+        poc:        { cost: '50万〜120万円',  period: '3週間〜1.5ヶ月', advice: '主要ページやLPに絞って短期間で公開し、反響を見ながら段階的に拡充する進め方が適しています。' },
+        standard:   { cost: '120万〜280万円', period: '1.5〜3ヶ月',     advice: '情報設計とコピーの整理から入り、信頼感と問い合わせ導線を両立したコーポレートサイトを構築します。' },
+        enterprise: { cost: '280万〜500万円', period: '3〜5ヶ月',       advice: 'CMS設計・多言語対応・採用やMAツール連携まで含め、運用しやすい基盤として一括設計します。' },
+        planning:   { cost: '30万〜80万円',   period: '2週間〜1ヶ月',   advice: '現行サイトの課題抽出と構成案（ワイヤーフレーム）の作成から着手し、制作範囲を明確にします。' }
+      },
+      app: {
+        poc:        { cost: '80万〜180万円',  period: '1〜2ヶ月',       advice: 'コア機能に絞った動くデモ（プロトタイプ）を先行開発し、現場の使い勝手を検証してから本開発へ進みます。' },
+        standard:   { cost: '150万〜350万円', period: '1.5〜3ヶ月',     advice: '現行のExcelや紙業務を整理した上で、実務担当者が毎日迷わず使える高密度な業務アプリを設計・開発します。' },
+        enterprise: { cost: '350万〜800万円', period: '3〜6ヶ月',       advice: '既存DBや外部APIとの連携、権限設計、セキュリティ要件を整理し、フェーズ分けして安全に導入します。' },
+        planning:   { cost: '40万〜100万円',  period: '3週間〜1.5ヶ月', advice: '業務フローの可視化と画面プロトタイプ作成を行い、開発コストと投資対効果を事前に合意します。' }
+      },
+      ai: {
+        poc:        { cost: '80万〜150万円',  period: '3週間〜1.5ヶ月', advice: '社内データを用いた小規模なAI検証環境を構築し、回答精度と業務削減効果を実測することをおすすめします。' },
+        standard:   { cost: '150万〜320万円', period: '1.5〜3ヶ月',     advice: '既存の業務画面にAIアシストや自動要約・分類を組み込み、現場が自然に使い続けられる運用を設計します。' },
+        enterprise: { cost: '320万〜700万円', period: '3〜6ヶ月',       advice: '権限連動型のRAG基盤や複数データソース連携を構築し、ガバナンスを担保しながら全社展開します。' },
+        planning:   { cost: '30万〜80万円',   period: '2週間〜1ヶ月',   advice: 'AI適用によって最も効果が出る業務の棚卸しと、技術的な実現性・セキュリティ方針の整理から進めます。' }
+      },
+      consult: {
+        poc:        { cost: '50万〜120万円',  period: '1〜1.5ヶ月',     advice: '課題の優先順位付けと並行して、具体的な画面イメージや試作を作成し、社内合意を取りやすくします。' },
+        standard:   { cost: '120万〜300万円', period: '1.5〜3ヶ月',     advice: '相談フェーズで要件を固めたのち、同じチームでそのまま設計・開発・定着まで一貫して伴走します。' },
+        enterprise: { cost: '300万〜600万円', period: '3〜5ヶ月',       advice: '中長期のDXロードマップを策定し、優先度の高い領域から段階的にシステム化を進めます。' },
+        planning:   { cost: '30万〜60万円',   period: '2〜4週間',       advice: 'まずは壁打ちと現場ヒアリングを通じて課題を言語化し、作るべきもの・作らなくてよいものを整理します。' }
+      },
+      lab: {
+        poc:        { cost: '100万〜220万円', period: '1〜2ヶ月',       advice: '新技術の検証に焦点を絞ったプロトタイプを短期間で構築し、事業性・技術制約を早期に見極めます。' },
+        standard:   { cost: '220万〜450万円', period: '2〜4ヶ月',       advice: 'PoCの結果を踏まえ、実ユーザー向けに耐えうるアーキテクチャ設計とセキュリティ検証を含めて実装します。' },
+        enterprise: { cost: '450万〜900万円', period: '4〜7ヶ月',       advice: '独自プロトコルや外部システム連携、監査対応まで見据えた本格的な基盤構築を段階的に推進します。' },
+        planning:   { cost: '50万〜100万円',  period: '3週間〜1.5ヶ月', advice: '技術調査・アーキテクチャ比較・法務/運用面の論点整理を行い、実現可能なプロジェクト計画を策定します。' }
+      }
+    };
+
+    // ==================== 状態管理 ====================
+    let currentStep = 1;            // 1 | 2 | 3 (結果)
+    let selectedStep1 = 'app';      // 初期選択：2番目「業務ツール・Webアプリを作りたい」
+    let selectedStep2 = 'standard'; // 初期選択：2番目「業務に合わせてしっかり作りたい」
+
+    // ==================== 描画処理 ====================
+    function render() {
+      const progressBar = document.getElementById('progressBar');
+      const stepIndicator = document.getElementById('stepIndicator');
+      const body = document.getElementById('modalBody');
+      const footer = document.getElementById('modalFooter');
+
+      if (currentStep === 1) {
+        progressBar.style.width = '50%';
+        stepIndicator.textContent = '1 / 2';
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#111827] leading-snug ja-phrase">
+                ご相談の内容に近いものを選んでください
+              </h2>
+              <p class="mt-1 text-[13px] text-[#4B5563] leading-relaxed ja-phrase">
+                該当するものを1つ選択してください。概算費用と開発期間の目安を算出します。
+              </p>
+            </div>
+
+            <div class="space-y-2.5" role="radiogroup" aria-label="ご相談の内容">
+              ${step1Options.map(opt => {
+                const isSelected = selectedStep1 === opt.id;
+                const cardCls = isSelected
+                  ? 'border-[#2563EB] ring-1 ring-[#2563EB] bg-[#EFF6FF]'
+                  : 'border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] hover:border-[#9CA3AF]';
+                return `
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="${isSelected}"
+                    onclick="selectStep1('${opt.id}')"
+                    class="option-card w-full text-left px-4 py-3.5 rounded-xl border transition-all flex items-center justify-between gap-4 cursor-pointer ${cardCls}"
+                  >
+                    <div class="min-w-0">
+                      <div class="text-[14px] font-bold text-[#111827] leading-snug ja-phrase">
+                        ${opt.title}
+                      </div>
+                      <div class="mt-1 text-[12.5px] text-[#4B5563] leading-snug ja-phrase">
+                        ${opt.desc}
+                      </div>
+                    </div>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <div class="space-y-2">
+            <button
+              type="button"
+              onclick="goToStep(2)"
+              class="w-full h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[14.5px] font-bold transition-colors cursor-pointer"
+            >
+              次へ進む（残り1ステップ）
+            </button>
+            <p class="text-center text-[12px] text-[#6B7280]">
+              登録不要・その場で目安をお出しします。
+            </p>
+          </div>
+        `;
+
+      } else if (currentStep === 2) {
+        progressBar.style.width = '100%';
+        stepIndicator.textContent = '2 / 2';
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#111827] leading-snug ja-phrase">
+                現在の検討状況に近いものを選んでください
+              </h2>
+              <p class="mt-1 text-[13px] text-[#4B5563] leading-relaxed ja-phrase">
+                想定されている規模やフェーズに合わせて、費用の幅と進め方を算出します。
+              </p>
+            </div>
+
+            <div class="space-y-2.5" role="radiogroup" aria-label="現在の検討状況">
+              ${step2Options.map(opt => {
+                const isSelected = selectedStep2 === opt.id;
+                const cardCls = isSelected
+                  ? 'border-[#2563EB] ring-1 ring-[#2563EB] bg-[#EFF6FF]'
+                  : 'border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] hover:border-[#9CA3AF]';
+                return `
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="${isSelected}"
+                    onclick="selectStep2('${opt.id}')"
+                    class="option-card w-full text-left px-4 py-3.5 rounded-xl border transition-all flex items-center justify-between gap-4 cursor-pointer ${cardCls}"
+                  >
+                    <div class="min-w-0">
+                      <div class="text-[14px] font-bold text-[#111827] leading-snug ja-phrase">
+                        ${opt.title}
+                      </div>
+                      <div class="mt-1 text-[12.5px] text-[#4B5563] leading-snug ja-phrase">
+                        ${opt.desc}
+                      </div>
+                    </div>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <div class="grid grid-cols-12 gap-2.5">
+            <button
+              type="button"
+              onclick="goToStep(1)"
+              class="col-span-4 h-11 rounded-xl border border-[#D1D5DB] bg-white hover:bg-[#F3F4F6] text-[14px] font-semibold text-[#374151] transition-colors cursor-pointer"
+            >
+              戻る
+            </button>
+            <button
+              type="button"
+              onclick="goToStep(3)"
+              class="col-span-8 h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[14.5px] font-bold transition-colors cursor-pointer"
+            >
+              概算の目安を見る
+            </button>
+          </div>
+        `;
+
+      } else {
+        // 結果画面
+        progressBar.style.width = '100%';
+        stepIndicator.textContent = '算出完了';
+
+        const s1 = step1Options.find(o => o.id === selectedStep1);
+        const s2 = step2Options.find(o => o.id === selectedStep2);
+        const res = estimateMatrix[selectedStep1][selectedStep2];
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#111827] leading-snug">
+                ご選択内容に基づく概算の目安
+              </h2>
+              <p class="mt-1 text-[12.5px] text-[#4B5563]">
+                実際の要件や既存環境により変動します。まずは目安としてご覧ください。
+              </p>
+            </div>
+
+            <!-- 概算費用・想定期間カード -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 border border-[#D1D5DB] rounded-xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#D1D5DB] bg-[#F9FAFB]">
+              <div class="p-4">
+                <div class="text-[12px] font-semibold text-[#4B5563]">概算費用の目安</div>
+                <div class="mt-1 text-[22px] font-bold text-[#111827] tabular-nums tracking-tight">
+                  ${res.cost}
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="text-[12px] font-semibold text-[#4B5563]">想定期間の目安</div>
+                <div class="mt-1 text-[22px] font-bold text-[#111827] tabular-nums tracking-tight">
+                  ${res.period}
+                </div>
+              </div>
+            </div>
+
+            <!-- 選択内容の要約 -->
+            <div class="border border-[#E5E7EB] rounded-xl p-4 space-y-2.5 bg-white">
+              <div class="text-[12px] font-bold text-[#374151]">ご選択いただいた条件</div>
+              <dl class="space-y-1.5 text-[13px]">
+                <div class="flex flex-col sm:flex-row sm:gap-3">
+                  <dt class="text-[#6B7280] sm:w-24 shrink-0">ご相談内容</dt>
+                  <dd class="font-semibold text-[#111827]">${s1.title}</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:gap-3 pt-1.5 border-t border-[#F3F4F6]">
+                  <dt class="text-[#6B7280] sm:w-24 shrink-0">検討状況</dt>
+                  <dd class="font-semibold text-[#111827]">${s2.title}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- おすすめの進め方 -->
+            <div class="border border-[#BFDBFE] bg-[#EFF6FF] rounded-xl p-4 space-y-1.5">
+              <div class="text-[12.5px] font-bold text-[#1E40AF]">おすすめの進め方</div>
+              <p class="text-[13px] text-[#111827] leading-[1.7] ja-phrase">
+                ${res.advice}
+              </p>
+            </div>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <div class="space-y-2.5">
+            <button
+              type="button"
+              onclick="submitConsultation()"
+              class="w-full h-11 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[14.5px] font-bold transition-colors cursor-pointer"
+            >
+              この内容で無料相談する
+            </button>
+            <button
+              type="button"
+              onclick="resetEstimate()"
+              class="w-full h-10 rounded-xl border border-[#D1D5DB] bg-white hover:bg-[#F3F4F6] text-[13.5px] font-semibold text-[#374151] transition-colors cursor-pointer"
+            >
+              最初からやり直す
+            </button>
+          </div>
+        `;
+      }
+
+      body.scrollTop = 0;
     }
 
-    // 「詳しい操作手順を見る」アコーディオン開閉
-    function toggleGuide() {
-      const btn = document.getElementById('guideToggleBtn');
-      const accordion = document.getElementById('guideAccordion');
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!isExpanded));
-      btn.classList.toggle('is-expanded', !isExpanded);
-      accordion.classList.toggle('is-open', !isExpanded);
+    // ==================== インタラクション関数 ====================
+    function selectStep1(id) {
+      selectedStep1 = id;
+      render();
     }
 
-    // トースト通知表示
+    function selectStep2(id) {
+      selectedStep2 = id;
+      render();
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      render();
+    }
+
+    function resetEstimate() {
+      currentStep = 1;
+      selectedStep1 = 'app';
+      selectedStep2 = 'standard';
+      render();
+    }
+
+    function submitConsultation() {
+      showToast('選択内容を引き継いで無料相談フォームへ進みます（デモ）');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      document.getElementById('reopenArea').classList.remove('hidden');
+    }
+
+    function openModal() {
+      document.getElementById('reopenArea').classList.add('hidden');
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    // オーバーレイ背景クリック・ESCキーで閉じる
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('modalOverlay').classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // トースト通知
     let toastTimer;
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.textContent = message;
+      toast.textContent = msg;
       toast.classList.remove('opacity-0');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0');
-      }, 2400);
+      }, 2600);
     }
+
+    // 初期描画
+    render();
   </script>
 </body>
 </html>

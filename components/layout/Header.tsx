@@ -7,9 +7,7 @@
 
 import Link from 'next/link'
 import { layout, colors, transitions } from '@/lib/design-tokens'
-import { headerFooterServiceLinks } from '@/data/services/service-links'
 import { ScrollHeader } from './ScrollHeader'
-import { ServicesDropdown } from './ServicesDropdown'
 import { MobileMenu } from './MobileMenu'
 
 export function Header() {
@@ -18,8 +16,6 @@ export function Header() {
     { href: '/lab', label: 'LAB' },
     { href: '/contact', label: '問い合わせ' },
   ]
-
-  const serviceLinks = headerFooterServiceLinks
 
   return (
     <ScrollHeader>
@@ -62,8 +58,6 @@ export function Header() {
             </li>
           ))}
 
-          <ServicesDropdown serviceLinks={serviceLinks} />
-
           {navLinks.slice(3).map((link) => (
             <li key={link.href}>
               <Link
@@ -85,7 +79,7 @@ export function Header() {
           ))}
         </ul>
 
-        <MobileMenu navLinks={navLinks} serviceLinks={serviceLinks} />
+        <MobileMenu navLinks={navLinks} />
       </nav>
     </ScrollHeader>
   )

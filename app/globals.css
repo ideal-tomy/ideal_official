@@ -1028,6 +1028,52 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
+/* 問い合わせ概算モーダル（docs/code_artifact.html） */
+.contact-estimate-modal-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.contact-estimate-modal-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  min-width: 0;
+}
+
+.contact-estimate-option[aria-checked='true'] {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+.contact-estimate-radio {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #9ca3af;
+  border-radius: 9999px;
+  background-color: #fff;
+  transition: all 0.15s ease;
+}
+
+.contact-estimate-option[aria-checked='true'] .contact-estimate-radio {
+  border-color: #2563eb;
+  background-color: #2563eb;
+}
+
+.contact-estimate-option[aria-checked='true'] .contact-estimate-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #fff;
+}
+
 .svc-row.svc-hit {
   transition:
     opacity 0.45s ease var(--d, 0s),

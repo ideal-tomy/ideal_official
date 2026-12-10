@@ -18,6 +18,7 @@ import {
   takeContactPrefillFromSession,
   clearStagedConciergePrefill,
 } from '@/lib/concierge/contact-prefill'
+import { useContactEstimate } from '@/components/contact/contact-estimate-context'
 
 const contactSchema = z.object({
   name: z
@@ -55,6 +56,9 @@ function buildDefaultMessage(
   }
   if (intent === 'concierge') {
     lines.push('【コンシェルジュ（選択内容を整理）経由のご相談】')
+  }
+  if (intent === 'estimate') {
+    lines.push('【質問に答えた概算見積もり（PDF添付）経由のご相談】')
   }
   if (intent === 'gallery') {
     lines.push('【デモ一覧経由のご相談】')
@@ -114,13 +118,23 @@ const TURNSTILE_SCRIPT_SRC =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onIdealTurnstileLoad&render=explicit'
 
 export function ContactForm() {
+  const {
+    attachment: estimatePdfAttachment,
+    serviceIdOverride,
+    messagePrefillFromEstimate,
+    consumeMessagePrefill,
+    clearEstimateAttachment,
+  } = useContactEstimate()
   const searchParams = useSearchParams()
-  const intent = searchParams.get('intent')
-  const serviceId = searchParams.get('service')
+  const intentParam = searchParams.get('intent')
+  const serviceIdParam = searchParams.get('service')
   const caseSlug = searchParams.get('case')
   const demoSlug = searchParams.get('demo')
   const articleSlug = searchParams.get('article')
   const prefillParam = searchParams.get('prefill')
+
+  const intent = estimatePdfAttachment ? 'estimate' : intentParam
+  const serviceId = serviceIdOverride ?? serviceIdParam
 
   const defaultMessage = useMemo(
     () => buildDefaultMessage(intent, serviceId, caseSlug, demoSlug, articleSlug),
@@ -176,7 +190,15 @@ export function ContactForm() {
     if (message) {
       setValue('message', message, { shouldValidate: true })
     }
-  }, [prefillParam, intent, serviceId, caseSlug, demoSlug, defaultMessage, setValue])
+  }, [prefillParam, intentParam, serviceIdParam, caseSlug, demoSlug, defaultMessage, setValue])
+
+  useEffect(() => {
+    if (!messagePrefillFromEstimate) return
+    const prefill = consumeMessagePrefill()
+    if (prefill) {
+      setValue('message', prefill, { shouldValidate: true })
+    }
+  }, [messagePrefillFromEstimate, consumeMessagePrefill, setValue])
 
   const resetTurnstile = () => {
     setTurnstileToken(null)
@@ -262,6 +284,7 @@ export function ContactForm() {
           service: serviceId,
           caseSlug,
           turnstileToken,
+          estimatePdf: estimatePdfAttachment ?? undefined,
         }),
       })
 
@@ -281,6 +304,7 @@ export function ContactForm() {
 
       setSubmitStatus('success')
       clearStagedConciergePrefill()
+      clearEstimateAttachment()
       resetTurnstile()
       reset({
         name: '',
@@ -302,6 +326,7 @@ export function ContactForm() {
   const showContextBanner =
     intent === 'ai-chat' ||
     intent === 'concierge' ||
+    intent === 'estimate' ||
     intent === 'gallery' ||
     intent === 'cases' ||
     Boolean(serviceId)
@@ -316,6 +341,11 @@ export function ContactForm() {
           {intent === 'concierge' && (
             <p>
               コンシェルジュで整理した内容を反映しました。必要に応じて編集できます。
+            </p>
+          )}
+          {intent === 'estimate' && (
+            <p>
+              質問に答えて作成した概算見積もりPDFを添付します。本文は必要に応じて編集できます。
             </p>
           )}
           {intent === 'gallery' && (
@@ -333,6 +363,21 @@ export function ContactForm() {
           {serviceId && <p>ご相談の種別　{getServiceLabel(serviceId)}</p>}
         </div>
       )}
+
+      {estimatePdfAttachment ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--s-line)] bg-[var(--s-tint)]/60 px-4 py-3 text-sm text-slate-700">
+          <span>
+            添付: <strong>{estimatePdfAttachment.filename}</strong>
+          </span>
+          <button
+            type="button"
+            className="font-semibold text-[var(--s-brand)] underline-offset-2 hover:underline"
+            onClick={() => clearEstimateAttachment()}
+          >
+            添付を外す
+          </button>
+        </div>
+      ) : null}
 
       <div>
         <label

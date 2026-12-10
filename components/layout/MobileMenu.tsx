@@ -13,10 +13,9 @@ import { colors, transitions } from '@/lib/design-tokens'
 
 interface MobileMenuProps {
   navLinks: Array<{ href: string; label: string }>
-  serviceLinks: Array<{ href: string; label: string }>
 }
 
-export function MobileMenu({ navLinks, serviceLinks }: MobileMenuProps) {
+export function MobileMenu({ navLinks }: MobileMenuProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   return (
@@ -91,52 +90,6 @@ export function MobileMenu({ navLinks, serviceLinks }: MobileMenuProps) {
                 </Link>
               </li>
             ))}
-
-            <li>
-              <div className="text-[var(--site-fg-muted)] font-medium mb-2">サービス</div>
-              <ul className="ml-4 space-y-2">
-                {serviceLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      scroll
-                      className={`
-                        block
-                        ${colors.text.secondary}
-                        ${transitions.colors}
-                        hover:${colors.text.primary}
-                        ${colors.state.focus}
-                        focus:outline-none
-                        text-base
-                        py-1
-                      `}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/services"
-                    scroll
-                    className={`
-                      block
-                      text-brand
-                      ${transitions.colors}
-                      hover:text-brand-hover
-                      ${colors.state.focus}
-                      focus:outline-none
-                      text-base
-                      py-1
-                    `}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    すべてのサービスを見る
-                  </Link>
-                </li>
-              </ul>
-            </li>
 
             {navLinks.slice(3).map((link) => (
               <li key={link.href}>
