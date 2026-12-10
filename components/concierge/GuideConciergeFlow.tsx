@@ -95,6 +95,11 @@ export function GuideConciergeFlow({
         pageContext,
       })
       setMessages((prev) => [...prev, replyToBotMessage(reply)])
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        { id: nextId(), role: 'bot', text: 'サイト案内を利用できませんでした。時間をおいてもう一度お試しください。' },
+      ])
     } finally {
       setLoading(false)
     }
@@ -203,7 +208,7 @@ export function GuideConciergeFlow({
           value={input}
           disabled={loading}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="例: 金額の目安が知りたい"
+          placeholder="例：問い合わせの返信は何営業日ですか？"
           className="
             flex-1 resize-none rounded-xl
             border border-[var(--site-border)]

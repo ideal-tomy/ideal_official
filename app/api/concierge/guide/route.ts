@@ -1,82 +1,21 @@
 import { NextResponse } from 'next/server'
-import type { ConciergePageContext } from '@/lib/concierge/page-context'
-import {
-  buildAmbiguousReply,
-  buildTemplateReply,
-  resolveGuideLocally,
-} from '@/lib/concierge/guide/resolve'
-import { classifyGuideIntent, isGuideAiConfigured } from '@/lib/concierge/guide/classify'
+import { resolveGuideLocally } from '@/lib/concierge/guide/resolve'
 import { guideRequestSchema } from '@/lib/concierge/guide/schema'
-import { checkGuideRateLimit } from '@/lib/concierge/guide/rate-limit'
-import type { GuideReply } from '@/lib/concierge/guide/types'
-import { GUIDE_MAX_MESSAGE } from '@/lib/concierge/guide/types'
+import { resolveSiteQuestion } from '@/lib/concierge/guide/site-answers'
 
 export const runtime = 'nodejs'
 
-function clientKey(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for')
-  if (forwarded) return forwarded.split(',')[0]?.trim() || 'unknown'
-  return req.headers.get('x-real-ip') || 'unknown'
-}
-
-function withClassifySource(reply: GuideReply): GuideReply {
-  if (reply.source === 'refuse') return reply
-  return { ...reply, source: 'classify' }
-}
-
 export async function POST(req: Request) {
-  let body: unknown
-  try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json(buildAmbiguousReply(), { status: 400 })
-  }
-
+  const body: unknown = await req.json().catch(() => null)
   const parsed = guideRequestSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json(buildAmbiguousReply(), { status: 400 })
+    return NextResponse.json({ error: '質問を入力してください。' }, { status: 400 })
   }
 
+  // 自由入力は登録済みのサイト情報に照合し、外部サービスに送信しない。
   const { message, intentId, pageContext } = parsed.data
-  const local = resolveGuideLocally({
-    message: message?.slice(0, GUIDE_MAX_MESSAGE),
-    intentId,
-    pageContext: pageContext as ConciergePageContext | undefined,
-  })
-
-  // テンプレヒット — OpenAI を呼ばない
-  if (local) {
-    return NextResponse.json(local)
-  }
-
-  const text = (message ?? '').trim()
-  if (!text) {
-    return NextResponse.json(buildAmbiguousReply())
-  }
-
-  if (!isGuideAiConfigured()) {
-    return NextResponse.json(buildAmbiguousReply())
-  }
-
-  const limit = checkGuideRateLimit(`guide:${clientKey(req)}`)
-  if (!limit.ok) {
-    return NextResponse.json(buildAmbiguousReply(), {
-      status: 429,
-      headers: limit.retryAfterSec
-        ? { 'Retry-After': String(limit.retryAfterSec) }
-        : undefined,
-    })
-  }
-
-  try {
-    const intent = await classifyGuideIntent(
-      text,
-      pageContext as ConciergePageContext | undefined,
-    )
-    const reply = withClassifySource(buildTemplateReply(intent))
-    return NextResponse.json(reply)
-  } catch (err) {
-    console.error('[concierge/guide]', err)
-    return NextResponse.json(buildAmbiguousReply(), { status: 502 })
-  }
+  const reply = message?.trim()
+    ? resolveSiteQuestion(message, pageContext?.pathname)
+    : resolveGuideLocally({ intentId })
+  return NextResponse.json(reply)
 }

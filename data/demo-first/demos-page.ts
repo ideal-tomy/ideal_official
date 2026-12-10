@@ -2,7 +2,7 @@ import type { FeaturedDemoCard } from '@/components/sections/demo-first/TopFeatu
 import { demoIntroHref } from '@/data/demo-first/top-featured-demos'
 import { getDemoIntro, type DemoIntroId } from '@/data/demo-intro/demos'
 
-function introCard(id: DemoIntroId, lead: string, tone: string, extraPreview?: string) {
+function introCard<Id extends DemoIntroId>(id: Id, lead: string, tone: string, extraPreview?: string) {
   const demo = getDemoIntro(id)
   if (!demo) throw new Error(`Missing demo introduction: ${id}`)
 

@@ -24,8 +24,9 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       'cost',
     ],
     answer:
-      '削減時間と費用の目安は、サービスページの効果の試算で確認できます。チャット内では金額を算出しません。',
-    primary: { label: '概算見積もりへ', href: '/services#roi' },
+      '費用と導入効果はサービスページで試算できます。お問い合わせページでも、質問に答えて概算を作成できます。',
+    primary: { label: '根拠：費用と導入効果の試算', href: '/#roi' },
+    secondary: { label: '根拠：お問い合わせ・概算作成', href: '/contact' },
     showAsChip: true,
   },
   demos: {
@@ -45,9 +46,8 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       '試し',
     ],
     answer:
-      '触って確かめられるデモは、サービスページの事例に並べています。契約までの進め方は、同じページのステップにまとめています。',
-    primary: { label: 'デモを見る', href: '/demos' },
-    secondary: { label: '進め方を見る', href: '/services#steps' },
+      '建設の写真整理、介護の申し送り、シフト管理など、業務ごとのデモを体験できます。',
+    primary: { label: '根拠：デモ一覧', href: '/demos' },
     showAsChip: true,
   },
   cases: {
@@ -66,8 +66,8 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       '置き換',
     ],
     answer:
-      '公開しているのは「導入実績一覧」ではなく、業務課題への活用イメージです。進め方とあわせて導入の流れページをご覧ください。',
-    primary: { label: '導入の流れへ', href: '/how-we-work' },
+      'サービスページでは、Webサイト・LP、業務ツール、AIの開発ごとの進め方を紹介しています。',
+    primary: { label: '根拠：開発ごとの進め方', href: '/#examples' },
     showAsChip: true,
   },
   contact: {
@@ -84,8 +84,8 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       'contact',
       '話を聞き',
     ],
-    answer: 'ご連絡はお問い合わせフォームから受け付けています。内容はフォームに記入してください。',
-    primary: { label: 'お問い合わせへ', href: '/contact' },
+    answer: 'ご相談はお問い合わせフォームから受け付けています。',
+    primary: { label: '根拠：お問い合わせ', href: '/contact' },
     showAsChip: true,
   },
   how_we_work: {
@@ -108,14 +108,13 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       'how we work',
     ],
     answer:
-      '最初に必要なのは、課題感と「どこまで触って確かめるか」の範囲です。進め方の全体像は導入の流れページにまとめています。',
-    primary: { label: '導入の流れへ', href: '/how-we-work' },
-    secondary: { label: '相談する', href: '/contact' },
+      '相談から設計、開発、公開、運用・保守までの進め方をサービスページに掲載しています。',
+    primary: { label: '根拠：相談から運用までの流れ', href: '/#steps' },
     showAsChip: true,
   },
   difference: {
     id: 'difference',
-    chipLabel: '他社との違い',
+    chipLabel: 'idealの特徴',
     keywords: [
       '他社',
       '違い',
@@ -130,22 +129,14 @@ export const GUIDE_INTENTS: Record<Exclude<GuideIntentId, 'off_topic'>, GuideInt
       'ほかと',
     ],
     answer:
-      '提案書の往復より先に動くデモで認識を揃え、ツール単体ではなく意思決定の仕組みを作り、小さく出して現場と育てます。詳しくはトップの Reason をご覧ください。',
-    primary: { label: 'Reason を見る', href: '/services#reason' },
+      '課題の抽出と設計を同じチームで行い、開発と定着まで続けて担当します。',
+    primary: { label: '根拠：サービス紹介', href: '/' },
     showAsChip: true,
   },
 }
 
 export const OFF_TOPIC_ANSWER =
-  '当サイトの案内に無い内容にはお答えできません。金額・デモ・活用イメージ・進め方・お問い合わせなど、サイト内のご案内であればお手伝いできます。'
-
-export const OFF_TOPIC_FALLBACK_LINK = {
-  label: 'お問い合わせへ',
-  href: '/contact',
-} as const
-
-export const AMBIGUOUS_ANSWER =
-  'もう少し具体的に教えてください。下の候補から選ぶか、「金額」「デモ」「進め方」などキーワードを入れてください。'
+  'その質問に答えられる情報は、サイト内では確認できません。'
 
 export const GUIDE_CHIP_INTENTS = (
   Object.values(GUIDE_INTENTS) as GuideIntentDef[]

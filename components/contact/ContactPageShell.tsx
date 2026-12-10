@@ -3,6 +3,7 @@
 import { ContactFormWrapper } from '@/components/forms/ContactFormWrapper'
 import { LpHeading } from '@/components/services/hub/lp/ServicesLpParts'
 import { ContactEstimateDialog } from '@/components/contact/ContactEstimateDialog'
+import { contactReplyWindow } from '@/data/contact'
 import {
   ContactEstimateProvider,
   useContactEstimate,
@@ -18,7 +19,7 @@ function ContactIntro() {
         Webサイトや業務ツールの開発、AIの活用についてご相談いただけます。取り組みたいことをお聞かせください。
       </p>
       <p className="mt-3 text-sm font-semibold text-slate-700">
-        通常、1〜2営業日以内にご返信します。
+        {contactReplyWindow}
       </p>
       <button
         type="button"
