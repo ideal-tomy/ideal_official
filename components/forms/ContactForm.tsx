@@ -5,7 +5,7 @@
  *
  * 問い合わせフォーム（クライアントコンポーネント）
  * react-hook-form + zod でバリデーション
- * 送信先: POST /api/contact（CONTACT_WEBHOOK_URL と Turnstile 必須）
+ * 送信先: POST /api/contact/submit（CONTACT_WEBHOOK_URL と Turnstile 必須）
  */
 
 import { useState, useMemo, useEffect, useRef } from 'react'
@@ -271,7 +271,7 @@ export function ContactForm() {
     setSubmitError(null)
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('/api/contact/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
