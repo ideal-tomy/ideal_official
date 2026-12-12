@@ -17,15 +17,19 @@ async function deliverContact(payload: ContactWebhookPayload): Promise<boolean> 
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
   if (!webhookUrl) return false
 
+  const secret = process.env.CONTACT_WEBHOOK_SECRET?.trim()
   const res = await fetch(webhookUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(process.env.CONTACT_WEBHOOK_SECRET
-        ? { Authorization: `Bearer ${process.env.CONTACT_WEBHOOK_SECRET}` }
-        : {}),
+      ...(secret ? { Authorization: `Bearer ${secret}` } : {}),
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      ...payload,
+      ...(secret ? { webhookSecret: secret } : {}),
+    }),
+    redirect: 'follow',
+    signal: AbortSignal.timeout(25_000),
   })
 
   if (!res.ok) {
@@ -41,8 +45,17 @@ async function deliverContact(payload: ContactWebhookPayload): Promise<boolean> 
     expectedAttachmentCount,
   )
   if (!accepted) {
+    const attached =
+      body && typeof body === 'object'
+        ? (body as { attached?: unknown }).attached
+        : undefined
     console.error('[contact] webhook response rejected', {
       expectedAttachmentCount,
+      attached,
+      hasOk:
+        body && typeof body === 'object'
+          ? (body as { ok?: unknown }).ok
+          : undefined,
     })
   }
   return accepted
