@@ -6,7 +6,10 @@ import type { ConciergeResult } from '@/lib/concierge/build-result'
 import { buildConciergeResult } from '@/lib/concierge/build-result'
 import { formatPricingLineRange } from '@/lib/concierge/estimate'
 import type { FlowAnswer, IdealTrack } from '@/lib/concierge/ideal-flow'
-import { getRootChoiceForTrack } from '@/lib/concierge/ideal-flow'
+import {
+  getRootChoiceForTrack,
+  STEPS_BY_TRACK,
+} from '@/lib/concierge/ideal-flow'
 import { ESTIMATE_DISCLAIMER } from '@/lib/concierge/pricing-rules'
 
 const MAX_PDF_BYTES = 400_000
@@ -21,7 +24,7 @@ function loadJapaneseFontBytes(): Uint8Array {
     '@fontsource',
     'noto-sans-jp',
     'files',
-    'noto-sans-jp-0-400-normal.woff',
+    'noto-sans-jp-japanese-400-normal.woff',
   )
   cachedFontBytes = new Uint8Array(readFileSync(fontPath))
   return cachedFontBytes
@@ -67,6 +70,19 @@ function pdfLines(
   return out
 }
 
+function answerLinesForPdf(track: IdealTrack, answers: FlowAnswer[]): string[] {
+  const steps = STEPS_BY_TRACK[track]
+  const lines: string[] = []
+  for (const answer of answers) {
+    const step = steps.find((s) => s.id === answer.stepId)
+    const question = step?.question ?? answer.stepId
+    lines.push(`Q. ${question}`)
+    lines.push(`A. ${answer.label}`)
+    lines.push('')
+  }
+  return lines
+}
+
 function buildEstimatePdfDocumentLines(
   track: IdealTrack,
   answers: FlowAnswer[],
@@ -77,16 +93,18 @@ function buildEstimatePdfDocumentLines(
     'ideal 概算見積もり（参考）',
     `作成: ${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}`,
     '',
-    '## ご相談の選択',
-    root ? `種別: ${root.label}` : '',
-    ...answers.map((a) => `${a.stepId}: ${a.label}`),
+    '## ご相談の種別',
+    root ? root.label : '',
     '',
-    '## おすすめの方向性',
+    '## ご回答いただいた内容',
+    ...answerLinesForPdf(track, answers),
+    '## おすすめの進め方',
     result.directionTitle,
     result.directionBody,
     '',
-    '## 概算費用（参考）',
-    result.estimate.rangeLabel,
+    '## 概算費用の目安',
+    `合計: ${result.estimate.rangeLabel}`,
+    '内訳（参考）:',
     ...result.estimate.lines.map(
       (line) => `・${line.label}: ${formatPricingLineRange(line)}`,
     ),
@@ -109,7 +127,7 @@ export async function buildEstimatePdfBytes(
   const body = buildEstimatePdfDocumentLines(track, answers, result)
   const doc = await PDFDocument.create()
   doc.registerFontkit(fontkit)
-  const font = await doc.embedFont(loadJapaneseFontBytes())
+  const font = await doc.embedFont(loadJapaneseFontBytes(), { subset: true })
 
   const margin = 48
   const pageWidth = 595
@@ -133,8 +151,11 @@ export async function buildEstimatePdfBytes(
     y -= size + 6
   }
 
-  for (const segment of pdfLines(body, 10)) {
-    draw(segment.text, segment.size)
+  const bodyFontSize = 11
+  const titleExtra = 2
+  for (const segment of pdfLines(body, bodyFontSize)) {
+    const size = segment.bold ? segment.size + titleExtra : segment.size
+    draw(segment.text, size)
   }
 
   const bytes = await doc.save()
