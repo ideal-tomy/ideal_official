@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 import { servicesLpToc } from '@/data/services/hub'
 
-/** PC（lg 以上）の右に固定する番号目次。ヒーローを含む列が見えているあいだ出す */
-export function ServicesLpToc({ rootId }: { rootId: string }) {
+/** PC の右に固定する番号目次。ヒーローが上に抜けてから出す */
+export function ServicesLpToc({ rootId, heroId }: { rootId: string; heroId: string }) {
   const [activeId, setActiveId] = useState<string>(servicesLpToc[0].id)
   const [visible, setVisible] = useState(false)
 
@@ -16,7 +16,9 @@ export function ServicesLpToc({ rootId }: { rootId: string }) {
     const update = () => {
       frame = 0
       const rect = root.getBoundingClientRect()
-      setVisible(rect.top < window.innerHeight * 0.4 && rect.bottom > window.innerHeight * 0.6)
+      const hero = document.getElementById(heroId)
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : 0
+      setVisible(heroBottom < 96 && rect.bottom > window.innerHeight * 0.55)
     }
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update)
@@ -45,7 +47,7 @@ export function ServicesLpToc({ rootId }: { rootId: string }) {
       window.removeEventListener('resize', onScroll)
       observer.disconnect()
     }
-  }, [rootId])
+  }, [rootId, heroId])
 
   return (
     <nav

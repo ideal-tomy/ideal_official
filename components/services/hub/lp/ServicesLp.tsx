@@ -11,6 +11,7 @@ import { ServicesLpCarousel } from './ServicesLpCarousel'
 import { ServicesLpContact } from './ServicesLpContact'
 import { ServicesLpExamples } from './ServicesLpExamples'
 import { ServicesLpMotion } from './ServicesLpMotion'
+import { ServicesLpHero } from './ServicesLpHero'
 import { BrandRibbon, Eyebrow, LpHeading, Ribbon } from './ServicesLpParts'
 import { ServicesLpRoiCalc } from './ServicesLpRoiCalc'
 import { ServicesLpSteps } from './ServicesLpSteps'
@@ -18,22 +19,24 @@ import { ServicesLpToc } from './ServicesLpToc'
 
 const ROOT_ID = 'services-lp'
 
-/** サービスページのヒーローより下。AXEON LP と同じ並びで、ideal のサービスを見せる */
+/** サービスページ。帯とイラストのヒーローの下から、白い列にカード以降を並べる */
 export function ServicesLp() {
   return (
     <div id={ROOT_ID} className="svc-lp">
       <ServicesLpMotion rootId={ROOT_ID} />
-      <ServicesLpToc rootId={ROOT_ID} />
+      <ServicesLpToc rootId={ROOT_ID} heroId="svc-hero" />
+
+      <div className="svc-hero-band" id="svc-hero">
+        <Ribbon items={servicesLpTopics} reverse />
+        <ServicesLpHero
+          eyebrow={servicesLpAbout.eyebrow}
+          heading={servicesLpAbout.heading}
+          body={servicesLpAbout.body}
+        />
+      </div>
 
       <div className="svc-col">
-        <Ribbon items={servicesLpTopics} reverse />
-
-        <section id="about" className="svc-w svc-sec svc-about">
-          <div className="svc-wrap">
-            <Eyebrow>{servicesLpAbout.eyebrow}</Eyebrow>
-            <LpHeading as="h1" lines={servicesLpAbout.heading} />
-            <p className="svc-body">{servicesLpAbout.body}</p>
-          </div>
+        <section id="about" className="svc-w svc-about">
           <ServicesLpCarousel />
         </section>
 
