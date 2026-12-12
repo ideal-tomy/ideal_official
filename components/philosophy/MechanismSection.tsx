@@ -231,7 +231,7 @@ const MechanismSection = React.memo(() => {
           title="公正さを支える6つの絶対条件"
           cards={absoluteConditionsCards}
           enableMobileScroll={true}
-          padding="md"
+          padding="sm"
           cardSize="md"
           className="bg-transparent"
         />

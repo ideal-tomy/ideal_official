@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function LabHubPage() {
   return (
-    <div className="min-h-screen bg-[var(--site-bg)]">
+    <div className="lab-page min-h-screen bg-[var(--site-bg)]">
       <LabHashScroll />
       <LabPhilosophy />
       <LabInstrument />

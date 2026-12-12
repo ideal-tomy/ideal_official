@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import {
   contactClientKey,
   handleContactRequest,
+  isContactWebhookDeliveryAccepted,
   type ContactHandlerDeps,
   type ContactWebhookPayload,
 } from './handle-contact.ts'
@@ -215,5 +216,27 @@ describe('handleContactRequest', () => {
       'x-forwarded-for': '203.0.113.8, 10.0.0.1',
     })
     assert.equal(contactClientKey(req), '203.0.113.8')
+  })
+
+  it('Webhook 応答の成否は添付ありのとき attached 件数の一致を要求する', () => {
+    assert.equal(isContactWebhookDeliveryAccepted(true, { ok: true }, 0), true)
+    assert.equal(
+      isContactWebhookDeliveryAccepted(true, { ok: true, attached: 0 }, 0),
+      true,
+    )
+    assert.equal(isContactWebhookDeliveryAccepted(true, { ok: true }, 1), false)
+    assert.equal(
+      isContactWebhookDeliveryAccepted(true, { ok: true, attached: 0 }, 1),
+      false,
+    )
+    assert.equal(
+      isContactWebhookDeliveryAccepted(true, { ok: true, attached: 1 }, 1),
+      true,
+    )
+    assert.equal(
+      isContactWebhookDeliveryAccepted(false, { ok: true, attached: 1 }, 1),
+      false,
+    )
+    assert.equal(isContactWebhookDeliveryAccepted(true, null, 0), false)
   })
 })

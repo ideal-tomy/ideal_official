@@ -93,6 +93,21 @@ function notConfigured(code: string): ContactHandleResult {
   }
 }
 
+export function isContactWebhookDeliveryAccepted(
+  resOk: boolean,
+  body: unknown,
+  expectedAttachmentCount: number,
+): boolean {
+  if (!resOk) return false
+  if (!body || typeof body !== 'object') return false
+  const record = body as { ok?: unknown; attached?: unknown }
+  if (record.ok !== true) return false
+  if (expectedAttachmentCount > 0) {
+    return record.attached === expectedAttachmentCount
+  }
+  return true
+}
+
 export function buildContactWebhookPayload(
   data: z.infer<typeof contactBodySchema>,
   submittedAt: string,

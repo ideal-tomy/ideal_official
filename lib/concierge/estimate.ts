@@ -4,14 +4,14 @@
  */
 
 import type { FlowAnswer, IdealTrack } from './ideal-flow'
-import { resolveEffectiveTrack } from './ideal-flow'
+import { resolveEffectiveTrack } from './ideal-flow.ts'
 import type { ConciergePageContext } from './page-context'
 import {
   ESTIMATE_DISCLAIMER,
   PRICING_LINES,
   type PricingLine,
   type PricingLineId,
-} from './pricing-rules'
+} from './pricing-rules.ts'
 
 export type ConciergeEstimate = {
   lineIds: PricingLineId[]
@@ -151,13 +151,14 @@ export function buildConciergeEstimate(
   }
 }
 
-export function formatManYenRange(minMan: number, maxMan: number): string {
-  return `${minMan}〜${maxMan}万円程度`
+export function formatManYenRange(minMan: number, _maxMan?: number): string {
+  void _maxMan
+  return `${minMan}万円〜`
 }
 
 export function formatPricingLineRange(line: PricingLine): string {
   const prefix = line.kind === 'addon' ? '＋' : ''
-  return `${prefix}${line.minMan}〜${line.maxMan}万円`
+  return `${prefix}${line.minMan}万円〜`
 }
 
 /** Contact / サマリ用テキスト */

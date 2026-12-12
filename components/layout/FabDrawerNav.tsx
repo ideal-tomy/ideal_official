@@ -3,20 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useState } from 'react'
-
-type NavItem = {
-  href: string
-  label: string
-}
-
-const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'トップ' },
-  { href: '/#about', label: 'サービス' },
-  { href: '/demos', label: 'デモ' },
-  { href: '/how-we-work', label: '導入の流れ' },
-  { href: '/lab', label: 'LAB' },
-  { href: '/contact', label: 'お問い合わせ' },
-]
+import { desktopHeaderNavLinks, mainSiteNavLinks } from '@/data/site-nav'
 
 function NavLink({
   href,
@@ -83,18 +70,11 @@ export function FabDrawerNav() {
           </Link>
 
           <ul className="flex flex-1 items-center justify-end gap-5 lg:gap-6">
-            <li>
-              <NavLink href="/#about" label="サービス" pathname={pathname} />
-            </li>
-            <li>
-              <NavLink href="/demos" label="デモ" pathname={pathname} />
-            </li>
-            <li>
-              <NavLink href="/how-we-work" label="導入の流れ" pathname={pathname} />
-            </li>
-            <li>
-              <NavLink href="/lab" label="LAB" pathname={pathname} />
-            </li>
+            {desktopHeaderNavLinks.map((item) => (
+              <li key={item.href}>
+                <NavLink href={item.href} label={item.label} pathname={pathname} />
+              </li>
+            ))}
             <li>
               <Link
                 href="/contact"
@@ -188,7 +168,7 @@ export function FabDrawerNav() {
           サイトメニュー
         </h2>
         <nav className="mx-auto w-full max-w-md" aria-label="メインナビゲーション">
-          {NAV_ITEMS.map((item) => (
+          {mainSiteNavLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}

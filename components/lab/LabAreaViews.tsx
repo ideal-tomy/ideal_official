@@ -12,18 +12,19 @@ import {
 } from '@/components/philosophy'
 import { labContact, labInstrument, labPhilosophyHead } from '@/data/lab/hub'
 
-const sectionClass = 'scroll-mt-16 py-16 md:py-24'
+const sectionClass = 'scroll-mt-16 py-10 md:py-14'
 const innerClass = 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'
+const actionClass = 'mt-5 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-lg px-6 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto'
 
 export function LabPhilosophy() {
   return (
     <section
       id="philosophy"
-      className="scroll-mt-16 -mt-16 bg-[var(--site-bg)] pb-16 pt-10 md:mt-0 md:pb-24 md:pt-16"
+      className="scroll-mt-16 pb-8 pt-5 md:pb-12 md:pt-9"
     >
       <div className={innerClass}>
-        <div className="grid w-full min-w-0 gap-8 lg:grid-cols-[11rem_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-14 xl:grid-cols-[13rem_1fr] xl:gap-x-16">
-          <div className="order-1 min-w-0 lg:col-start-2 lg:row-start-1">
+        <div className="grid min-w-0 gap-y-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-x-12">
+          <div className="lab-intro order-1 min-w-0 rounded-xl border border-[var(--lab-line)] px-4 py-5 sm:px-7 sm:py-7 lg:col-start-2 lg:row-start-1 lg:px-9 lg:py-8">
             <LabSectionHead
               as="h1"
               align="start"
@@ -52,7 +53,7 @@ export function LabPhilosophy() {
 
 export function LabInstrument() {
   return (
-    <section id="instrument" className={`${sectionClass} bg-[var(--site-bg-elevated)]`}>
+    <section id="instrument" className={`${sectionClass} lab-instrument`}>
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
         <LabSectionHead
           eyebrow={labInstrument.eyebrow}
@@ -61,7 +62,7 @@ export function LabInstrument() {
         />
         <a
           href={labInstrument.href}
-          className="mt-8 inline-flex items-center justify-center rounded-lg bg-brand px-7 py-3.5 text-sm font-bold text-[var(--df-on-primary)] transition-all hover:scale-[1.02] hover:bg-brand-hover active:scale-[0.98]"
+          className={`${actionClass} bg-[var(--lab-button)] text-white hover:bg-[var(--lab-button-hover)]`}
         >
           {labInstrument.cta}
         </a>
@@ -74,19 +75,19 @@ export function LabContact() {
   return (
     <section className={`${sectionClass} bg-[var(--site-bg)]`}>
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="text-[clamp(22px,6vw,30px)] font-extrabold leading-[1.5] text-[var(--site-fg)] [word-break:keep-all] [overflow-wrap:anywhere]">
+        <h2 className="lab-heading text-[clamp(22px,5vw,30px)] font-extrabold leading-[1.4] text-[var(--site-fg)]">
           {labContact.lines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h2>
-        <p className="mt-4 text-[0.9375rem] leading-[1.9] text-[var(--site-fg-muted)] md:text-base">
+        <p className="mx-auto mt-3 max-w-[38em] text-[0.9375rem] leading-[1.8] text-[var(--site-fg-muted)] md:text-base">
           {labContact.body}
         </p>
         <Link
           href={labContact.href}
-          className="mt-8 inline-flex items-center justify-center rounded-lg border border-[var(--site-border)] bg-[var(--site-bg)] px-7 py-3.5 text-sm font-bold text-[var(--site-fg)] transition-colors hover:border-brand/40"
+          className={`${actionClass} border border-[var(--lab-accent)] text-[var(--lab-accent)] hover:bg-[var(--lab-selection)]`}
         >
           {labContact.cta}
         </Link>

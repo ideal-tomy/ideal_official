@@ -47,17 +47,18 @@ export function PhilosophyNav() {
       {/* モバイル: 横スクロール目次 */}
       <nav
         aria-label="思想の目次"
-        className="sticky top-16 z-20 -mx-4 mb-6 min-w-0 w-full border-b border-[var(--site-border)]/60 bg-[var(--site-bg)]/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden"
+        className="min-w-0 border-y border-[var(--site-border)] bg-[var(--site-bg)] py-1 lg:hidden"
       >
-        <ul className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
+        <ul className="flex gap-1.5 overflow-x-auto">
           {NAV_ITEMS.map((item) => (
             <li key={item.id} className="flex-shrink-0">
               <a
                 href={`#${item.id}`}
-                className={`inline-block px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
+                aria-current={activeId === item.id ? 'location' : undefined}
+                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${
                   activeId === item.id
-                    ? 'bg-brand/10 text-brand-hover border border-brand/40'
-                    : 'text-[var(--site-fg-muted)] hover:text-[var(--site-fg)] border border-transparent'
+                    ? 'bg-[var(--lab-selection)] text-[var(--lab-accent)] font-bold'
+                    : 'text-[var(--site-fg-muted)] hover:bg-[var(--site-bg-elevated)]'
                 }`}
               >
                 {item.label}
@@ -70,20 +71,21 @@ export function PhilosophyNav() {
       {/* デスクトップ: サイドバー目次 */}
       <nav
         aria-label="思想の目次"
-        className="hidden lg:block sticky top-28 self-start pt-4"
+        className="sticky top-24 hidden self-start rounded-xl border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-3.5 lg:block"
       >
-        <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-[var(--site-fg-muted)]">
+        <p className="mb-2 px-2 text-xs font-bold text-[var(--site-fg-muted)]">
           目次
         </p>
-        <ul className="space-y-1 border-l border-[var(--site-border)]">
+        <ul className="space-y-0.5">
           {NAV_ITEMS.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className={`block pl-4 py-2 text-sm leading-snug border-l-2 -ml-px transition-colors duration-200 ${
+                aria-current={activeId === item.id ? 'location' : undefined}
+                className={`block rounded-md px-2 py-2 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
                   activeId === item.id
-                    ? 'border-brand text-brand-hover font-medium'
-                    : 'border-transparent text-[var(--site-fg-muted)] hover:text-[var(--site-fg)] hover:border-[var(--site-border)]'
+                    ? 'bg-[var(--lab-selection)] font-bold text-[var(--lab-accent)]'
+                    : 'text-[var(--site-fg-muted)] hover:bg-[var(--lab-selection)] hover:text-[var(--site-fg)]'
                 }`}
               >
                 {item.label}
@@ -91,10 +93,10 @@ export function PhilosophyNav() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 pt-6 border-t border-[var(--site-border)]">
+        <div className="mt-3 border-t border-[var(--site-border)] pt-2">
           <a
             href="/research/poc-instrument"
-            className="block pl-4 text-sm text-[var(--site-fg-muted)] hover:text-brand transition-colors duration-200"
+            className="block rounded-md px-2 py-2 text-sm font-bold text-[var(--lab-accent)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-1"
           >
             技術提案を見る →
           </a>

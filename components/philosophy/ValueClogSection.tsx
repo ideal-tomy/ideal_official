@@ -165,7 +165,7 @@ const ValueClogSection = React.memo(() => {
           title="日常に潜む「価値の目詰まり」の具体例"
           cards={valueClogCards}
           enableMobileScroll={true}
-          padding="md"
+          padding="sm"
           cardSize="md"
           className="bg-transparent"
         />

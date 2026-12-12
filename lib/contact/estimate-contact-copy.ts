@@ -14,7 +14,7 @@ export function buildEstimateContactMessagePrefill(
     '',
     '詳細は添付の PDF をご確認ください。',
     root ? `ご相談の種別: ${root.label}` : '',
-    `参考レンジ: ${formatManYenRange(result.estimate.minMan, result.estimate.maxMan)}`,
+    `概算費用: ${formatManYenRange(result.estimate.minMan, result.estimate.maxMan)}`,
     '',
     'ご相談内容やご要望（任意）:',
     '',

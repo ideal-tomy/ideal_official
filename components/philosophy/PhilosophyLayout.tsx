@@ -19,14 +19,14 @@ export function PhilosophySectionShell({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 lg:scroll-mt-28 py-14 md:py-20 lg:py-24 border-b border-[var(--site-border)]/50 ${className}`}
+      className={`scroll-mt-24 border-b border-[var(--site-border)] py-8 first:pt-2 last:border-b-0 md:py-12 md:first:pt-3 lg:scroll-mt-28 ${className}`}
     >
       {label !== title && (
-        <p className="mb-3 font-mono text-[11px] font-medium tracking-[0.22em] text-[var(--site-fg-muted)]">
+        <p className="mb-2 text-xs font-bold tracking-[0.06em] text-[var(--lab-accent)]">
           {label}
         </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-[2.5rem] font-bold text-[var(--site-fg)] mb-8 lg:mb-12 tracking-tight leading-tight [word-break:keep-all] [overflow-wrap:anywhere]">
+      <h2 className="lab-heading mb-4 max-w-[28ch] text-[clamp(22px,4.6vw,32px)] font-extrabold leading-[1.4] text-[var(--site-fg)] md:mb-6">
         {title}
       </h2>
       {children}
@@ -39,11 +39,11 @@ interface PhilosophySubheadingProps {
   className?: string
 }
 
-/** サブ見出し — 左アクセントライン付き */
+/** セクション内の小見出し */
 export function PhilosophySubheading({ children, className = '' }: PhilosophySubheadingProps) {
   return (
     <h3
-      className={`mb-5 mt-10 border-l border-[var(--site-fg)]/25 pl-4 text-lg font-semibold leading-snug text-[var(--site-fg)] [word-break:keep-all] [overflow-wrap:anywhere] sm:pl-5 sm:text-xl lg:mt-14 lg:text-2xl ${className}`}
+      className={`lab-heading mb-3 mt-7 text-lg font-bold leading-[1.45] text-[var(--site-fg)] sm:mt-9 sm:text-xl ${className}`}
     >
       {children}
     </h3>
@@ -64,7 +64,7 @@ export function PhilosophyProse({
 }: PhilosophyProseProps) {
   return (
     <div
-      className={`philosophy-prose space-y-5 sm:space-y-6 text-[1.0625rem] sm:text-lg text-[var(--site-fg-muted)] leading-[1.85] ${narrow ? 'max-w-3xl' : ''} ${className}`}
+      className={`philosophy-prose space-y-3.5 text-base leading-[1.8] text-[var(--site-fg-muted)] sm:space-y-4 sm:text-[17px] ${narrow ? 'max-w-[40em]' : ''} ${className}`}
     >
       {children}
     </div>
@@ -78,7 +78,7 @@ interface PhilosophyLeadProps {
 /** リード文 — セクション内のキーメッセージ */
 export function PhilosophyLead({ children }: PhilosophyLeadProps) {
   return (
-    <p className="max-w-3xl text-xl sm:text-2xl font-semibold text-[var(--site-fg)] leading-relaxed tracking-tight [word-break:keep-all] [overflow-wrap:anywhere] md:max-w-none">
+    <p className="max-w-[38em] text-lg font-bold leading-[1.65] text-[var(--site-fg)] sm:text-xl">
       {children}
     </p>
   )
@@ -93,7 +93,7 @@ interface PhilosophyCalloutProps {
 export function PhilosophyCallout({ children, className = '' }: PhilosophyCalloutProps) {
   return (
     <div
-      className={`max-w-3xl space-y-5 rounded-md border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-6 sm:p-8 ${className}`}
+      className={`max-w-[40em] space-y-4 rounded-lg border border-[var(--lab-line)] bg-[var(--site-bg-elevated)] p-4 sm:p-6 ${className}`}
     >
       {children}
     </div>
@@ -107,8 +107,8 @@ interface PhilosophyQuoteProps {
 /** 引用・キーフレーズ */
 export function PhilosophyQuote({ children }: PhilosophyQuoteProps) {
   return (
-    <blockquote className="my-8 max-w-3xl rounded-md border border-[#262B36] border-l-2 border-l-[#5EC8D8] bg-[#171A22] px-5 py-4 sm:px-6 lg:my-10">
-      <p className="text-lg font-medium leading-relaxed text-[#E6E8EE] [word-break:keep-all] [overflow-wrap:anywhere] sm:text-xl">
+    <blockquote className="my-6 max-w-[40em] rounded-lg border border-[var(--lab-line)] bg-[var(--lab-selection)] px-4 py-4 sm:px-6">
+      <p className="text-base font-semibold leading-[1.7] text-[var(--site-fg)] sm:text-lg">
         {children}
       </p>
     </blockquote>
@@ -124,7 +124,7 @@ interface PhilosophyHighlightProps {
 export function PhilosophyHighlight({ children, className = '' }: PhilosophyHighlightProps) {
   return (
     <div
-      className={`max-w-3xl space-y-4 rounded-md border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-5 sm:p-6 ${className}`}
+      className={`max-w-[40em] space-y-3 rounded-lg border border-[var(--lab-line)] bg-[var(--site-bg-elevated)] p-4 sm:p-5 ${className}`}
     >
       {children}
     </div>
@@ -153,5 +153,5 @@ export function PhilosophyWideContent({
   children: ReactNode
   className?: string
 }) {
-  return <div className={`mt-10 lg:mt-14 ${className}`}>{children}</div>
+  return <div className={`mt-6 md:mt-8 ${className}`}>{children}</div>
 }

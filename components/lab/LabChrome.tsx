@@ -18,7 +18,7 @@ export function LabSectionHead({
   return (
     <header className={start ? 'max-w-3xl' : 'mx-auto max-w-3xl text-center'}>
       <p
-        className={`flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.22em] text-[var(--site-fg-muted)] before:h-px before:w-6 before:shrink-0 before:bg-current ${
+        className={`flex items-center gap-2.5 text-xs font-bold tracking-[0.08em] text-[var(--lab-accent)] before:h-px before:w-5 before:shrink-0 before:bg-current ${
           start
             ? ''
             : 'justify-center after:h-px after:w-6 after:shrink-0 after:bg-current'
@@ -27,10 +27,10 @@ export function LabSectionHead({
         {eyebrow}
       </p>
       <Title
-        className={`font-extrabold tracking-[0.02em] text-[var(--site-fg)] [word-break:keep-all] [overflow-wrap:anywhere] ${
+        className={`lab-heading font-extrabold text-[var(--site-fg)] ${
           as === 'h1'
-            ? 'mt-4 text-[clamp(28px,4.5vw,40px)] leading-[1.45]'
-            : 'mt-3 text-[clamp(22px,6vw,34px)] leading-[1.5]'
+            ? 'mt-2.5 text-[clamp(24px,6.4vw,40px)] leading-[1.38]'
+            : 'mt-2.5 text-[clamp(22px,5vw,32px)] leading-[1.4]'
         }`}
       >
         {lines.map((line) => (
@@ -40,7 +40,7 @@ export function LabSectionHead({
         ))}
       </Title>
       {lead && (
-        <p className="mt-5 max-w-3xl text-[0.9375rem] leading-[1.9] text-[var(--site-fg-muted)] [word-break:keep-all] [overflow-wrap:anywhere] md:text-base">
+        <p className={`mt-3 max-w-[38em] text-[0.9375rem] leading-[1.8] text-[var(--site-fg-muted)] md:text-base ${start ? '' : 'mx-auto'}`}>
           {lead}
         </p>
       )}

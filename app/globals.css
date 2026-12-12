@@ -482,6 +482,60 @@ html.light .theme-img-light {
   visibility: visible !important;
 }
 
+.lab-page {
+  --site-fg-muted: #334155;
+  --site-bg-elevated: #f1f6fb;
+  --site-border: #d4e0ec;
+  --lab-intro-from: #e8f2fc;
+  --lab-intro-to: #f7fafd;
+  --lab-line: #c5d7eb;
+  --lab-accent: #214e90;
+  --lab-selection: #e2eefb;
+  --lab-button: #214e90;
+  --lab-button-hover: #183e74;
+  --lab-instrument: #edf4fc;
+}
+
+html.dark .lab-page {
+  --site-fg-muted: #d7cec5;
+  --site-bg-elevated: #211d19;
+  --site-border: #453d35;
+  --lab-intro-from: #29221d;
+  --lab-intro-to: #201c18;
+  --lab-line: #524438;
+  --lab-accent: #ffb18e;
+  --lab-selection: #3b2b22;
+  --lab-button: #a23615;
+  --lab-button-hover: #8d2d12;
+  --lab-instrument: #261e18;
+}
+
+.lab-intro {
+  background: linear-gradient(120deg, var(--lab-intro-from), var(--lab-intro-to));
+}
+
+.lab-instrument {
+  border-block: 1px solid var(--lab-line);
+  background: var(--lab-instrument);
+}
+
+.lab-heading {
+  line-break: strict;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@supports (word-break: auto-phrase) {
+  .lab-heading {
+    word-break: auto-phrase;
+  }
+}
+
+.lab-page .philosophy-prose {
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
 /* Research 詳細ページ — philosophy-prose と同等の可読性ルール */
 .research-prose strong {
   color: var(--site-fg);

@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server'
-import { handleContactRequest } from '@/lib/contact/handle-contact'
+import {
+  handleContactRequest,
+  isContactWebhookDeliveryAccepted,
+} from '@/lib/contact/handle-contact'
 import type { ContactWebhookPayload } from '@/lib/contact/handle-contact'
 import { limitContactRequest } from '@/lib/contact/rate-limit'
 import { verifyTurnstileToken } from '@/lib/contact/turnstile'
@@ -30,7 +33,19 @@ async function deliverContact(payload: ContactWebhookPayload): Promise<boolean> 
     return false
   }
 
-  return true
+  const expectedAttachmentCount = payload.attachments?.length ?? 0
+  const body = await res.json().catch(() => null)
+  const accepted = isContactWebhookDeliveryAccepted(
+    res.ok,
+    body,
+    expectedAttachmentCount,
+  )
+  if (!accepted) {
+    console.error('[contact] webhook response rejected', {
+      expectedAttachmentCount,
+    })
+  }
+  return accepted
 }
 
 export async function POST(req: Request) {

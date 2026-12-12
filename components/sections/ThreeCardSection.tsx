@@ -116,17 +116,17 @@ export function ThreeCardSection({
 
   return (
     <section className={`${getVariantStyles()} ${getPaddingStyles()} ${className}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
         {/* ヘッダー部分 */}
         {(title || subtitle || description) && (
-          <div className="mb-12 text-center">
+          <div className="mb-4 md:mb-6">
             {subtitle && (
               <p className={`text-sm font-medium ${colors.accent.text} mb-2`}>
                 {subtitle}
               </p>
             )}
             {title && (
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-brand to-brand-hover bg-clip-text text-transparent">
+              <h2 className="lab-heading max-w-[32ch] text-lg font-bold leading-[1.45] text-[var(--site-fg)] md:text-2xl">
                 {title}
               </h2>
             )}
@@ -229,7 +229,7 @@ export function ThreeCardSection({
                     <div className="text-center mt-auto">
                       <div className={`
                         inline-flex items-center text-sm font-medium
-                        ${colors.accent.text} hover:${colors.text.primary}
+                        text-[var(--lab-accent)] hover:${colors.text.primary}
                         transition-colors duration-200
                         cursor-pointer
                       `}>
