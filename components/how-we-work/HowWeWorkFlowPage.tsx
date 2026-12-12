@@ -87,31 +87,54 @@ export function HowWeWorkFlowPage() {
     <div className="hww-page">
       <div className="hww-content">
         <section className="hww-hero">
-          <div className="hww-inner">
-            <p className="hww-eyebrow">{howWeWorkFlow.eyebrow}</p>
-            <h1>
-              <Lines lines={howWeWorkFlow.heading} />
-            </h1>
-            <p className="hww-lead">
-              <Lines lines={howWeWorkFlow.body} />
-            </p>
+          <div className="hww-inner hww-hero-layout">
+            <div className="hww-hero-copy">
+              <p className="hww-eyebrow">{howWeWorkFlow.eyebrow}</p>
+              <h1>
+                <Lines lines={howWeWorkFlow.heading} />
+              </h1>
+              <p className="hww-lead">
+                <Lines lines={howWeWorkFlow.body} />
+              </p>
+            </div>
+            <img
+              src="/images/hero/work_hero01.png"
+              alt=""
+              className="hww-illust hww-illust--1"
+            />
           </div>
         </section>
 
         <section className="hww-inner hww-sec" aria-label="よくある悩み">
-          <h2 className="hww-sec-title">
-            <Lines lines={asks.heading} />
-          </h2>
-          <div className="hww-asks">
-            {asks.items.map((item) => (
-              <article key={item.id} className="hww-ask">
-                <AskIcon id={item.id} />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </article>
-            ))}
+          <div className="hww-asks-layout">
+            <div>
+              <h2 className="hww-sec-title">
+                <Lines lines={asks.heading} />
+              </h2>
+              <div className="hww-asks">
+                {asks.items.map((item) => (
+                  <article key={item.id} className="hww-ask">
+                    <AskIcon id={item.id} />
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div className="hww-illust-stack">
+              <img
+                src="/images/hero/work_hero02.png"
+                alt=""
+                className="hww-illust hww-illust--2"
+              />
+              <img
+                src="/images/hero/work_hero03.png"
+                alt=""
+                className="hww-illust hww-illust--3"
+              />
+            </div>
           </div>
         </section>
 

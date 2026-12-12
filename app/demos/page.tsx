@@ -16,7 +16,9 @@ export default function DemosPage() {
   return (
     <div className="svc-lp demos-layout">
       <div className="demos-heading">
+        <img src="/images/hero/demos01.png" alt="" className="demos-illust demos-illust--left" />
         <LpHeading as="h1" lines={[title]} reveal={false} />
+        <img src="/images/hero/demos02.png" alt="" className="demos-illust demos-illust--right" />
       </div>
       <DemoTitleToc items={tocItems} />
       <div className="demos-content">

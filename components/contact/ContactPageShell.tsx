@@ -40,8 +40,8 @@ function ContactIntro() {
 export function ContactPageShell() {
   return (
     <ContactEstimateProvider>
-      <div className="svc-lp px-4 py-[clamp(40px,7vw,84px)] sm:px-6">
-        <div className="mx-auto grid max-w-[1040px] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
+      <div className="svc-lp py-[clamp(40px,7vw,84px)]">
+        <div className="site-frame grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
           <ContactIntro />
           <section
             aria-label="お問い合わせフォーム"

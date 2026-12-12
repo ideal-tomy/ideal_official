@@ -7,7 +7,6 @@
 
 import Link from 'next/link'
 import { mainSiteNavLinks } from '@/data/site-nav'
-import { layout } from '@/lib/design-tokens'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -17,7 +16,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#1a1a2e] text-white">
-      <div className={`${layout.container} py-14 lg:py-16`}>
+      <div className="site-frame py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-8 lg:grid-cols-3 lg:items-start lg:gap-10">
           <div>
             <p className="text-sm font-bold tracking-[0.08em] text-[#9ec0ff]">ideal</p>

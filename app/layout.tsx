@@ -65,7 +65,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ConciergeProvider>
             <FabDrawerNav />
-            <main className="flex-grow pb-28">
+            <main className="flex-grow">
               {children}
             </main>
             <FooterConcierge />

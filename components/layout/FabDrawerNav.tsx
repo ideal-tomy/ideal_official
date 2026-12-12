@@ -57,7 +57,7 @@ export function FabDrawerNav() {
     <>
       <header className="sticky top-0 z-[1000] hidden border-b border-[color-mix(in_srgb,var(--site-fg)_12%,transparent)] bg-[color-mix(in_srgb,var(--site-bg)_80%,transparent)] backdrop-blur-md md:block">
         <nav
-          className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-6 lg:px-8"
+          className="site-frame flex h-14 items-center justify-between gap-4"
           aria-label="メインナビゲーション"
         >
           <Link href="/" className="shrink-0 leading-tight">

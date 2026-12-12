@@ -13,7 +13,7 @@ import {
 import { labContact, labInstrument, labPhilosophyHead } from '@/data/lab/hub'
 
 const sectionClass = 'scroll-mt-16 py-10 md:py-14'
-const innerClass = 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'
+const innerClass = 'site-frame px-4 sm:px-6 lg:px-8'
 const actionClass = 'mt-5 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-lg px-6 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto'
 
 export function LabPhilosophy() {
@@ -54,7 +54,7 @@ export function LabPhilosophy() {
 export function LabInstrument() {
   return (
     <section id="instrument" className={`${sectionClass} lab-instrument`}>
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <div className="site-frame px-4 text-center sm:px-6 lg:px-8">
         <LabSectionHead
           eyebrow={labInstrument.eyebrow}
           lines={labInstrument.lines}
@@ -74,7 +74,7 @@ export function LabInstrument() {
 export function LabContact() {
   return (
     <section className={`${sectionClass} bg-[var(--site-bg)]`}>
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <div className="site-frame px-4 text-center sm:px-6 lg:px-8">
         <h2 className="lab-heading text-[clamp(22px,5vw,30px)] font-extrabold leading-[1.4] text-[var(--site-fg)]">
           {labContact.lines.map((line) => (
             <span key={line} className="block">
