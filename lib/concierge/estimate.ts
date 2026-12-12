@@ -24,6 +24,15 @@ export type ConciergeEstimate = {
   disclaimer: string
 }
 
+/** 問い合わせ概算の見出し用。相談と開発の下限を分けて出す */
+export type ContactEstimateFloorLine = {
+  label: string
+  /** 表示文字列。例: 80万円〜 / 無料 */
+  amountLabel: string
+  /** 主表示にする行（開発側）。未定は相談を主にする */
+  primary: boolean
+}
+
 function uniqueIds(ids: PricingLineId[]): PricingLineId[] {
   return Array.from(new Set(ids))
 }
@@ -159,6 +168,101 @@ export function formatManYenRange(minMan: number, _maxMan?: number): string {
 export function formatPricingLineRange(line: PricingLine): string {
   const prefix = line.kind === 'addon' ? '＋' : ''
   return `${prefix}${line.minMan}万円〜`
+}
+
+function floorAmountFromLine(id: PricingLineId): string {
+  return formatManYenRange(PRICING_LINES[id].minMan)
+}
+
+function developmentFloorForTrack(track: IdealTrack): {
+  label: string
+  amountLabel: string
+} | null {
+  if (track === 'web') {
+    return {
+      label: 'サイト制作の目安',
+      amountLabel: floorAmountFromLine('corporate'),
+    }
+  }
+  if (track === 'app') {
+    return {
+      label: 'アプリ・業務ツールの目安',
+      amountLabel: floorAmountFromLine('small_web_app'),
+    }
+  }
+  if (track === 'ai') {
+    return {
+      label: 'AIプロトタイプの目安',
+      amountLabel: floorAmountFromLine('ai_prototype'),
+    }
+  }
+  if (track === 'bc') {
+    return {
+      label: 'LAB設計の目安',
+      amountLabel: floorAmountFromLine('bc_consult'),
+    }
+  }
+  return null
+}
+
+/**
+ * 問い合わせ概算ダイアログ / PDF / 本文下書き用。
+ * 先頭の選択（と未定時の近い領域）だけで下限を決め、追加項目は足さない。
+ */
+export function buildContactEstimateFloorLines(
+  track: IdealTrack,
+  answers: FlowAnswer[],
+): ContactEstimateFloorLine[] {
+  if (track === 'bc') {
+    return [
+      {
+        label: 'LABの相談',
+        amountLabel: '無料',
+        primary: false,
+      },
+      {
+        label: 'LAB設計の目安',
+        amountLabel: floorAmountFromLine('bc_consult'),
+        primary: true,
+      },
+    ]
+  }
+
+  if (track === 'unsure') {
+    const effective = resolveEffectiveTrack(track, answers)
+    const development = developmentFloorForTrack(effective)
+    const lines: ContactEstimateFloorLine[] = [
+      {
+        label: '相談の整理',
+        amountLabel: floorAmountFromLine('discovery'),
+        primary: true,
+      },
+    ]
+    if (development) {
+      lines.push({
+        label: development.label,
+        amountLabel: development.amountLabel,
+        primary: false,
+      })
+    }
+    return lines
+  }
+
+  const development = developmentFloorForTrack(track)
+  const lines: ContactEstimateFloorLine[] = []
+  if (development) {
+    lines.push({
+      label: development.label,
+      amountLabel: development.amountLabel,
+      primary: true,
+    })
+  }
+  lines.push({
+    label: '相談の整理',
+    amountLabel: floorAmountFromLine('discovery'),
+    primary: false,
+  })
+  return lines
 }
 
 /** Contact / サマリ用テキスト */

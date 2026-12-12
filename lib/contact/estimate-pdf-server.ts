@@ -4,7 +4,7 @@ import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, rgb } from 'pdf-lib'
 import type { ConciergeResult } from '@/lib/concierge/build-result'
 import { buildConciergeResult } from '@/lib/concierge/build-result'
-import { formatPricingLineRange } from '@/lib/concierge/estimate'
+import { buildContactEstimateFloorLines } from '@/lib/concierge/estimate'
 import type { FlowAnswer, IdealTrack } from '@/lib/concierge/ideal-flow'
 import {
   getRootChoiceForTrack,
@@ -30,22 +30,25 @@ function loadJapaneseFontBytes(): Uint8Array {
   return cachedFontBytes
 }
 
+/** 句点・読点の位置を優先して折り返す。切れ目が無ければ maxChars で切る */
 function wrapLines(text: string, maxChars: number): string[] {
   const lines: string[] = []
-  let current = ''
-  for (const char of text) {
-    if (char === '\n') {
-      if (current) lines.push(current)
-      current = ''
-      continue
+  let remaining = text
+  while (remaining.length > maxChars) {
+    const window = remaining.slice(0, maxChars + 1)
+    let breakAt = -1
+    for (let i = window.length - 1; i >= Math.floor(maxChars * 0.45); i -= 1) {
+      const ch = window[i]
+      if (ch === '。' || ch === '、' || ch === '．' || ch === '，') {
+        breakAt = i + 1
+        break
+      }
     }
-    current += char
-    if (current.length >= maxChars) {
-      lines.push(current)
-      current = ''
-    }
+    if (breakAt <= 0) breakAt = maxChars
+    lines.push(remaining.slice(0, breakAt))
+    remaining = remaining.slice(breakAt)
   }
-  if (current) lines.push(current)
+  if (remaining) lines.push(remaining)
   return lines
 }
 
@@ -63,7 +66,7 @@ function pdfLines(
       out.push({ text: ' ', size: fontSize })
       continue
     }
-    for (const line of wrapLines(block, 28)) {
+    for (const line of wrapLines(block, 32)) {
       out.push({ text: line, size: fontSize })
     }
   }
@@ -89,6 +92,7 @@ function buildEstimatePdfDocumentLines(
   result: ConciergeResult,
 ): string[] {
   const root = getRootChoiceForTrack(track)
+  const floors = buildContactEstimateFloorLines(track, answers)
   return [
     'ideal 概算見積もり（参考）',
     `作成: ${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}`,
@@ -103,11 +107,7 @@ function buildEstimatePdfDocumentLines(
     result.directionBody,
     '',
     '## 概算費用の目安',
-    `合計: ${result.estimate.rangeLabel}`,
-    '内訳（参考）:',
-    ...result.estimate.lines.map(
-      (line) => `・${line.label}: ${formatPricingLineRange(line)}`,
-    ),
+    ...floors.map((line) => `${line.label}: ${line.amountLabel}`),
     '',
     ESTIMATE_DISCLAIMER,
   ].filter((line) => line !== '')

@@ -9,6 +9,7 @@ import {
 import { useContactEstimate } from '@/components/contact/contact-estimate-context'
 import { getServiceIdForConciergeTrack } from '@/data/services/service-links'
 import { buildConciergeResult } from '@/lib/concierge/build-result'
+import { buildContactEstimateFloorLines } from '@/lib/concierge/estimate'
 import { buildEstimateContactMessagePrefill } from '@/lib/contact/estimate-contact-copy'
 import type { FlowAnswer, IdealTrack } from '@/lib/concierge/ideal-flow'
 import {
@@ -342,9 +343,28 @@ export function ContactEstimateDialog() {
                     <div className="text-[12px] font-semibold text-[#4B5563]">
                       概算費用の目安
                     </div>
-                    <p className="mt-1 text-[22px] font-bold tracking-tight text-[#111827] tabular-nums">
-                      {result.estimate.rangeLabel}
-                    </p>
+                    <ul className="mt-2 space-y-2">
+                      {(track
+                        ? buildContactEstimateFloorLines(track, answers)
+                        : []
+                      ).map((line) => (
+                          <li key={line.label}>
+                            <div className="text-[12px] text-[#6B7280]">
+                              {line.label}
+                            </div>
+                            <p
+                              className={`font-bold tracking-tight text-[#111827] tabular-nums ${
+                                line.primary
+                                  ? 'text-[22px]'
+                                  : 'text-[15px] text-[#374151]'
+                              }`}
+                            >
+                              {line.amountLabel}
+                            </p>
+                          </li>
+                        ),
+                      )}
+                    </ul>
                   </div>
                   <div className="p-4">
                     <div className="text-[12px] font-semibold text-[#4B5563]">
