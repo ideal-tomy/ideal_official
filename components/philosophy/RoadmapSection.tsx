@@ -3,11 +3,12 @@
  */
 
 import React from 'react'
-import { Accordion, AccordionItem } from '@/components/ui/Accordion'
+import { AccordionItem } from '@/components/ui/Accordion'
 import {
   PhilosophySectionShell,
   PhilosophySubheading,
   PhilosophyProse,
+  PhilosophyOpenList,
 } from './PhilosophyLayout'
 import { PhilosophySolutionLink } from './PhilosophySolutionLink'
 
@@ -112,7 +113,7 @@ const RoadmapSection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <Accordion items={roadmapItems} variant="card" className="max-w-3xl" />
+      <PhilosophyOpenList items={roadmapItems} />
       <PhilosophySolutionLink sectionId="path" />
     </PhilosophySectionShell>
   )

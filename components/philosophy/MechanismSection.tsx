@@ -3,17 +3,18 @@
  */
 
 import React from 'react'
-import { ThreeCardSection, CardData } from '@/components/sections/ThreeCardSection'
-import { Accordion, AccordionItem } from '@/components/ui/Accordion'
+import { AccordionItem } from '@/components/ui/Accordion'
 import {
   PhilosophySectionShell,
   PhilosophySubheading,
   PhilosophyProse,
   PhilosophyWideContent,
+  PhilosophyOpenList,
+  PhilosophyTermList,
 } from './PhilosophyLayout'
 import { PhilosophySolutionLink } from './PhilosophySolutionLink'
 
-const absoluteConditionsCards: CardData[] = [
+const absoluteConditionsCards = [
   {
     title: '1. 透明性と自動化',
     description: '意思決定プロセスと実行の自動化と検証可能性',
@@ -130,7 +131,7 @@ const processSteps: AccordionItem[] = [
           AIによって感知された情報は、ブロックチェーン上に「PoC要素」として刻まれます。
           この情報を中長期的に貢献度測定の影響要素とすることで、貢献は一過性の評価ではなく、個人に永続的に紐づく&ldquo;デジタル資産（負債）&rdquo;となります。
         </p>
-        <div className="rounded-lg bg-[var(--site-bg-elevated)]/50 p-4 border border-[var(--site-border)]/40">
+        <div className="lab-indent">
           <p>
             このスコアは、組織に対して紐づくものではなく活動者個人に紐づくものとします。また組織の解散や組織の移動によってリセットされることはありません。
             長期的な活動履歴の積み重ねが、個々人の価値観や評価基準の揺るがない情報となります。
@@ -227,13 +228,9 @@ const MechanismSection = React.memo(() => {
       </PhilosophyProse>
 
       <PhilosophyWideContent>
-        <ThreeCardSection
-          title="公正さを支える6つの絶対条件"
-          cards={absoluteConditionsCards}
-          enableMobileScroll={true}
-          padding="sm"
-          cardSize="md"
-          className="bg-transparent"
+        <PhilosophyTermList
+          items={absoluteConditionsCards}
+          caption="表1：公正さを支える6つの絶対条件"
         />
       </PhilosophyWideContent>
 
@@ -244,7 +241,7 @@ const MechanismSection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <Accordion items={processSteps} variant="card" className="max-w-3xl" />
+      <PhilosophyOpenList items={processSteps} />
       <PhilosophySolutionLink sectionId="mechanism" />
     </PhilosophySectionShell>
   )

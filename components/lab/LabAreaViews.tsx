@@ -14,7 +14,6 @@ import { labContact, labInstrument, labPhilosophyHead } from '@/data/lab/hub'
 
 const sectionClass = 'scroll-mt-16 py-10 md:py-14'
 const innerClass = 'site-frame px-4 sm:px-6 lg:px-8'
-const actionClass = 'mt-5 inline-flex min-h-12 w-full max-w-xs items-center justify-center rounded-lg px-6 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto'
 
 export function LabPhilosophy() {
   return (
@@ -23,7 +22,10 @@ export function LabPhilosophy() {
       className="lab-philosophy scroll-mt-16 pb-8 pt-5 md:pb-12 md:pt-9"
     >
       <div className={innerClass}>
-        <div className="lab-intro min-w-0 rounded-xl border border-[var(--lab-line)] px-4 py-5 sm:px-7 sm:py-7 lg:px-9 lg:py-8">
+        <p className="lab-related">
+          <a href="/research/poc-instrument">← 計器に戻る</a>
+        </p>
+        <div className="lab-intro min-w-0">
           <LabSectionHead
             as="h1"
             align="start"
@@ -55,18 +57,16 @@ export function LabPhilosophy() {
 export function LabInstrument() {
   return (
     <section id="instrument" className={`${sectionClass} lab-instrument`}>
-      <div className="site-frame px-4 text-center sm:px-6 lg:px-8">
+      <div className="site-frame px-4 sm:px-6 lg:px-8">
         <LabSectionHead
+          align="start"
           eyebrow={labInstrument.eyebrow}
           lines={labInstrument.lines}
           lead={labInstrument.lead}
         />
-        <a
-          href={labInstrument.href}
-          className={`${actionClass} bg-[var(--lab-button)] text-white hover:bg-[var(--lab-button-hover)]`}
-        >
-          {labInstrument.cta}
-        </a>
+        <p className="lab-related">
+          <a href={labInstrument.href}>関連：{labInstrument.cta} →</a>
+        </p>
       </div>
     </section>
   )
@@ -74,24 +74,19 @@ export function LabInstrument() {
 
 export function LabContact() {
   return (
-    <section className={`${sectionClass} bg-[var(--site-bg)]`}>
-      <div className="site-frame px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="lab-heading text-[clamp(22px,5vw,30px)] font-extrabold leading-[1.4] text-[var(--site-fg)]">
+    <section className={sectionClass}>
+      <div className="site-frame px-4 sm:px-6 lg:px-8">
+        <h2 className="lab-h2">
           {labContact.lines.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h2>
-        <p className="mx-auto mt-3 max-w-[38em] text-[0.9375rem] leading-[1.8] text-[var(--site-fg-muted)] md:text-base">
-          {labContact.body}
+        <p className="lab-prose">{labContact.body}</p>
+        <p className="lab-related">
+          <Link href={labContact.href}>関連：{labContact.cta} →</Link>
         </p>
-        <Link
-          href={labContact.href}
-          className={`${actionClass} border border-[var(--lab-accent)] text-[var(--lab-accent)] hover:bg-[var(--lab-selection)]`}
-        >
-          {labContact.cta}
-        </Link>
       </div>
     </section>
   )

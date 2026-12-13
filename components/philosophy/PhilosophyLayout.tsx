@@ -1,5 +1,22 @@
 import { ReactNode } from 'react'
 
+export function PhilosophyOpenList({
+  items,
+}: {
+  items: { id?: string; title: ReactNode; content: ReactNode }[]
+}) {
+  return (
+    <div className="lab-open">
+      {items.map((item) => (
+        <section key={item.id ?? String(item.title)} className="lab-open-item">
+          <h3 className="lab-h3">{item.title}</h3>
+          <div className="lab-prose">{item.content}</div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
 interface PhilosophySectionShellProps {
   id: string
   label: string
@@ -17,18 +34,9 @@ export function PhilosophySectionShell({
   className = '',
 }: PhilosophySectionShellProps) {
   return (
-    <section
-      id={id}
-      className={`scroll-mt-24 border-b border-[var(--site-border)] py-8 first:pt-2 last:border-b-0 md:py-12 md:first:pt-3 lg:scroll-mt-28 ${className}`}
-    >
-      {label !== title && (
-        <p className="mb-2 text-xs font-bold tracking-[0.06em] text-[var(--lab-accent)]">
-          {label}
-        </p>
-      )}
-      <h2 className="lab-heading mb-4 max-w-[28ch] text-[clamp(22px,4.6vw,32px)] font-extrabold leading-[1.4] text-[var(--site-fg)] md:mb-6">
-        {title}
-      </h2>
+    <section id={id} className={`lab-section scroll-mt-28 ${className}`}>
+      {label !== title && <p className="lab-kicker">{label}</p>}
+      <h2 className="lab-h2">{title}</h2>
       {children}
     </section>
   )
@@ -42,9 +50,7 @@ interface PhilosophySubheadingProps {
 /** セクション内の小見出し */
 export function PhilosophySubheading({ children, className = '' }: PhilosophySubheadingProps) {
   return (
-    <h3
-      className={`lab-heading mb-3 mt-7 text-lg font-bold leading-[1.45] text-[var(--site-fg)] sm:mt-9 sm:text-xl ${className}`}
-    >
+    <h3 className={`lab-h3 ${className}`}>
       {children}
     </h3>
   )
@@ -63,9 +69,7 @@ export function PhilosophyProse({
   narrow = true,
 }: PhilosophyProseProps) {
   return (
-    <div
-      className={`philosophy-prose space-y-3.5 text-base leading-[1.8] text-[var(--site-fg-muted)] sm:space-y-4 sm:text-[17px] ${narrow ? 'max-w-[40em]' : ''} ${className}`}
-    >
+    <div className={`lab-prose ${narrow ? '' : 'lab-prose-full'} ${className}`}>
       {children}
     </div>
   )
@@ -78,7 +82,7 @@ interface PhilosophyLeadProps {
 /** リード文 — セクション内のキーメッセージ */
 export function PhilosophyLead({ children }: PhilosophyLeadProps) {
   return (
-    <p className="max-w-[38em] text-lg font-bold leading-[1.65] text-[var(--site-fg)] sm:text-xl">
+    <p className="lab-lead">
       {children}
     </p>
   )
@@ -92,9 +96,7 @@ interface PhilosophyCalloutProps {
 /** ハイライトボックス — 重要な概念のまとめ */
 export function PhilosophyCallout({ children, className = '' }: PhilosophyCalloutProps) {
   return (
-    <div
-      className={`max-w-[40em] space-y-4 rounded-lg border border-[var(--lab-line)] bg-[var(--site-bg-elevated)] p-4 sm:p-6 ${className}`}
-    >
+    <div className={`lab-indent ${className}`}>
       {children}
     </div>
   )
@@ -104,11 +106,20 @@ interface PhilosophyQuoteProps {
   children: ReactNode
 }
 
+/** 核心の一文。上下の墨線だけで抜く */
+export function PhilosophyPullQuote({ children }: PhilosophyQuoteProps) {
+  return (
+    <blockquote className="lab-pull">
+      <p>{children}</p>
+    </blockquote>
+  )
+}
+
 /** 引用・キーフレーズ */
 export function PhilosophyQuote({ children }: PhilosophyQuoteProps) {
   return (
-    <blockquote className="my-6 max-w-[40em] rounded-lg border border-[var(--lab-line)] bg-[var(--lab-selection)] px-4 py-4 sm:px-6">
-      <p className="text-base font-semibold leading-[1.7] text-[var(--site-fg)] sm:text-lg">
+    <blockquote className="lab-quote">
+      <p>
         {children}
       </p>
     </blockquote>
@@ -123,9 +134,7 @@ interface PhilosophyHighlightProps {
 /** 本文中の強調ブロック */
 export function PhilosophyHighlight({ children, className = '' }: PhilosophyHighlightProps) {
   return (
-    <div
-      className={`max-w-[40em] space-y-3 rounded-lg border border-[var(--lab-line)] bg-[var(--site-bg-elevated)] p-4 sm:p-5 ${className}`}
-    >
+    <div className={`lab-indent ${className}`}>
       {children}
     </div>
   )
@@ -139,13 +148,68 @@ interface PhilosophyEmphasisProps {
 /** 段落内の強調結論 */
 export function PhilosophyEmphasis({ children, className = '' }: PhilosophyEmphasisProps) {
   return (
-    <p className={`max-w-3xl text-base sm:text-lg font-semibold text-[var(--site-fg)] leading-relaxed ${className}`}>
+    <p className={`lab-emphasis ${className}`}>
       {children}
     </p>
   )
 }
 
-/** フル幅コンテンツ（カード・図解など） */
+/** カード群を、項目名と解説の定義リストにする */
+export function PhilosophyTermList({
+  items,
+  caption,
+}: {
+  items: { title: string; description?: string; modalTitle?: string; modalContent?: ReactNode }[]
+  caption: string
+}) {
+  if (caption.startsWith('表')) {
+    return (
+      <figure className="lab-fig">
+        <table className="lab-table">
+          <thead>
+            <tr>
+              <th scope="col">条件</th>
+              <th scope="col">内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item) => (
+              <tr key={item.title}>
+                <th scope="row">{item.title}</th>
+                <td>
+                  {item.description ? <p>{item.description}</p> : null}
+                  {item.modalTitle ? <p>{item.modalTitle}</p> : null}
+                  {item.modalContent}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <figcaption className="lab-caption">{caption}</figcaption>
+      </figure>
+    )
+  }
+
+  return (
+    <figure className="lab-fig">
+      <dl className="lab-dl">
+        {items.map((item) => (
+          <div key={item.title}>
+            <dt>{item.title}</dt>
+            <dd>
+              {item.description ? <p>{item.description}</p> : null}
+              {item.modalTitle ? <p>{item.modalTitle}</p> : null}
+              {item.modalContent}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption className="lab-caption">{caption}</figcaption>
+    </figure>
+  )
+}
+
+/** フル幅コンテンツ（図・表） */
 export function PhilosophyWideContent({
   children,
   className = '',
@@ -153,5 +217,5 @@ export function PhilosophyWideContent({
   children: ReactNode
   className?: string
 }) {
-  return <div className={`mt-6 md:mt-8 ${className}`}>{children}</div>
+  return <div className={`lab-break ${className}`}>{children}</div>
 }

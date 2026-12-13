@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 
 /**
- * LAB は思想の1ページ。計器は別ページ。
+ * LAB の正面は計器。思想は次に読む文章。
  */
 test.describe('LAB 導線', () => {
-  test('ヘッダーから LAB へ進み、思想の節が同じページにある', async ({ page }) => {
+  test('ヘッダーの LAB は計器へ進み、思想は別ページにある', async ({ page }) => {
     await page.goto('/')
 
     await page.getByRole('button', { name: 'メニューを開く' }).click()
@@ -12,9 +12,10 @@ test.describe('LAB 導線', () => {
       .getByRole('navigation', { name: 'メインナビゲーション' })
       .getByRole('link', { name: 'LAB' })
       .click()
-    await expect(page).toHaveURL(/\/lab\/?$/)
+    await expect(page).toHaveURL(/\/research\/poc-instrument\/?$/)
+    await expect(page.getByRole('link', { name: '思想を読む →' })).toBeVisible()
 
-    await expect(page.locator('#philosophy')).toBeVisible()
+    await page.goto('/lab')
     await expect(page.locator('#vision')).toBeVisible()
     await expect(page.locator('#declaration')).toBeVisible()
     await expect(page.locator('a[href="/research/poc-instrument"]').first()).toBeVisible()

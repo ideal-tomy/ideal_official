@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import { Noto_Sans_JP, Shippori_Mincho } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { FabDrawerNav } from "@/components/layout/FabDrawerNav";
@@ -7,6 +7,14 @@ import { ConciergeProvider } from "@/components/concierge/concierge-context";
 import { ConciergeRoot } from "@/components/concierge/ConciergeRoot";
 import { FooterConcierge } from "@/components/concierge/FooterConcierge";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+
+const shipporiMincho = Shippori_Mincho({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-shippori",
+  display: "swap",
+  preload: false,
+});
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
@@ -47,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`light ${notoSansJP.variable}`} suppressHydrationWarning>
+    <html lang="ja" className={`light ${notoSansJP.variable} ${shipporiMincho.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

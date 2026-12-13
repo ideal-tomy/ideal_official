@@ -3,19 +3,18 @@
  */
 
 import React from 'react'
-import { ThreeCardSection, CardData } from '@/components/sections/ThreeCardSection'
 import {
   PhilosophySectionShell,
   PhilosophySubheading,
   PhilosophyProse,
-  PhilosophyEmphasis,
-  PhilosophyQuote,
   PhilosophyHighlight,
   PhilosophyWideContent,
+  PhilosophyTermList,
+  PhilosophyPullQuote,
 } from './PhilosophyLayout'
 import { PhilosophySolutionLink } from './PhilosophySolutionLink'
 
-const valueClogCards: CardData[] = [
+const valueClogCards = [
   {
     title: '地域社会',
     description: 'ボランティアや自治会活動がもたらす価値の構造的問題',
@@ -88,49 +87,27 @@ const ValueClogSection = React.memo(() => {
       <PhilosophySubheading className="mt-0">高すぎる「信用のコスト」</PhilosophySubheading>
 
       <PhilosophyWideContent>
-        <div className="rounded-md border border-[#262B36] bg-[#171A22] p-6 text-[#E6E8EE] md:p-10">
-          <h4 className="mb-8 text-center text-lg font-semibold tracking-wide text-[#5EC8D8] [word-break:keep-all] [overflow-wrap:anywhere] md:text-xl">
-            構造的矛盾が誘発する「不誠実の連鎖」
-          </h4>
-
-          <div className="mx-auto grid max-w-4xl grid-cols-1 items-center gap-4 md:grid-cols-5">
-            <div className="col-span-1 flex h-full flex-col justify-center rounded-md border border-[#343B4A] bg-[#1C202A] p-5 text-center md:col-span-2 md:p-6">
-              <svg className="mx-auto mb-3 h-10 w-10 text-[#5EC8D8]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
-              </svg>
-              <p className="mb-2 text-base font-bold text-[#E6E8EE] md:text-lg">貢献把握の限界</p>
-              <p className="text-sm leading-relaxed text-[#A8AEBB] [word-break:keep-all] [overflow-wrap:anywhere]">小さな貢献が評価できず、貢献者の不満が蓄積</p>
+        <figure className="lab-fig">
+          <p className="lab-diagram-title">構造的矛盾が誘発する「不誠実の連鎖」</p>
+          <div className="lab-chain">
+            <div className="lab-chain-step">
+              <span className="lab-chain-node" aria-hidden="true" />
+              <p className="lab-diagram-name">貢献把握の限界</p>
+              <p className="lab-diagram-note">小さな貢献が評価できず、貢献者の不満が蓄積</p>
             </div>
-
-            <div className="col-span-1 flex h-full items-center justify-center">
-              <svg className="h-8 w-8 rotate-90 text-[#5EC8D8] md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
+            <div className="lab-chain-step">
+              <span className="lab-chain-node" aria-hidden="true" />
+              <p className="lab-diagram-name">不正や怠惰の誘惑</p>
+              <p className="lab-diagram-note">短期利益や個人の利得を求めると、組織や集団への不誠実な行動が合理的となる</p>
             </div>
-
-            <div className="col-span-1 flex h-full flex-col justify-center rounded-md border border-[#343B4A] bg-[#1C202A] p-5 text-center md:col-span-2 md:p-6">
-              <svg className="mx-auto mb-3 h-10 w-10 text-[#5EC8D8]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <p className="mb-2 text-base font-bold text-[#E6E8EE] md:text-lg">不正や怠惰の誘惑</p>
-              <p className="text-sm leading-relaxed text-[#A8AEBB] [word-break:keep-all] [overflow-wrap:anywhere]">短期利益や個人の利得を求めると、組織や集団への不誠実な行動が合理的となる</p>
+            <div className="lab-chain-step">
+              <span className="lab-chain-node" aria-hidden="true" />
+              <p className="lab-diagram-name">信用コストの肥大化</p>
+              <p className="lab-diagram-note">監査・管理・監視コストが増大し、組織の合理性を意識した行動者が損をする悪循環</p>
             </div>
           </div>
-
-          <div className="my-6 flex justify-center">
-            <svg className="h-8 w-8 text-[#D9705A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-
-          <div className="mx-auto max-w-2xl rounded-md border border-[#D9705A]/70 bg-[rgba(217,112,90,0.14)] p-5 text-center md:p-6">
-            <svg className="mx-auto mb-3 h-10 w-10 text-[#D9705A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
-            </svg>
-            <p className="mb-2 text-lg font-bold text-[#D9705A] md:text-xl">信用コストの肥大化</p>
-            <p className="text-sm leading-relaxed text-[#E6E8EE] [word-break:keep-all] [overflow-wrap:anywhere] md:text-base">監査・管理・監視コストが増大し、組織の合理性を意識した行動者が損をする悪循環</p>
-          </div>
-        </div>
+          <figcaption className="lab-caption">図1：構造的矛盾が誘発する「不誠実の連鎖」</figcaption>
+        </figure>
       </PhilosophyWideContent>
 
       <PhilosophySubheading>「正直者が報われない」構造の正体</PhilosophySubheading>
@@ -142,11 +119,11 @@ const ValueClogSection = React.memo(() => {
           <p>
             <strong>組織への貢献者や誠実な活動者に対し、労いや部分的な還元にとどめ多くを搾取します。</strong>また個人の利益を優先する行動者のコストは、組織への貢献者と搾取した組織によって負担されます。
           </p>
-          <PhilosophyEmphasis className="max-w-none">
-            この構造によって、有能で誠実な人材ほど、搾取され続けるか静かに組織を去っていくかのどちらかになる。これこそが、曖昧な評価基準や信用コストが引き起こす最も致命的な損失だと考えています。
-          </PhilosophyEmphasis>
         </PhilosophyProse>
       </PhilosophyHighlight>
+      <PhilosophyPullQuote>
+        この構造によって、有能で誠実な人材ほど、搾取され続けるか静かに組織を去っていくかのどちらかになる。これこそが、曖昧な評価基準や信用コストが引き起こす最も致命的な損失だと考えています。
+      </PhilosophyPullQuote>
 
       <PhilosophySubheading>そもそも「正当な評価」とは何か？</PhilosophySubheading>
       <PhilosophyProse>
@@ -161,13 +138,9 @@ const ValueClogSection = React.memo(() => {
       </PhilosophyProse>
 
       <PhilosophyWideContent>
-        <ThreeCardSection
-          title="日常に潜む「価値の目詰まり」の具体例"
-          cards={valueClogCards}
-          enableMobileScroll={true}
-          padding="sm"
-          cardSize="md"
-          className="bg-transparent"
+        <PhilosophyTermList
+          items={valueClogCards}
+          caption="図2：日常に潜む「価値の目詰まり」の具体例"
         />
       </PhilosophyWideContent>
 
@@ -181,9 +154,9 @@ const ValueClogSection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <PhilosophyQuote>
+      <PhilosophyPullQuote>
         経済活動での倫理観や信用は、構造的に規定されるべき
-      </PhilosophyQuote>
+      </PhilosophyPullQuote>
 
       <PhilosophyProse>
         <p>

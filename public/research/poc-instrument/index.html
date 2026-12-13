@@ -42,7 +42,15 @@ body{
   color:var(--faint); display:flex; align-items:center; gap:12px;
 }
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--line-2)}
-h1,h2,h3{font-family:var(--disp); font-weight:600; letter-spacing:-.01em; line-height:1.12}
+h1,h2,h3{font-family:var(--disp); font-weight:600; letter-spacing:-.01em; line-height:1.12; line-break:strict}
+p,.lede,.pintro,.shift-foot,.shift-from,.shift-to,.fq,.callout,.lens-desc,.lstep p,.pc-ex,.pc-you,.gauge-note,.gap-card .wall,.gap-card .path{
+  line-break:strict;
+}
+@supports (word-break:auto-phrase){
+  h1,h2,h3,h4,p,.lede,.pintro,.shift-foot,.shift-from,.shift-to,.fq,.callout,.lens-desc,.lstep p,.pc-ex,.pc-you,.gauge-note,.gap-card .wall,.gap-card .path{
+    word-break:auto-phrase;
+  }
+}
 .mono{font-family:var(--mono)}
 section{border-top:1px solid var(--line)}
 .sec-pad{padding:96px 0}
@@ -58,7 +66,7 @@ section{border-top:1px solid var(--line)}
 }
 .hero h1 .en{display:block; font-size:clamp(15px,1.6vw,19px); font-weight:400; letter-spacing:.02em;
   color:var(--signal); font-family:var(--mono); margin-top:18px; line-height:1.6}
-.hero .lede{font-size:16.5px; color:var(--muted); max-width:46ch; margin-top:26px; font-weight:300}
+.hero .lede{font-size:16.5px; color:var(--muted); margin-top:26px; font-weight:300}
 .hero .lede b{color:var(--text); font-weight:500}
 .hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap}
 .btn{
@@ -83,7 +91,7 @@ section{border-top:1px solid var(--line)}
 .spark{margin-top:16px; width:100%; height:56px; display:block}
 
 /* ---------- generic section head ---------- */
-.head{max-width:60ch}
+.head{max-width:none}
 .head h2{font-size:clamp(26px,3.4vw,40px); margin:18px 0 16px}
 .head p{color:var(--muted); font-size:15.5px; font-weight:300}
 .head p b{color:var(--text); font-weight:500}
@@ -116,7 +124,7 @@ section{border-top:1px solid var(--line)}
 .gauge-read{font-family:var(--disp); font-size:52px; font-weight:600; letter-spacing:-.03em; margin-top:-16px}
 .gauge-read .s{font-style:italic; font-weight:500; color:var(--muted); font-size:34px}
 .verdict{font-family:var(--mono); font-size:12px; letter-spacing:.06em; margin-top:10px; padding:6px 14px; border-radius:2px; border:1px solid var(--line-2)}
-.gauge-note{font-size:11.5px; color:var(--faint); margin-top:14px; font-weight:300; line-height:1.7; max-width:24ch}
+.gauge-note{font-size:11.5px; color:var(--faint); margin-top:14px; font-weight:300; line-height:1.7}
 /* controls */
 .inst-ctrl{border-top:1px solid var(--line); padding:24px 26px; display:grid; grid-template-columns:1fr 1fr auto; gap:30px; align-items:end}
 .ctrl label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; margin-bottom:12px}
@@ -189,7 +197,7 @@ input[type=range].noise::-webkit-slider-thumb{background:var(--signal)}
 .plain-band .plain-eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--faint); display:flex; align-items:center; gap:12px; margin-bottom:14px}
 .plain-band .plain-eyebrow::before{content:"";width:26px;height:1px;background:var(--line-2)}
 .plain-band h3{font-family:var(--disp); font-size:23px; font-weight:600; margin-bottom:8px; letter-spacing:-.01em}
-.plain-band .pintro{color:var(--muted); font-size:14.5px; font-weight:300; max-width:58ch; margin-bottom:32px}
+.plain-band .pintro{color:var(--muted); font-size:14.5px; font-weight:300; margin-bottom:32px}
 .plain-row{display:grid; grid-template-columns:repeat(5,1fr); gap:14px}
 .plain-card{background:var(--panel); border:1px solid var(--line); border-top:2px solid var(--nc,var(--line-2)); border-radius:5px; padding:18px 16px; display:flex; flex-direction:column}
 .pc-head{display:flex; align-items:baseline; gap:9px; margin-bottom:12px}
@@ -212,12 +220,12 @@ input[type=range].noise::-webkit-slider-thumb{background:var(--signal)}
 .shift-arrow{font-family:var(--mono); color:var(--faint); text-align:center; font-size:15px}
 .shift-to{font-size:14px; color:var(--text); font-weight:400; border-left:2px solid var(--signal); padding-left:20px; line-height:1.7}
 .shift-to b{color:var(--signal); font-weight:600}
-.shift-foot{margin-top:34px; font-size:14.5px; color:var(--muted); font-weight:300; max-width:62ch; line-height:1.9}
+.shift-foot{margin-top:34px; font-size:14.5px; color:var(--muted); font-weight:300; line-height:1.9}
 .shift-foot b{color:var(--text); font-weight:500}
 
 /* ---------- FOOTER ---------- */
 .foot{padding:60px 0 80px; color:var(--muted)}
-.foot .fq{font-family:var(--disp); font-size:clamp(20px,2.6vw,30px); font-weight:500; color:var(--text); max-width:24ch; line-height:1.3; letter-spacing:-.01em}
+.foot .fq{font-family:var(--disp); font-size:clamp(20px,2.6vw,30px); font-weight:500; color:var(--text); line-height:1.45; letter-spacing:-.01em}
 .foot .fm{font-family:var(--mono); font-size:11.5px; color:var(--faint); margin-top:28px; letter-spacing:.08em}
 
 @media (max-width:900px){
@@ -274,8 +282,8 @@ body{padding-top:44px}
 
 <nav class="site-back" aria-label="サイト内ナビゲーション">
   <div class="wrap">
-    <a href="/lab#philosophy">← LABの思想に戻る</a>
-    <span class="tag">concept instrument · proposal demo</span>
+    <a href="/">← ideal</a>
+    <a href="/lab">思想を読む →</a>
   </div>
 </nav>
 
@@ -290,7 +298,7 @@ body{padding-top:44px}
       <h1>正直さの<br>物理法則
         <span class="en">An instrument for making honesty rational.</span>
       </h1>
-      <p class="lede">貢献をAIが<b>観測</b>し、ブロックチェーンに<b>記録</b>する。だが真の問いは「観測された指標は、実際に生まれた価値と一致しているか」。その<b>整合性そのもの</b>を測る計器を、ここで動かせます。</p>
+      <p class="lede">貢献をAIが<b>観測</b>し、ブロックチェーンに<b>記録</b>する。だが真の問いは<br>「観測された指標は、実際に生まれた価値と一致しているか」。<br>その<b>整合性そのもの</b>を測る計器を、ここで動かせます。</p>
       <div class="hero-cta">
         <a class="btn solid" href="#instrument">ξ 計器を動かす</a>
         <a class="btn" href="#loop">仕組みを見る</a>
@@ -311,7 +319,7 @@ body{padding-top:44px}
     <div class="head">
       <div class="eyebrow">The mechanism · 基本設計</div>
       <h2>観測 → 記録 → 測定 → 執行 → フィードバック</h2>
-      <p>人間の裁量を挟まない5つの工程が、一つのループとして永続的に回り続ける。各行動は一過性の評価ではなく、<b>個人に紐づくデジタル資産</b>として積み上がっていく。</p>
+      <p>人間の裁量を挟まない5つの工程が、一つのループとして永続的に回り続ける。各行動は一過性の評価ではなく、<b>個人に紐づくデジタル資産</b>として<br>積み上がっていく。</p>
     </div>
     <div class="loop-grid">
       <svg class="loop-svg" id="loopSvg" viewBox="0 0 400 400" role="img" aria-label="貢献測定の循環図"></svg>
@@ -328,32 +336,32 @@ body{padding-top:44px}
     <div class="plain-band">
       <div class="plain-eyebrow">自分ごとに翻訳すると</div>
       <h3>行動 → 記録 → 評価 → 執行 → フィードバック</h3>
-      <p class="pintro">同じ5つの流れを、あなたの日常の言葉に置き換えると——<b>何を見られ、何が残り、それが自分に何を返すのか</b>。組織にとっても個人にとっても、この仕組みが何のためにあるのかが見えてきます。</p>
+      <p class="pintro">同じ5つの流れを、あなたの日常の言葉に置き換えると——<b>何を見られ、何が残り、それが自分に何を返すのか</b>。<br>組織にとっても個人にとっても、この仕組みが何のためにあるのかが見えてきます。</p>
       <div class="plain-row">
         <div class="plain-card" style="--nc:var(--signal)">
           <div class="pc-head"><h4>行動</h4><span class="pc-tech">観測</span></div>
-          <p class="pc-ex">後輩に教える、資料を整える、面倒な調整を引き受ける——目立たない行動も、AIが取りこぼさず気づきます。</p>
-          <div class="pc-you"><span>あなたに返るもの</span>誰も見ていなかった貢献が、はじめて可視化される。</div>
+          <p class="pc-ex">後輩に教える、資料を整える、<br>面倒な調整を引き受ける——<br>目立たない行動も、AIが<br>取りこぼさず気づきます。</p>
+          <div class="pc-you"><span>あなたに返るもの</span>誰も見ていなかった貢献が、<br>はじめて可視化される。</div>
         </div>
         <div class="plain-card" style="--nc:var(--value)">
           <div class="pc-head"><h4>記録</h4><span class="pc-tech">記録</span></div>
-          <p class="pc-ex">その事実は消えずに残ります。上司が代わっても、部署や会社を移っても、履歴はリセットされません。</p>
-          <div class="pc-you"><span>あなたに返るもの</span>実績が、あなた自身のものとして持ち運べる。</div>
+          <p class="pc-ex">その事実は消えずに残ります。<br>上司が代わっても、<br>部署や会社を移っても、<br>履歴はリセットされません。</p>
+          <div class="pc-you"><span>あなたに返るもの</span>実績が、あなた自身の<br>ものとして持ち運べる。</div>
         </div>
         <div class="plain-card" style="--nc:var(--value)">
           <div class="pc-head"><h4>評価</h4><span class="pc-tech">測定</span></div>
-          <p class="pc-ex">人の好き嫌いや第一印象ではなく、全員に対して同じ統一されたものさしで判定されます。</p>
-          <div class="pc-you"><span>あなたに返るもの</span>「気に入られる努力」が要らなくなる。</div>
+          <p class="pc-ex">人の好き嫌いや第一印象ではなく、<br>全員に対して同じ<br>統一されたものさしで<br>判定されます。</p>
+          <div class="pc-you"><span>あなたに返るもの</span>「気に入られる努力」が<br>要らなくなる。</div>
         </div>
         <div class="plain-card" style="--nc:var(--signal)">
           <div class="pc-head"><h4>執行</h4><span class="pc-tech">執行</span></div>
-          <p class="pc-ex">評価に応じて、報酬や信頼が自動で返ります。誰かの承認待ちや忖度は、間に挟まれません。</p>
-          <div class="pc-you"><span>あなたに返るもの</span>頑張りが、遅延なく結果に変わる。</div>
+          <p class="pc-ex">評価に応じて、報酬や信頼が<br>自動で返ります。<br>誰かの承認待ちや忖度は、<br>間に挟まれません。</p>
+          <div class="pc-you"><span>あなたに返るもの</span>頑張りが、<br>遅延なく結果に変わる。</div>
         </div>
         <div class="plain-card" style="--nc:var(--signal)">
           <div class="pc-head"><h4>FB</h4><span class="pc-tech">フィードバック</span></div>
-          <p class="pc-ex">積み上がった履歴が、次の機会につながります。短期の「逃げ得」は、長い目で見ると効きにくくなります。</p>
-          <div class="pc-you"><span>あなたに返るもの</span>誠実さが、時間をかけて報われる。</div>
+          <p class="pc-ex">積み上がった履歴が、<br>次の機会につながります。<br>短期の「逃げ得」は、<br>長い目で見ると<br>効きにくくなります。</p>
+          <div class="pc-you"><span>あなたに返るもの</span>誠実さが、<br>時間をかけて報われる。</div>
         </div>
       </div>
     </div>
@@ -364,7 +372,7 @@ body{padding-top:44px}
     <div class="head">
       <div class="eyebrow">The environment · 自動で稼働すると何が変わるか</div>
       <h2>人が人を評価しなくていい。<br>その快適さと、公平さ。</h2>
-      <p>日々の活動と、様々な変化との<b>相関</b>。見落とされがちな貢献——プラスもマイナスも。それをAIが判定し続けることで、評価そのものの重さと不公平が、静かに解けていきます。</p>
+      <p>日々の活動と、様々な変化との<b>相関</b>。見落とされがちな貢献——プラスもマイナスも。それをAIが判定し続けることで、評価そのものの重さと不公平が、<br>静かに解けていきます。</p>
       <div class="note">本デモは、この理想を実現するための一つの提案（proposal）として動く模型です</div>
     </div>
 
@@ -375,30 +383,30 @@ body{padding-top:44px}
     <div class="shift-list">
       <div class="shift-row">
         <div class="shift-theme">見えない貢献</div>
-        <div class="shift-from">声の大きい人・目立つ人が得をし、静かな貢献や小さな配慮は無視される。</div>
+        <div class="shift-from">声の大きい人・目立つ人が得をし、<br>静かな貢献や小さな配慮は無視される。</div>
         <div class="shift-arrow">→</div>
-        <div class="shift-to">見落とされがちな貢献も、小さな<b>マイナスの影響</b>も、AIが等しく捉える。</div>
+        <div class="shift-to">見落とされがちな貢献も、小さな<b>マイナスの影響</b>も、<br>AIが等しく捉える。</div>
       </div>
       <div class="shift-row">
         <div class="shift-theme">評価のものさし</div>
         <div class="shift-from">評価する人の印象・好き嫌い・その日の機嫌で、基準がぶれる。</div>
         <div class="shift-arrow">→</div>
-        <div class="shift-to">全員に対して同じ、<b>統一された公平な基準</b>。不平等・不公平が生まれにくい。</div>
+        <div class="shift-to">全員に対して同じ、<b>統一された公平な基準</b>。<br>不平等・不公平が生まれにくい。</div>
       </div>
       <div class="shift-row">
         <div class="shift-theme">評価という負担</div>
-        <div class="shift-from">評価する側もされる側も、気まずさ・忖度・顔色の伺い合いに消耗する。</div>
+        <div class="shift-from">評価する側もされる側も、<br>気まずさ・忖度・顔色の伺い合いに消耗する。</div>
         <div class="shift-arrow">→</div>
-        <div class="shift-to"><b>人が人を裁かなくていい。</b>評価から解放される快適さが生まれる。</div>
+        <div class="shift-to"><b>人が人を裁かなくていい。</b><br>評価から解放される快適さが生まれる。</div>
       </div>
       <div class="shift-row">
         <div class="shift-theme">相関で見る</div>
-        <div class="shift-from">まぐれ当たり・責任転嫁・声の大きさが、実力のように通ってしまう。</div>
+        <div class="shift-from">まぐれ当たり・責任転嫁・声の大きさが、<br>実力のように通ってしまう。</div>
         <div class="shift-arrow">→</div>
-        <div class="shift-to">日々の活動と結果の<b>相関</b>で見るから、まぐれや押し付けが通用しにくい。</div>
+        <div class="shift-to">日々の活動と結果の<b>相関</b>で見るから、<br>まぐれや押し付けが通用しにくい。</div>
       </div>
     </div>
-    <p class="shift-foot">目指すのは、<b>誰かを裁くための監視ではありません。</b>人間の認知では取りこぼしていた貢献に光を当て、統一された基準で公平に返すこと。その結果として、評価という重い仕事から人が解放され、不平等や不公平が起きにくい環境が、自動で維持され続けます。</p>
+    <p class="shift-foot">目指すのは、<b>誰かを裁くための監視ではありません。</b>人間の認知では取りこぼしていた貢献に光を当て、統一された基準で公平に返すこと。<br>その結果として、評価という重い仕事から人が解放され、不平等や不公平が起きにくい環境が、自動で維持され続けます。</p>
   </div>
 </section>
 
@@ -452,7 +460,7 @@ body{padding-top:44px}
     <div class="head">
       <div class="eyebrow">Privacy × transparency · ゼロ知識証明</div>
       <h2>中身を明かさずに、事実だけを証明する</h2>
-      <p>プロセス（どんなルールで評価・執行されるか）は誰でも検証可能に。<b>データ（具体的な発言・コード・行動）は本人の同意なく公開されない。</b>この両立が、心理的安全性と公正さを同時に担保する。</p>
+      <p>プロセス（どんなルールで評価・執行されるか）は誰でも検証可能に。<b>データ（具体的な発言・コード・行動）は本人の同意なく公開されない。</b><br>この両立が、心理的安全性と公正さを同時に担保する。</p>
     </div>
     <div class="zk-grid">
       <div class="zk-card zk-private">
@@ -479,7 +487,7 @@ body{padding-top:44px}
     <div class="head">
       <div class="eyebrow">Portable identity · フォークの自由</div>
       <h2>同じ履歴。価値観だけが変わる。</h2>
-      <p>貢献履歴は個人が主権を持つ<b>ポータブルな証明書（NFT）</b>。組織を超えて持ち運べる。そして同じ履歴が、移動先DAOの<b>価値関数</b>で評価し直される — これが「DAOごとのAIチューニング」の体感版だ。</p>
+      <p>貢献履歴は個人が主権を持つ<b>ポータブルな証明書（NFT）</b>。組織を超えて持ち運べる。そして同じ履歴が、移動先DAOの<b>価値関数</b>で評価し直される<br>— これが「DAOごとのAIチューニング」の体感版だ。</p>
     </div>
     <div class="fork-grid">
       <div class="passport">
@@ -524,14 +532,14 @@ body{padding-top:44px}
         <div class="gn">GAP 03</div>
         <h3>オラクル問題への実践的アプローチ</h3>
         <div class="wall"><span class="glabel">現状の壁</span>「実インパクト(Y)」は現実世界の事実。それをチェーンに正しく持ち込む単一の情報源は信用できない。観測ノイズはそのまま ξ を汚染する（上の計器で体感した通り）。</div>
-        <div class="path"><span class="glabel">進化が拓く道</span>複数オラクルの合意＋反証可能な異議申立て期間。ξ 自体を<b>オラクル健全性のモニタ</b>として使い、観測系が壊れたら報酬執行を自動停止する二重の安全装置にする。</div>
+        <div class="path"><span class="glabel">進化が拓く道</span>複数オラクルの合意＋<br>反証可能な異議申立て期間。<br>ξ 自体を<b>オラクル健全性のモニタ</b>として使い、<br>観測系が壊れたら報酬執行を自動停止する<br>二重の安全装置にする。</div>
       </div>
     </div>
   </div>
 </section>
 <footer class="foot">
   <div class="wrap">
-    <div class="fq">秩序のために正直さを制限するのではなく、あらゆる正直さがその結果と結びつく環境を設計する。</div>
+    <div class="fq">秩序のために正直さを制限するのではなく、<br>あらゆる正直さがその結果と結びつく環境を設計する。</div>
     <div class="fm">ideal 合同会社 · Proof of Contribution — concept instrument · proposal demo</div>
   </div>
 </footer>
@@ -667,11 +675,11 @@ function update(regen){
   // verdict
   const v=document.getElementById('verdict'), note=document.getElementById('gaugeNote');
   if(shown>=0.6){ v.textContent='システム健全 — 整合性高'; v.style.color='#5EC8D8'; v.style.borderColor='rgba(94,200,216,.4)';
-    note.textContent='観測シグナルが実インパクトを正しく予測できている。'; }
+    note.innerHTML='観測シグナルが<br>実インパクトを正しく予測できている。'; }
   else if(shown>=0.35){ v.textContent='乖離の兆候 — 要注意'; v.style.color='#E0A24E'; v.style.borderColor='rgba(224,162,78,.4)';
-    note.textContent='指標と実価値のズレが拡大。基準の見直しを検討。'; }
+    note.innerHTML='指標と実価値のズレが拡大。<br>基準の見直しを検討。'; }
   else { v.textContent='指標乖離を検知 — 執行停止圏'; v.style.color='#D9705A'; v.style.borderColor='rgba(217,112,90,.4)';
-    note.textContent='測定系が信用できない。自動執行を止め監査を発動。'; }
+    note.innerHTML='測定系が信用できない。<br>自動執行を止め監査を発動。'; }
   // hero mirror
   document.getElementById('heroXi').textContent = shown.toFixed(2);
   // spark

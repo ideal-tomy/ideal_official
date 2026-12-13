@@ -46,7 +46,7 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
     return (
       <nav
         aria-label="思想の目次"
-        className="min-w-0 border-y border-[var(--site-border)] bg-[var(--site-bg)] py-1 lg:hidden"
+        className="lab-toc-bar min-w-0"
       >
         <ul className="flex gap-1.5 overflow-x-auto">
           {NAV_ITEMS.map((item) => (
@@ -54,11 +54,7 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
               <a
                 href={`#${item.id}`}
                 aria-current={activeId === item.id ? 'location' : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 ${
-                  activeId === item.id
-                    ? 'bg-[var(--lab-selection)] text-[var(--lab-accent)] font-bold'
-                    : 'text-[var(--site-fg-muted)] hover:bg-[var(--site-bg-elevated)]'
-                }`}
+                className={`lab-toc-link ${activeId === item.id ? 'is-active' : ''}`}
               >
                 {item.label}
               </a>
@@ -72,7 +68,7 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
   return (
       <nav
         aria-label="思想の目次"
-        className="hidden rounded-xl border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-3.5 lg:block"
+        className="lab-toc-rail hidden lg:block"
       >
         <p className="mb-2 px-2 text-xs font-bold text-[var(--site-fg-muted)]">
           目次
@@ -83,11 +79,7 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
               <a
                 href={`#${item.id}`}
                 aria-current={activeId === item.id ? 'location' : undefined}
-                className={`block rounded-md px-2 py-2 text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
-                  activeId === item.id
-                    ? 'bg-[var(--lab-selection)] font-bold text-[var(--lab-accent)]'
-                    : 'text-[var(--site-fg-muted)] hover:bg-[var(--lab-selection)] hover:text-[var(--site-fg)]'
-                }`}
+                className={`lab-toc-link ${activeId === item.id ? 'is-active' : ''}`}
               >
                 {item.label}
               </a>
@@ -97,9 +89,9 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
         <div className="mt-3 border-t border-[var(--site-border)] pt-2">
           <a
             href="/research/poc-instrument"
-            className="block rounded-md px-2 py-2 text-sm font-bold text-[var(--lab-accent)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-1"
+            className="lab-toc-link"
           >
-            技術提案を見る →
+            ← 計器に戻る
           </a>
         </div>
       </nav>

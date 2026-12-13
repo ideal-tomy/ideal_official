@@ -1,16 +1,16 @@
 /** トップ・サービス末尾・フッターから、2つのページへ入る */
 export const labEntries = [
   {
-    id: 'philosophy',
-    title: '思想',
-    description: '自由と秩序が両立した社会の設計。考え方と、そこへ至る道筋。',
-    href: '/lab#philosophy',
+    id: 'instrument',
+    title: '計器',
+    description: '観測から執行までの仕組みを、1ページで動かして確かめます。',
+    href: '/research/poc-instrument',
   },
   {
-    id: 'instrument',
-    title: '技術提案',
-    description: '思想の仕組みを、1ページの計器で動かして確かめます。',
-    href: '/research/poc-instrument',
+    id: 'philosophy',
+    title: '思想',
+    description: '計器の前提になっている、社会の設計についての文章です。',
+    href: '/lab',
   },
 ] as const
 

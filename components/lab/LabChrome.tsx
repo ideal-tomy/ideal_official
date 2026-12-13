@@ -14,36 +14,38 @@ export function LabSectionHead({
 }) {
   const Title = as
   const start = align === 'start'
+  const title = lines.map((line) => (
+    <span key={line} className="block">
+      {line}
+    </span>
+  ))
+
+  if (as === 'h1') {
+    return (
+      <header className="lab-opening">
+        <p className="lab-kicker">{eyebrow}</p>
+        <h1 className="lab-h1">{title}</h1>
+        {lead && (
+          <div className="lab-abstract">
+            <p>
+              {lead.split(/(?<=[。、])/).map((part, index) => (
+                <span key={part}>
+                  {index > 0 && <br className="lab-br-narrow" />}
+                  {part}
+                </span>
+              ))}
+            </p>
+          </div>
+        )}
+      </header>
+    )
+  }
 
   return (
-    <header className={start ? 'max-w-3xl' : 'mx-auto max-w-3xl text-center'}>
-      <p
-        className={`flex items-center gap-2.5 text-xs font-bold tracking-[0.08em] text-[var(--lab-accent)] before:h-px before:w-5 before:shrink-0 before:bg-current ${
-          start
-            ? ''
-            : 'justify-center after:h-px after:w-6 after:shrink-0 after:bg-current'
-        }`}
-      >
-        {eyebrow}
-      </p>
-      <Title
-        className={`lab-heading font-extrabold text-[var(--site-fg)] ${
-          as === 'h1'
-            ? 'mt-2.5 text-[clamp(24px,6.4vw,40px)] leading-[1.38]'
-            : 'mt-2.5 text-[clamp(22px,5vw,32px)] leading-[1.4]'
-        }`}
-      >
-        {lines.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </Title>
-      {lead && (
-        <p className={`mt-3 max-w-[38em] text-[0.9375rem] leading-[1.8] text-[var(--site-fg-muted)] md:text-base ${start ? '' : 'mx-auto'}`}>
-          {lead}
-        </p>
-      )}
+    <header className={start ? 'lab-opening' : 'lab-opening is-center'}>
+      <p className="lab-kicker">{eyebrow}</p>
+      <Title className="lab-h2">{title}</Title>
+      {lead && <p className="lab-prose">{lead}</p>}
     </header>
   )
 }

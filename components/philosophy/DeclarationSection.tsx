@@ -108,19 +108,14 @@ const DeclarationSection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <ol className="mt-8 max-w-3xl space-y-5">
-        {DESIGN_ITEMS.map((item, index) => (
-          <li key={item.title} className="flex gap-4">
-            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-brand/15 border border-brand/30 text-brand text-sm font-bold flex items-center justify-center">
-              {index + 1}
-            </span>
-            <div className="min-w-0 pt-0.5">
-              <p className="font-semibold text-brand mb-1">{item.title}</p>
-              <p className="text-base text-[var(--site-fg-muted)] leading-relaxed">{item.body}</p>
-            </div>
-          </li>
+      <dl className="lab-dl">
+        {DESIGN_ITEMS.map((item) => (
+          <div key={item.title}>
+            <dt>{item.title}</dt>
+            <dd>{item.body}</dd>
+          </div>
         ))}
-      </ol>
+      </dl>
       <PhilosophySolutionLink sectionId="declaration" />
     </PhilosophySectionShell>
   )

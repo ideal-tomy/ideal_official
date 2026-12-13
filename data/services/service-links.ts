@@ -20,9 +20,8 @@ export const headerFooterServiceLinks: { href: string; label: string }[] = [
 
 /** Footer LAB 欄など、研究・深掘り系リンク */
 export const labNavLinks: { href: string; label: string }[] = [
-  { href: '/lab', label: 'LAB トップ' },
-  { href: '/lab#philosophy', label: '思想' },
-  { href: '/research/poc-instrument', label: '技術提案' },
+  { href: '/research/poc-instrument', label: 'LAB' },
+  { href: '/lab', label: '思想' },
   { href: '/articles', label: '現場の記事' },
 ]
 

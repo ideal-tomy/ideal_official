@@ -3,14 +3,15 @@
  */
 
 import React from 'react'
-import { Accordion, AccordionItem } from '@/components/ui/Accordion'
-import { ReadMore } from '@/components/ui/ReadMore'
+import { AccordionItem } from '@/components/ui/Accordion'
 import {
   PhilosophySectionShell,
   PhilosophySubheading,
   PhilosophyProse,
   PhilosophyQuote,
   PhilosophyEmphasis,
+  PhilosophyOpenList,
+  PhilosophyPullQuote,
 } from './PhilosophyLayout'
 import { PhilosophySolutionLink } from './PhilosophySolutionLink'
 
@@ -64,7 +65,7 @@ const PhilosophySection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <Accordion items={philosophyItems} variant="card" className="mt-8 max-w-3xl" />
+      <PhilosophyOpenList items={philosophyItems} />
 
       <PhilosophySubheading>
         評価をごまかす優しさは、誰も救わない。人が人を評価、判断しなくていい社会へ
@@ -77,11 +78,8 @@ const PhilosophySection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <ReadMore
-        previewText=""
-        fullText={
-          <div className="space-y-5 max-w-3xl">
-            <ul className="list-disc list-outside ml-5 space-y-3 text-[var(--site-fg-muted)] leading-relaxed">
+      <div className="lab-prose">
+            <ul className="lab-list">
               <li>
                 <strong className="text-[var(--site-fg)]">評価の絶対性：</strong>
                 個人の貢献、能力、誠実さは、透明なロジックの下で絶対的に評価される。
@@ -98,10 +96,8 @@ const PhilosophySection = React.memo(() => {
             </p>
 
             <div className="pt-4">
-              <h4 className="text-lg font-semibold text-[var(--site-fg)] mb-4 pl-4 border-l-2 border-brand/70">
-                ラディカルな正直さの物理法則
-              </h4>
-              <div className="space-y-5 text-base sm:text-lg text-[var(--site-fg-muted)] leading-relaxed">
+              <h3 className="lab-h3">ラディカルな正直さの物理法則</h3>
+              <div className="lab-prose">
                 <p>
                   <strong className="text-[var(--site-fg)]">&ldquo;生きるために、正直な感情や行動を抑制しなければならない社会は、本当に成熟していると言えるのか？&rdquo;</strong>
                 </p>
@@ -131,28 +127,23 @@ const PhilosophySection = React.memo(() => {
                 </p>
               </div>
             </div>
-          </div>
-        }
-        className="max-w-3xl"
-      />
-
-      <div className="mt-12 pt-8 border-t border-[var(--site-border)]/60 max-w-3xl space-y-5">
-        <p className="text-xl font-bold text-brand">
-          個人の合理的な選択を、根本から変える。
-        </p>
-        <PhilosophyProse className="max-w-none space-y-5">
-          <p>
-            もはや、集団の価値観に合わせるために自分を偽り、摩擦コストを生み出す必要はありません。
-          </p>
-          <PhilosophyEmphasis className="max-w-none">
-            <strong>&ldquo;正直さを隠して現在の集団に留まる&rdquo;よりも、&ldquo;ありのままの自分でいられる最適な集団（DAO）を探し、移動する&rdquo;ことが合理的になる</strong>からです。
-          </PhilosophyEmphasis>
-          <p>
-            個人はミスマッチからの解放、組織は内部摩擦の解消、双方にとっての最適解となる可能性があり、
-            このメタシステムを通じて実現したい、次の進化を遂げた社会の姿です。
-          </p>
-        </PhilosophyProse>
       </div>
+
+      <PhilosophyPullQuote>
+        個人の合理的な選択を、根本から変える。
+      </PhilosophyPullQuote>
+      <PhilosophyProse>
+        <p>
+          もはや、集団の価値観に合わせるために自分を偽り、摩擦コストを生み出す必要はありません。
+        </p>
+        <PhilosophyEmphasis>
+          <strong>&ldquo;正直さを隠して現在の集団に留まる&rdquo;よりも、&ldquo;ありのままの自分でいられる最適な集団（DAO）を探し、移動する&rdquo;ことが合理的になる</strong>からです。
+        </PhilosophyEmphasis>
+        <p>
+          個人はミスマッチからの解放、組織は内部摩擦の解消、双方にとっての最適解となる可能性があり、
+          このメタシステムを通じて実現したい、次の進化を遂げた社会の姿です。
+        </p>
+      </PhilosophyProse>
       <PhilosophySolutionLink sectionId="philosophy" />
     </PhilosophySectionShell>
   )

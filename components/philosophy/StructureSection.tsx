@@ -33,21 +33,21 @@ const StructureSection = React.memo(() => {
         </p>
       </PhilosophyProse>
 
-      <div className="grid md:grid-cols-2 gap-4 max-w-3xl">
-        <div className="rounded-md border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-5 sm:p-6">
-          <p className="mb-2 font-bold text-[var(--site-fg)]">1. 価値観による分岐</p>
-          <p className="text-base text-[var(--site-fg-muted)] leading-relaxed">
+      <dl className="lab-dl">
+        <div>
+          <dt>1. 価値観による分岐</dt>
+          <dd>
             組織の根本的な価値観やミッションとの間にズレが生じた場合、メンバーは自らの貢献履歴を保持したまま、新しい価値観を掲げる組織を立ち上げることができます。
-          </p>
+          </dd>
         </div>
-        <div className="rounded-md border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-5 sm:p-6">
-          <p className="mb-2 font-bold text-[var(--site-fg)]">2. アプローチによる分岐</p>
-          <p className="text-base text-[var(--site-fg-muted)] leading-relaxed">
+        <div>
+          <dt>2. アプローチによる分岐</dt>
+          <dd>
             共通の価値観や目標は維持しつつも、その達成手段（戦略、戦術）について異なるアイデアを持つグループが、
             それぞれの方法を試すために分岐することができます。
-          </p>
+          </dd>
         </div>
-      </div>
+      </dl>
 
       <PhilosophySubheading>フォークが促す健全な進化のメカニズム</PhilosophySubheading>
       <PhilosophyProse>
