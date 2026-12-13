@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
+import { InstrumentEmbed } from '@/components/research/InstrumentEmbed'
 
 export const metadata: Metadata = {
   title: '正直さの物理法則 — Proof of Contribution Instrument | ideal',
@@ -14,10 +14,6 @@ export const metadata: Metadata = {
   },
 }
 
-/**
- * beforeFiles rewrite で静的 HTML が配信されるため、通常はこのページは実行されない。
- * rewrite 無効時のフォールバックとして index.html へ誘導する。
- */
 export default function PocInstrumentPage() {
-  redirect('/research/poc-instrument/index.html')
+  return <InstrumentEmbed />
 }

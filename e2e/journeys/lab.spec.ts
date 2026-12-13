@@ -13,7 +13,11 @@ test.describe('LAB 導線', () => {
       .getByRole('link', { name: 'LAB' })
       .click()
     await expect(page).toHaveURL(/\/research\/poc-instrument\/?$/)
-    await expect(page.getByRole('link', { name: '思想を読む →' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'メニューを開く' })).toBeVisible()
+    await expect(page.getByRole('contentinfo')).toBeVisible()
+    await expect(
+      page.frameLocator('iframe[title="正直さの物理法則"]').getByRole('link', { name: '思想を読む →' }),
+    ).toBeVisible()
 
     await page.goto('/lab')
     await expect(page.locator('#vision')).toBeVisible()

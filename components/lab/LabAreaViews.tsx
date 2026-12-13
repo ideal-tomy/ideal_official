@@ -13,7 +13,7 @@ import {
 import { labContact, labInstrument, labPhilosophyHead } from '@/data/lab/hub'
 
 const sectionClass = 'scroll-mt-16 py-10 md:py-14'
-const innerClass = 'site-frame px-4 sm:px-6 lg:px-8'
+const innerClass = 'site-frame'
 
 export function LabPhilosophy() {
   return (

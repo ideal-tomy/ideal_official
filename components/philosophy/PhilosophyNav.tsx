@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 ] as const
 
 /**
- * 思想の目次。bar は狭い画面の横スクロール、rail は PC の右列。
+ * 思想の目次。1024px 未満は横並び、それ以上は他ページと同じ右固定。
  */
 export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
   const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id)
@@ -70,7 +70,7 @@ export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
         aria-label="思想の目次"
         className="lab-toc-rail hidden lg:block"
       >
-        <p className="mb-2 px-2 text-xs font-bold text-[var(--site-fg-muted)]">
+        <p className="mb-2 text-xs font-bold text-[var(--site-fg-muted)]">
           目次
         </p>
         <ul className="space-y-0.5">

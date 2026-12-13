@@ -121,7 +121,7 @@ const ValueClogSection = React.memo(() => {
           </p>
         </PhilosophyProse>
       </PhilosophyHighlight>
-      <PhilosophyPullQuote>
+      <PhilosophyPullQuote className="is-18">
         この構造によって、有能で誠実な人材ほど、搾取され続けるか静かに組織を去っていくかのどちらかになる。これこそが、曖昧な評価基準や信用コストが引き起こす最も致命的な損失だと考えています。
       </PhilosophyPullQuote>
 

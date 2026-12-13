@@ -104,12 +104,13 @@ export function PhilosophyCallout({ children, className = '' }: PhilosophyCallou
 
 interface PhilosophyQuoteProps {
   children: ReactNode
+  className?: string
 }
 
 /** 核心の一文。上下の墨線だけで抜く */
-export function PhilosophyPullQuote({ children }: PhilosophyQuoteProps) {
+export function PhilosophyPullQuote({ children, className = '' }: PhilosophyQuoteProps) {
   return (
-    <blockquote className="lab-pull">
+    <blockquote className={`lab-pull${className ? ` ${className}` : ''}`}>
       <p>{children}</p>
     </blockquote>
   )

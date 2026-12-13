@@ -276,7 +276,10 @@ input[type=range].noise::-webkit-slider-thumb{background:var(--signal)}
 .philosophy-banner.visible{display:block}
 .philosophy-banner b{color:var(--signal); font-weight:500}
 body{padding-top:44px}
+html.is-embed .site-back{display:none}
+html.is-embed body{padding-top:0}
 </style>
+<script>if(location.search.indexOf('embed=1')!==-1)document.documentElement.classList.add('is-embed')</script>
 </head>
 <body>
 
@@ -302,6 +305,7 @@ body{padding-top:44px}
       <div class="hero-cta">
         <a class="btn solid" href="#instrument">ξ 計器を動かす</a>
         <a class="btn" href="#loop">仕組みを見る</a>
+        <a class="btn" href="/lab">思想を読む →</a>
       </div>
     </div>
     <div class="hero-inst" aria-hidden="true">
@@ -817,6 +821,26 @@ function renderRevalue(){
     if (banner) banner.classList.add('visible');
   }
 })();
+
+/* ---------- embed: サイトのヘッダー配下で、ページ内リンクは親をスクロールする ---------- */
+if (document.documentElement.classList.contains('is-embed') && window.parent !== window) {
+  document.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('#')) {
+      a.addEventListener('click', (event) => {
+        const el = document.getElementById(href.slice(1));
+        const frame = window.frameElement;
+        if (!el || !frame) return;
+        event.preventDefault();
+        const top = frame.getBoundingClientRect().top + window.parent.scrollY + el.getBoundingClientRect().top + window.scrollY - 56;
+        window.parent.scrollTo({ top, behavior: 'smooth' });
+        window.parent.history.replaceState(null, '', window.parent.location.pathname + href);
+      });
+      return;
+    }
+    a.target = '_top';
+  });
+}
 
 /* ---------- init ---------- */
 renderLoop();

@@ -43,10 +43,10 @@ const philosophyItems: AccordionItem[] = [
           個々の得意不得意や向き不向きも含め、個別環境化での&ldquo;無能&rdquo;は罪ではない。しかし、その事実が曖昧な評価基準で&ldquo;調整&rdquo;され、二つの悲劇を生みます。
         </p>
         <div className="space-y-3 border-t border-[var(--site-border)]/50 pt-4 mt-4">
-          <p className="text-brand-hover/90">
+          <p className="lab-tragedy">
             １，組織全体の評価基準を破壊し、誠実な貢献者の意欲を削いでしまうこと。
           </p>
-          <p className="text-brand-hover/90">
+          <p className="lab-tragedy">
             ２，本来であれば適切な支援や別の道によって救われるべき個人から、その機会を奪ってしまうこと。
           </p>
         </div>
