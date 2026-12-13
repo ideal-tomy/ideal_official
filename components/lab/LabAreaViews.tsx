@@ -20,32 +20,33 @@ export function LabPhilosophy() {
   return (
     <section
       id="philosophy"
-      className="scroll-mt-16 pb-8 pt-5 md:pb-12 md:pt-9"
+      className="lab-philosophy scroll-mt-16 pb-8 pt-5 md:pb-12 md:pt-9"
     >
       <div className={innerClass}>
-        <div className="grid min-w-0 gap-y-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6 xl:grid-cols-[12rem_minmax(0,1fr)] xl:gap-x-12">
-          <div className="lab-intro order-1 min-w-0 rounded-xl border border-[var(--lab-line)] px-4 py-5 sm:px-7 sm:py-7 lg:col-start-2 lg:row-start-1 lg:px-9 lg:py-8">
-            <LabSectionHead
-              as="h1"
-              align="start"
-              eyebrow={labPhilosophyHead.eyebrow}
-              lines={labPhilosophyHead.lines}
-              lead={labPhilosophyHead.lead}
-            />
-          </div>
-          <div className="order-2 min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <PhilosophyNav />
-          </div>
-          <div className="order-3 min-w-0 lg:col-start-2 lg:row-start-2">
-            <VisionSection />
-            <ValueClogSection />
-            <PhilosophySection />
-            <MechanismSection />
-            <StructureSection />
-            <RoadmapSection />
-            <DeclarationSection />
-          </div>
+        <div className="lab-intro min-w-0 rounded-xl border border-[var(--lab-line)] px-4 py-5 sm:px-7 sm:py-7 lg:px-9 lg:py-8">
+          <LabSectionHead
+            as="h1"
+            align="start"
+            eyebrow={labPhilosophyHead.eyebrow}
+            lines={labPhilosophyHead.lines}
+            lead={labPhilosophyHead.lead}
+          />
         </div>
+        <div className="mt-4">
+          <PhilosophyNav placement="bar" />
+        </div>
+        <div className="mt-6 min-w-0">
+          <VisionSection />
+          <ValueClogSection />
+          <PhilosophySection />
+          <MechanismSection />
+          <StructureSection />
+          <RoadmapSection />
+          <DeclarationSection />
+        </div>
+      </div>
+      <div className="lab-toc">
+        <PhilosophyNav placement="rail" />
       </div>
     </section>
   )

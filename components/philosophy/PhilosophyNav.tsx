@@ -13,9 +13,9 @@ const NAV_ITEMS = [
 ] as const
 
 /**
- * 思想の目次 — デスクトップは sticky、モバイルは横スクロール
+ * 思想の目次。bar は狭い画面の横スクロール、rail は PC の右列。
  */
-export function PhilosophyNav() {
+export function PhilosophyNav({ placement }: { placement: 'bar' | 'rail' }) {
   const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id)
 
   useEffect(() => {
@@ -42,9 +42,8 @@ export function PhilosophyNav() {
     return () => observer.disconnect()
   }, [])
 
-  return (
-    <>
-      {/* モバイル: 横スクロール目次 */}
+  if (placement === 'bar') {
+    return (
       <nav
         aria-label="思想の目次"
         className="min-w-0 border-y border-[var(--site-border)] bg-[var(--site-bg)] py-1 lg:hidden"
@@ -67,11 +66,13 @@ export function PhilosophyNav() {
           ))}
         </ul>
       </nav>
+    )
+  }
 
-      {/* デスクトップ: サイドバー目次 */}
+  return (
       <nav
         aria-label="思想の目次"
-        className="sticky top-24 hidden self-start rounded-xl border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-3.5 lg:block"
+        className="hidden rounded-xl border border-[var(--site-border)] bg-[var(--site-bg-elevated)] p-3.5 lg:block"
       >
         <p className="mb-2 px-2 text-xs font-bold text-[var(--site-fg-muted)]">
           目次
@@ -102,6 +103,5 @@ export function PhilosophyNav() {
           </a>
         </div>
       </nav>
-    </>
   )
 }

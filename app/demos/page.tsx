@@ -5,6 +5,7 @@ import { LpHeading } from '@/components/services/hub/lp/ServicesLpParts'
 import { demosPageCards } from '@/data/demo-first/demos-page'
 
 const title = '触って試せるシステム開発'
+const titleLines = ['触って試せる', 'システム開発'] as const
 const tocItems = demosPageCards.map(({ id, title }) => ({ id, title }))
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function DemosPage() {
     <div className="svc-lp demos-layout">
       <div className="demos-heading">
         <img src="/images/hero/demos01.png" alt="" className="demos-illust demos-illust--left" />
-        <LpHeading as="h1" lines={[title]} reveal={false} />
+        <LpHeading as="h1" lines={titleLines} reveal={false} />
         <img src="/images/hero/demos02.png" alt="" className="demos-illust demos-illust--right" />
       </div>
       <DemoTitleToc items={tocItems} />
