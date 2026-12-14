@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: ogp.description,
     robots: noindex ? { index: false, follow: false } : undefined,
     openGraph: {
+      url: './',
       title: ogp.title,
       description: ogp.description,
       images: [{ url: ogp.image.src, alt: ogp.image.alt }],

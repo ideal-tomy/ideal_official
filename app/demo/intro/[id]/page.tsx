@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     openGraph: {
+      url: './',
       title,
       description,
       images: [{ url: story.heroImage.src }],

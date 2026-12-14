@@ -1,3 +1,4 @@
+import { HeroIllustration } from '@/components/HeroIllustration'
 import Link from 'next/link'
 import { howWeWorkFlow } from '@/data/how-we-work'
 import { servicesLpRoi } from '@/data/services/hub'
@@ -97,11 +98,7 @@ export function HowWeWorkFlowPage() {
                 <Lines lines={howWeWorkFlow.body} />
               </p>
             </div>
-            <img
-              src="/images/hero/work_hero01.png"
-              alt=""
-              className="hww-illust hww-illust--1"
-            />
+            <HeroIllustration name="work_hero01" className="hww-illust hww-illust--1" />
           </div>
         </section>
 
@@ -124,16 +121,8 @@ export function HowWeWorkFlowPage() {
               </div>
             </div>
             <div className="hww-illust-stack">
-              <img
-                src="/images/hero/work_hero02.png"
-                alt=""
-                className="hww-illust hww-illust--2"
-              />
-              <img
-                src="/images/hero/work_hero03.png"
-                alt=""
-                className="hww-illust hww-illust--3"
-              />
+              <HeroIllustration name="work_hero02" className="hww-illust hww-illust--2" />
+              <HeroIllustration name="work_hero03" className="hww-illust hww-illust--3" />
             </div>
           </div>
         </section>

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: reportDetailPage.metaTitle,
   description: reportDetailPage.metaDescription,
   openGraph: {
+    url: './',
     title: reportDetailPage.metaTitle,
     description: reportDetailPage.metaDescription,
   },

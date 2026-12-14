@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: photoDetailPage.metaTitle,
   description: photoDetailPage.metaDescription,
   openGraph: {
+    url: './',
     title: photoDetailPage.metaTitle,
     description: photoDetailPage.metaDescription,
   },

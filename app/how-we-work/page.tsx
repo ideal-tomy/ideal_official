@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: '導入の流れ | ideal',
   description,
   openGraph: {
+    url: './',
     title: '導入の流れ | ideal',
     description,
   },

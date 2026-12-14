@@ -1,15 +1,17 @@
+import caseRedirects from '@/data/cases/redirects.json'
+import { siteUrl as baseUrl } from '@/lib/site-url'
 import type { MetadataRoute } from 'next'
 import { capabilities } from '@/data/ai-capability-gallery/capabilities'
 import { getPublishedCases, getCaseHref } from '@/data/cases'
 import { industryArticles, themeArticles } from '@/data/articles'
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://ideal.example.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
+  const redirects = new Map(Object.entries(caseRedirects))
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
+    { url: `${baseUrl}/how-we-work`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/demos`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/research/poc-instrument`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/lab`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
@@ -26,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
 
   const caseRoutes: MetadataRoute.Sitemap = getPublishedCases().map((c) => ({
-    url: `${baseUrl}${getCaseHref(c.slug)}`,
+    url: `${baseUrl}${redirects.get(getCaseHref(c.slug)) ?? getCaseHref(c.slug)}`,
     lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
@@ -46,11 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.72,
   }))
 
-  return [
+  const routes = [
     ...staticRoutes,
     ...demoRoutes,
     ...caseRoutes,
     ...articleRoutes,
     ...themeArticleRoutes,
   ]
+  return [...new Map(routes.map(route => [route.url, route])).values()]
 }

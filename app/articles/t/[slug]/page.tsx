@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${article.title.replace(/。$/, '')} | ideal`,
     description: article.description,
     openGraph: {
+      url: './',
       title: `${article.title.replace(/。$/, '')} | ideal`,
       description: article.description,
     },

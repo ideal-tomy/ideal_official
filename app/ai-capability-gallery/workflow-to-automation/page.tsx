@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: workflowDetailPage.metaTitle,
   description: workflowDetailPage.metaDescription,
   openGraph: {
+    url: './',
     title: workflowDetailPage.metaTitle,
     description: workflowDetailPage.metaDescription,
   },

@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: caseStudy.metaTitle,
     description: caseStudy.metaDescription,
     openGraph: {
+      url: './',
       title: caseStudy.metaTitle,
       description: caseStudy.metaDescription,
     },

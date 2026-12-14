@@ -1,3 +1,4 @@
+import caseRedirects from "./data/cases/redirects.json";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -13,26 +14,9 @@ const nextConfig: NextConfig = {
         destination: 'https://construction-demo-six.vercel.app/?brand=ideal',
         permanent: false,
       },
-      {
-        source: '/cases/industries/construction-photo-sorting',
-        destination: '/demo/w/construction-record',
-        permanent: true,
-      },
-      {
-        source: '/cases/industries/care-voice-records',
-        destination: '/demo/w/care-records',
-        permanent: true,
-      },
-      {
-        source: '/cases/industries/knowledge-internal-search',
-        destination: '/demo/w/manufacturing-judgment',
-        permanent: true,
-      },
-      {
-        source: '/cases/industries/retail-demand-prediction',
-        destination: '/demo/w/retail-support',
-        permanent: true,
-      },
+      ...Object.entries(caseRedirects).map(([source, destination]) => ({
+        source, destination, permanent: true,
+      })),
       {
         source: '/flow',
         destination: '/',

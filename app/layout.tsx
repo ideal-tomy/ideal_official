@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { Noto_Sans_JP, Shippori_Mincho } from "next/font/google";
 import "./globals.css";
@@ -27,10 +28,14 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+
   title: "ideal｜まず、触ってください。— デモファーストのDX開発",
   description:
     "説明資料より先に、動くデモを。業務の課題を「触れるデモ」で確かめてから開発する、デモファーストのWeb・DX開発。",
   openGraph: {
+    url: "./",
     title: "ideal｜まず、触ってください。— デモファーストのDX開発",
     description:
       "説明資料より先に、動くデモを。業務の課題を「触れるデモ」で確かめてから開発する、デモファーストのWeb・DX開発。",

@@ -38,6 +38,7 @@ export const metadata: Metadata = {
   title: 'LAB | ideal',
   description: labDescription,
   openGraph: {
+    url: './',
     title: 'LAB | ideal',
     description: labDescription,
   },
